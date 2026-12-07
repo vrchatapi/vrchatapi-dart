@@ -5,42 +5,6 @@ import 'package:fixer/fixer.dart';
 import 'package:path/path.dart' as path;
 import 'package:recase/recase.dart';
 
-const defaultFormData = "FormData.fromMap({'file': file});";
-const inviteFormData = "FormData.fromMap({'image': image, 'data': data});";
-const formDataPatches = <String, Map<String, String>>{
-  'files_api.dart': {
-    '/file/image': '''
-FormData.fromMap({
-  'file': file,
-  'tag': tag,
-  if (animationStyle != null) 'animationStyle': animationStyle,
-  if (maskTag != null) 'maskTag': maskTag,
-});''',
-    '/icon': defaultFormData,
-    '/gallery': defaultFormData,
-  },
-  'invite_api.dart': {
-    '/invite/{userId}/photo': inviteFormData,
-    '/requestInvite/{userId}/photo': inviteFormData,
-    '/invite/{notificationId}/response/photo': inviteFormData,
-  },
-  'prints_api.dart': {
-    '/prints/{printId}': '''
-FormData.fromMap({
-  'image': image,
-  if (note != null) 'note': note,
-});''',
-    '/prints': '''
-FormData.fromMap({
-  'image': image,
-  'timestamp': timestamp,
-  if (note != null) 'note': note,
-  if (worldId != null) 'worldId': worldId,
-  if (worldName != null) 'worldName': worldName,
-});''',
-  },
-};
-
 void main() {
   final spec = jsonDecode(
     File(path.join('build', 'spec.json')).readAsStringSync(),
@@ -58,10 +22,6 @@ void main() {
   print('Patching lib/src/model...');
   patchModel();
   print('Model patched!');
-
-  print('Patching lib/src/api...');
-  patchApi();
-  print('Api patched!');
 
   print('Patching analysis issues...');
   patchAnalysisIssues();
@@ -132,30 +92,6 @@ void patchModel() {
   }
 }
 
-void patchApi() {
-  final apiFiles = Directory(
-    path.join('..', 'vrchat_dart_generated', 'lib', 'src', 'api'),
-  ).listSync().whereType<File>();
-
-  for (final file in apiFiles) {
-    var content = file.readAsStringSync();
-
-    final fdp =
-        formDataPatches[file.path.split(Platform.pathSeparator).last] ?? {};
-    final formDatas = RegExp(r'multipart\/form-data').allMatches(content);
-
-    if (fdp.length != formDatas.length) {
-      throw Exception('Missing FormData patches for ${file.path}');
-    }
-
-    for (final MapEntry(key: path, value: bodyData) in fdp.entries) {
-      content = content.patchMultipartUpload(path: path, bodyData: bodyData);
-    }
-
-    file.writeAsStringSync(content);
-  }
-}
-
 void patchAnalysisIssues() {
   // Map of file path to set of identifiers with issues
   final identifierIssues = <String, Set<String>>{};
@@ -208,23 +144,5 @@ void patchAnalysisIssues() {
           );
     }
     file.writeAsStringSync(contents);
-  }
-}
-
-extension on String {
-  String patchMultipartUpload({
-    required String path,
-    required String bodyData,
-  }) {
-    final escapedPath = RegExp.escape(path);
-    final tabbedBodyData = bodyData.replaceAll('\n', '\n      ');
-    return replaceFirstMapped(
-      RegExp("r'$escapedPath'(.+?)try {}", dotAll: true),
-      (m) =>
-          '''
-r'$path'${m[1]}try {
-      _bodyData = $tabbedBodyData
-    }''',
-    );
   }
 }
