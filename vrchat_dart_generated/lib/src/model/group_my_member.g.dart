@@ -55,7 +55,7 @@ GroupMyMember _$GroupMyMemberFromJson(Map<String, dynamic> json) =>
         managerNotes: $checkedConvert('managerNotes', (v) => v as String?),
         membershipStatus: $checkedConvert(
           'membershipStatus',
-          (v) => v as String?,
+          (v) => $enumDecodeNullable(_$GroupMemberStatusEnumMap, v),
         ),
         permissions: $checkedConvert(
           'permissions',
@@ -73,32 +73,42 @@ GroupMyMember _$GroupMyMemberFromJson(Map<String, dynamic> json) =>
       return val;
     });
 
-Map<String, dynamic> _$GroupMyMemberToJson(GroupMyMember instance) =>
-    <String, dynamic>{
-      'acceptedByDisplayName': ?instance.acceptedByDisplayName,
-      'acceptedById': ?instance.acceptedById,
-      'bannedAt': ?instance.bannedAt,
-      'createdAt': ?instance.createdAt?.toIso8601String(),
-      'groupId': ?instance.groupId,
-      'has2FA': ?instance.has2FA,
-      'hasJoinedFromPurchase': ?instance.hasJoinedFromPurchase,
-      'id': ?instance.id,
-      'isRepresenting': ?instance.isRepresenting,
-      'isSubscribedToAnnouncements': ?instance.isSubscribedToAnnouncements,
-      'isSubscribedToEventAnnouncements':
-          ?instance.isSubscribedToEventAnnouncements,
-      'joinedAt': ?instance.joinedAt?.toIso8601String(),
-      'lastPostReadAt': ?instance.lastPostReadAt?.toIso8601String(),
-      'mRoleIds': ?instance.mRoleIds,
-      'managerNotes': ?instance.managerNotes,
-      'membershipStatus': ?instance.membershipStatus,
-      'permissions': ?instance.permissions
-          ?.map((e) => _$GroupPermissionsEnumMap[e]!)
-          .toList(),
-      'roleIds': ?instance.roleIds,
-      'userId': ?instance.userId,
-      'visibility': ?instance.visibility,
-    };
+Map<String, dynamic> _$GroupMyMemberToJson(
+  GroupMyMember instance,
+) => <String, dynamic>{
+  'acceptedByDisplayName': ?instance.acceptedByDisplayName,
+  'acceptedById': ?instance.acceptedById,
+  'bannedAt': ?instance.bannedAt,
+  'createdAt': ?instance.createdAt?.toIso8601String(),
+  'groupId': ?instance.groupId,
+  'has2FA': ?instance.has2FA,
+  'hasJoinedFromPurchase': ?instance.hasJoinedFromPurchase,
+  'id': ?instance.id,
+  'isRepresenting': ?instance.isRepresenting,
+  'isSubscribedToAnnouncements': ?instance.isSubscribedToAnnouncements,
+  'isSubscribedToEventAnnouncements':
+      ?instance.isSubscribedToEventAnnouncements,
+  'joinedAt': ?instance.joinedAt?.toIso8601String(),
+  'lastPostReadAt': ?instance.lastPostReadAt?.toIso8601String(),
+  'mRoleIds': ?instance.mRoleIds,
+  'managerNotes': ?instance.managerNotes,
+  'membershipStatus': ?_$GroupMemberStatusEnumMap[instance.membershipStatus],
+  'permissions': ?instance.permissions
+      ?.map((e) => _$GroupPermissionsEnumMap[e]!)
+      .toList(),
+  'roleIds': ?instance.roleIds,
+  'userId': ?instance.userId,
+  'visibility': ?instance.visibility,
+};
+
+const _$GroupMemberStatusEnumMap = {
+  GroupMemberStatus.banned: 'banned',
+  GroupMemberStatus.inactive: 'inactive',
+  GroupMemberStatus.invited: 'invited',
+  GroupMemberStatus.member: 'member',
+  GroupMemberStatus.requested: 'requested',
+  GroupMemberStatus.userblocked: 'userblocked',
+};
 
 const _$GroupPermissionsEnumMap = {
   GroupPermissions.group_all: '*',

@@ -11,9 +11,12 @@ part of 'websocket_notification_v2_delete.dart';
 WebsocketNotificationV2Delete _$WebsocketNotificationV2DeleteFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('WebsocketNotificationV2Delete', json, ($checkedConvert) {
-  $checkKeys(json, requiredKeys: const ['id', 'version']);
+  $checkKeys(json, requiredKeys: const ['ids', 'version']);
   final val = WebsocketNotificationV2Delete(
-    id: $checkedConvert('id', (v) => v as String),
+    ids: $checkedConvert(
+      'ids',
+      (v) => (v as List<dynamic>).map((e) => e as String).toList(),
+    ),
     version: $checkedConvert('version', (v) => (v as num).toInt()),
   );
   return val;
@@ -21,4 +24,4 @@ WebsocketNotificationV2Delete _$WebsocketNotificationV2DeleteFromJson(
 
 Map<String, dynamic> _$WebsocketNotificationV2DeleteToJson(
   WebsocketNotificationV2Delete instance,
-) => <String, dynamic>{'id': instance.id, 'version': instance.version};
+) => <String, dynamic>{'ids': instance.ids, 'version': instance.version};

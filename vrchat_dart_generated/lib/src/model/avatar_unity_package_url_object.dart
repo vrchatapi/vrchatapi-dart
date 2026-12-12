@@ -8,16 +8,15 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'avatar_unity_package_url_object.g.dart';
 
-@Deprecated('AvatarUnityPackageUrlObject has been deprecated')
 @JsonSerializable(
   checked: true,
   createToJson: true,
   disallowUnrecognizedKeys: false,
   explicitToJson: true,
 )
-class AvatarUnityPackageUrlObject {
-  /// Returns a new [AvatarUnityPackageUrlObject] instance.
-  AvatarUnityPackageUrlObject({this.unityPackageUrl});
+class AvatarUnityPackageURLObject {
+  /// Returns a new [AvatarUnityPackageURLObject] instance.
+  AvatarUnityPackageURLObject({this.unityPackageUrl});
 
   @JsonKey(name: r'unityPackageUrl', required: false, includeIfNull: false)
   final String? unityPackageUrl;
@@ -25,16 +24,16 @@ class AvatarUnityPackageUrlObject {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is AvatarUnityPackageUrlObject &&
+      other is AvatarUnityPackageURLObject &&
           other.unityPackageUrl == unityPackageUrl;
 
   @override
   int get hashCode => unityPackageUrl.hashCode;
 
-  factory AvatarUnityPackageUrlObject.fromJson(Map<String, dynamic> json) =>
-      _$AvatarUnityPackageUrlObjectFromJson(json);
+  factory AvatarUnityPackageURLObject.fromJson(Map<String, dynamic> json) =>
+      _$AvatarUnityPackageURLObjectFromJson(json);
 
-  Map<String, dynamic> toJson() => _$AvatarUnityPackageUrlObjectToJson(this);
+  Map<String, dynamic> toJson() => _$AvatarUnityPackageURLObjectToJson(this);
 
   @override
   String toString() {

@@ -897,9 +897,9 @@ class FavoritesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Returns a [Future] containing a [Response] with a [Map<String, Object>] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> updateFavoriteGroup({
+  Future<Response<Map<String, Object>>> updateFavoriteGroup({
     required FavoriteType favoriteGroupType,
     required String favoriteGroupName,
     required String userId,
@@ -971,13 +971,17 @@ class FavoritesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    Object? _responseData;
+    Map<String, Object>? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+          : deserialize<Map<String, Object>, Object>(
+              rawData,
+              'Map<String, Object>',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -988,7 +992,7 @@ class FavoritesApi {
       );
     }
 
-    return Response<Object>(
+    return Response<Map<String, Object>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

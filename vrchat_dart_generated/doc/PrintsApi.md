@@ -161,7 +161,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getUserPrints**
-> List<Print> getUserPrints(userId)
+> List<Print> getUserPrints(userId, n, offset)
 
 Get Own Prints
 
@@ -177,9 +177,11 @@ import 'package:vrchat_dart_generated/api.dart';
 
 final api = VrchatDartGenerated().getPrintsApi();
 final String userId = userId_example; // String | Must be a valid user ID.
+final int n = 56; // int | The number of prints to return.
+final int offset = 56; // int | A zero-based offset from the default object sorting from where search results start.
 
 try {
-    final response = api.getUserPrints(userId);
+    final response = api.getUserPrints(userId, n, offset);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling PrintsApi->getUserPrints: $e\n');
@@ -191,6 +193,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **userId** | **String**| Must be a valid user ID. | 
+ **n** | **int**| The number of prints to return. | [optional] 
+ **offset** | **int**| A zero-based offset from the default object sorting from where search results start. | [optional] 
 
 ### Return type
 

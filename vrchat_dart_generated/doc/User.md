@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **ageVerified** | **bool** | `true` if, user is age verified (not 18+). | 
 **allowAvatarCopying** | **bool** |  | [default to true]
 **appleDetails** | **Object** | Details of an account on another service linked to this one. | [optional] 
-**bannerColor** | **String** | Six hexadecimal digits, without a leading `#`. May be empty. | [optional] 
+**bannerColor** | **String** | A `Color`, or an empty string. | [optional] 
 **bannerType** | [**BannerType**](BannerType.md) |  | [optional] 
 **bannerUrl** | **String** |  | [optional] 
 **dateJoined** | [**DateTime**](DateTime.md) |  | 

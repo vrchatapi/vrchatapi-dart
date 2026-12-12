@@ -187,7 +187,6 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
 const _$AgeVerificationStatusEnumMap = {
   AgeVerificationStatus.plus18: '18+',
   AgeVerificationStatus.hidden: 'hidden',
-  AgeVerificationStatus.verified: 'verified',
 };
 
 const _$BannerTypeEnumMap = {

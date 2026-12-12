@@ -36,11 +36,9 @@ class PermissionData {
   @JsonKey(name: r'max', required: false, includeIfNull: false)
   final int? max;
 
-  /// Maximum favorite groups afforded the user by this permission
   @JsonKey(name: r'maxFavoriteGroups', required: false, includeIfNull: false)
   final Map<String, int>? maxFavoriteGroups;
 
-  /// Maximum favorites per group afforded the user by this permission
   @JsonKey(name: r'maxFavoritesPerGroup', required: false, includeIfNull: false)
   final Map<String, int>? maxFavoritesPerGroup;
 

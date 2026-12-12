@@ -9,6 +9,7 @@ import 'package:vrchat_dart_generated/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **acceptedTOSVersion** | **int** |  | [optional] 
+**ageVerificationStatus** | [**AgeVerificationStatus**](AgeVerificationStatus.md) |  | [optional] 
 **allowAvatarCopying** | **bool** |  | [optional] 
 **allowWorldsToCountFriendsInInstance** | **bool** | The \"Allow Worlds to Count Friends in Instance\" setting, introduced under [Udon Methods for Friend Info](https://ask.vrchat.com/t/developer-update-24-september-2026/48972#p-90922-udon-methods-for-friend-info-13) in the Developer Update of September 24, 2026. | [optional] 
 **birthday** | [**DateTime**](DateTime.md) |  | [optional] 

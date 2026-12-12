@@ -16,6 +16,10 @@ UpdateUserRequest _$UpdateUserRequestFromJson(
       'acceptedTOSVersion',
       (v) => (v as num?)?.toInt(),
     ),
+    ageVerificationStatus: $checkedConvert(
+      'ageVerificationStatus',
+      (v) => $enumDecodeNullable(_$AgeVerificationStatusEnumMap, v),
+    ),
     allowAvatarCopying: $checkedConvert(
       'allowAvatarCopying',
       (v) => v as bool?,
@@ -70,6 +74,8 @@ UpdateUserRequest _$UpdateUserRequestFromJson(
 Map<String, dynamic> _$UpdateUserRequestToJson(UpdateUserRequest instance) =>
     <String, dynamic>{
       'acceptedTOSVersion': ?instance.acceptedTOSVersion,
+      'ageVerificationStatus':
+          ?_$AgeVerificationStatusEnumMap[instance.ageVerificationStatus],
       'allowAvatarCopying': ?instance.allowAvatarCopying,
       'allowWorldsToCountFriendsInInstance':
           ?instance.allowWorldsToCountFriendsInInstance,
@@ -92,6 +98,11 @@ Map<String, dynamic> _$UpdateUserRequestToJson(UpdateUserRequest instance) =>
       'tags': ?instance.tags,
       'unsubscribe': ?instance.unsubscribe,
     };
+
+const _$AgeVerificationStatusEnumMap = {
+  AgeVerificationStatus.plus18: '18+',
+  AgeVerificationStatus.hidden: 'hidden',
+};
 
 const _$ContentFilterEnumMap = {
   ContentFilter.contentAdult: 'content_adult',

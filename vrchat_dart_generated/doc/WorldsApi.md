@@ -16,6 +16,7 @@ Method | HTTP request | Description
 [**deleteUserPersistence**](WorldsApi.md#deleteuserpersistence) | **DELETE** /users/{userId}/{worldId}/persist | Delete User Persistence
 [**deleteWorld**](WorldsApi.md#deleteworld) | **DELETE** /worlds/{worldId} | Delete World
 [**deleteWorldPlatform**](WorldsApi.md#deleteworldplatform) | **DELETE** /worlds/{worldId}/platform/{publishedPlatform} | Delete World Platform
+[**deleteWorldRating**](WorldsApi.md#deleteworldrating) | **DELETE** /worlds/{worldId}/rating | Delete World Rating
 [**getActiveWorlds**](WorldsApi.md#getactiveworlds) | **GET** /worlds/active | List Active Worlds
 [**getFavoritedWorlds**](WorldsApi.md#getfavoritedworlds) | **GET** /worlds/favorites | List Favorited Worlds
 [**getRecentWorlds**](WorldsApi.md#getrecentworlds) | **GET** /worlds/recent | List Recent Worlds
@@ -23,9 +24,11 @@ Method | HTTP request | Description
 [**getWorldInstance**](WorldsApi.md#getworldinstance) | **GET** /worlds/{worldId}/{instanceId} | Get World Instance
 [**getWorldMetadata**](WorldsApi.md#getworldmetadata) | **GET** /worlds/{worldId}/metadata | Get World Metadata
 [**getWorldPublishStatus**](WorldsApi.md#getworldpublishstatus) | **GET** /worlds/{worldId}/publish | Get World Publish Status
+[**getWorldRating**](WorldsApi.md#getworldrating) | **GET** /worlds/{worldId}/rating | Get World Rating
 [**publishWorld**](WorldsApi.md#publishworld) | **PUT** /worlds/{worldId}/publish | Publish World
 [**removeWorldTags**](WorldsApi.md#removeworldtags) | **POST** /worlds/{worldId}/deleteTags | Remove World Tags
 [**searchWorlds**](WorldsApi.md#searchworlds) | **GET** /worlds | Search All Worlds
+[**setWorldRating**](WorldsApi.md#setworldrating) | **PUT** /worlds/{worldId}/rating | Set World Rating
 [**unpublishWorld**](WorldsApi.md#unpublishworld) | **DELETE** /worlds/{worldId}/publish | Unpublish World
 [**updateWorld**](WorldsApi.md#updateworld) | **PUT** /worlds/{worldId} | Update World
 
@@ -351,6 +354,53 @@ Name | Type | Description  | Notes
 ### Return type
 
 void (empty response body)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deleteWorldRating**
+> WorldRating deleteWorldRating(worldId)
+
+Delete World Rating
+
+Removes the rating the current user has given a world.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getWorldsApi();
+final String worldId = worldId_example; // String | Must be a valid world ID.
+
+try {
+    final response = api.deleteWorldRating(worldId);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling WorldsApi->deleteWorldRating: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **worldId** | **String**| Must be a valid world ID. | 
+
+### Return type
+
+[**WorldRating**](WorldRating.md)
 
 ### Authorization
 
@@ -758,6 +808,53 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getWorldRating**
+> WorldRating getWorldRating(worldId)
+
+Get World Rating
+
+Returns the rating the current user has given a world. `value` is `null` for a world they have not rated, and for a world ID no world carries.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getWorldsApi();
+final String worldId = worldId_example; // String | Must be a valid world ID.
+
+try {
+    final response = api.getWorldRating(worldId);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling WorldsApi->getWorldRating: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **worldId** | **String**| Must be a valid world ID. | 
+
+### Return type
+
+[**WorldRating**](WorldRating.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **publishWorld**
 > publishWorld(worldId)
 
@@ -871,7 +968,7 @@ import 'package:vrchat_dart_generated/api.dart';
 final api = VrchatDartGenerated().getWorldsApi();
 final bool featured = true; // bool | Filters on featured results.
 final SortOption sort = ; // SortOption | The sort order of the results.
-final String user = user_example; // String | Set to `me` for searching own worlds.
+final SearchWorldsUser user = ; // SearchWorldsUser | Set to `me` for searching own worlds.
 final String userId = userId_example; // String | Filter by UserID.
 final int n = 56; // int | The number of objects to return.
 final OrderOption order = ; // OrderOption | Result ordering
@@ -901,7 +998,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **featured** | **bool**| Filters on featured results. | [optional] 
  **sort** | [**SortOption**](.md)| The sort order of the results. | [optional] 
- **user** | **String**| Set to `me` for searching own worlds. | [optional] 
+ **user** | [**SearchWorldsUser**](.md)| Set to `me` for searching own worlds. | [optional] 
  **userId** | **String**| Filter by UserID. | [optional] 
  **n** | **int**| The number of objects to return. | [optional] [default to 60]
  **order** | [**OrderOption**](.md)| Result ordering | [optional] 
@@ -928,6 +1025,55 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setWorldRating**
+> WorldRating setWorldRating(worldId, setWorldRatingRequest)
+
+Set World Rating
+
+Rates a world as the current user, replacing any rating they gave it before.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getWorldsApi();
+final String worldId = worldId_example; // String | Must be a valid world ID.
+final SetWorldRatingRequest setWorldRatingRequest = ; // SetWorldRatingRequest | 
+
+try {
+    final response = api.setWorldRating(worldId, setWorldRatingRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling WorldsApi->setWorldRating: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **worldId** | **String**| Must be a valid world ID. | 
+ **setWorldRatingRequest** | [**SetWorldRatingRequest**](SetWorldRatingRequest.md)|  | 
+
+### Return type
+
+[**WorldRating**](WorldRating.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

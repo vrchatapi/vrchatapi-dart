@@ -28,11 +28,11 @@ class ProfileTheme {
     required this.subtextColor,
   });
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// Six hexadecimal digits, without a leading `#`.
   @JsonKey(name: r'buttonColor', required: true, includeIfNull: false)
   final String buttonColor;
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// Six hexadecimal digits, without a leading `#`.
   @JsonKey(name: r'iconColor', required: true, includeIfNull: false)
   final String iconColor;
 
@@ -42,7 +42,7 @@ class ProfileTheme {
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final String name;
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// Six hexadecimal digits, without a leading `#`.
   @JsonKey(name: r'subtextColor', required: true, includeIfNull: false)
   final String subtextColor;
 

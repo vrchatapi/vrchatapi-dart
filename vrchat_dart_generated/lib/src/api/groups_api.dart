@@ -25,6 +25,8 @@ import 'package:vrchat_dart_generated/src/model/group_gallery_image.dart';
 import 'package:vrchat_dart_generated/src/model/group_instance.dart';
 import 'package:vrchat_dart_generated/src/model/group_member.dart';
 import 'package:vrchat_dart_generated/src/model/group_member_search_response.dart';
+import 'package:vrchat_dart_generated/src/model/group_nameplate.dart';
+import 'package:vrchat_dart_generated/src/model/group_nameplate_anchor.dart';
 import 'package:vrchat_dart_generated/src/model/group_permission.dart';
 import 'package:vrchat_dart_generated/src/model/group_post.dart';
 import 'package:vrchat_dart_generated/src/model/group_posts_response.dart';
@@ -34,7 +36,7 @@ import 'package:vrchat_dart_generated/src/model/group_search_sort.dart';
 import 'package:vrchat_dart_generated/src/model/group_transferable.dart';
 import 'package:vrchat_dart_generated/src/model/join_group_request.dart';
 import 'package:vrchat_dart_generated/src/model/limited_group.dart';
-import 'package:vrchat_dart_generated/src/model/paginated_group_audit_log_entry_list.dart';
+import 'package:vrchat_dart_generated/src/model/paginated_group_audit_log_list.dart';
 import 'package:vrchat_dart_generated/src/model/respond_group_join_request.dart';
 import 'package:vrchat_dart_generated/src/model/success.dart';
 import 'package:vrchat_dart_generated/src/model/transfer_group_request.dart';
@@ -1760,6 +1762,93 @@ class GroupsApi {
     );
   }
 
+  /// Delete Group Nameplate Image
+  /// Removes the group&#39;s nameplate image and resets its anchor to &#x60;centered&#x60;. A group without one answers the same.
+  ///
+  /// Parameters:
+  /// * [groupId] - Must be a valid group ID.
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [GroupNameplate] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<GroupNameplate>> deleteGroupNameplateImage({
+    required String groupId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/groups/{groupId}/nameplate/image'.replaceAll(
+      '{'
+      r'groupId'
+      '}',
+      groupId.toString(),
+    );
+    final _options = Options(
+      method: r'DELETE',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'authCookie',
+            'keyName': 'auth',
+            'where': '',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    GroupNameplate? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<GroupNameplate, GroupNameplate>(
+              rawData,
+              'GroupNameplate',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<GroupNameplate>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Delete a Group post
   /// Delete a Group post
   ///
@@ -2224,9 +2313,9 @@ class GroupsApi {
   /// * [offset] - A zero-based offset from the default object sorting from where search results start.
   /// * [startDate] - The start date of the search range.
   /// * [endDate] - The end date of the search range.
-  /// * [actorIds] - The comma-separated actor ids to search for.
-  /// * [eventTypes] - The comma-separated event types to search for.
-  /// * [targetIds] - The comma-separated target ids to search for.
+  /// * [actorIds] - Filter by the users who performed the action.
+  /// * [eventTypes] - Filter by event type.
+  /// * [targetIds] - Filter by the IDs the actions were taken on.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -2234,17 +2323,17 @@ class GroupsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PaginatedGroupAuditLogEntryList] as data
+  /// Returns a [Future] containing a [Response] with a [PaginatedGroupAuditLogList] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PaginatedGroupAuditLogEntryList>> getGroupAuditLogs({
+  Future<Response<PaginatedGroupAuditLogList>> getGroupAuditLogs({
     required String groupId,
     int? n = 60,
     int? offset,
     DateTime? startDate,
     DateTime? endDate,
-    String? actorIds,
-    String? eventTypes,
-    String? targetIds,
+    List<String>? actorIds,
+    List<String>? eventTypes,
+    List<String>? targetIds,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -2294,16 +2383,17 @@ class GroupsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PaginatedGroupAuditLogEntryList? _responseData;
+    PaginatedGroupAuditLogList? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              PaginatedGroupAuditLogEntryList,
-              PaginatedGroupAuditLogEntryList
-            >(rawData, 'PaginatedGroupAuditLogEntryList', growable: true);
+          : deserialize<PaginatedGroupAuditLogList, PaginatedGroupAuditLogList>(
+              rawData,
+              'PaginatedGroupAuditLogList',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -2314,7 +2404,7 @@ class GroupsApi {
       );
     }
 
-    return Response<PaginatedGroupAuditLogEntryList>(
+    return Response<PaginatedGroupAuditLogList>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -2903,6 +2993,93 @@ class GroupsApi {
     }
 
     return Response<List<GroupMember>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Get Group Nameplate Image
+  /// Returns the group&#39;s nameplate image and its anchor.
+  ///
+  /// Parameters:
+  /// * [groupId] - Must be a valid group ID.
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [GroupNameplate] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<GroupNameplate>> getGroupNameplateImage({
+    required String groupId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/groups/{groupId}/nameplate/image'.replaceAll(
+      '{'
+      r'groupId'
+      '}',
+      groupId.toString(),
+    );
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'authCookie',
+            'keyName': 'auth',
+            'where': '',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    GroupNameplate? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<GroupNameplate, GroupNameplate>(
+              rawData,
+              'GroupNameplate',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<GroupNameplate>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -4206,6 +4383,99 @@ class GroupsApi {
     );
   }
 
+  /// Search Groups Strictly
+  /// Returns the groups whose short code matches the query. A query of the form &#x60;shortCode.discriminator&#x60; matches the one group carrying both.
+  ///
+  /// Parameters:
+  /// * [query] - A group short code, optionally followed by a full stop and a discriminator.
+  /// * [n] - The number of objects to return.
+  /// * [offset] - A zero-based offset from the default object sorting from where search results start.
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [List<LimitedGroup>] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<List<LimitedGroup>>> searchGroupsStrict({
+    required String query,
+    int? n = 60,
+    int? offset,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/groups/strictsearch';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'authCookie',
+            'keyName': 'auth',
+            'where': '',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      r'query': query,
+      if (n != null) r'n': n,
+      if (offset != null) r'offset': offset,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    List<LimitedGroup>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<LimitedGroup>, LimitedGroup>(
+              rawData,
+              'List<LimitedGroup>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<LimitedGroup>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Unban Group Member
   /// Unbans a user from a Group.
   ///
@@ -4943,6 +5213,115 @@ class GroupsApi {
     }
 
     return Response<List<GroupRole>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Upload Group Nameplate Image
+  /// Sets the group&#39;s nameplate image and its anchor.
+  ///
+  /// Parameters:
+  /// * [groupId] - Must be a valid group ID.
+  /// * [file] - The binary blob of the png file.
+  /// * [nameplateAnchor]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [GroupNameplate] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<GroupNameplate>> uploadGroupNameplateImage({
+    required String groupId,
+    required MultipartFile file,
+    GroupNameplateAnchor? nameplateAnchor,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/groups/{groupId}/nameplate/image'.replaceAll(
+      '{'
+      r'groupId'
+      '}',
+      groupId.toString(),
+    );
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'authCookie',
+            'keyName': 'auth',
+            'where': '',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'multipart/form-data',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = FormData.fromMap(<String, dynamic>{
+        r'file': file,
+        if (nameplateAnchor != null) r'nameplateAnchor': nameplateAnchor,
+      });
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(_dio.options, _path),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    GroupNameplate? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<GroupNameplate, GroupNameplate>(
+              rawData,
+              'GroupNameplate',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<GroupNameplate>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

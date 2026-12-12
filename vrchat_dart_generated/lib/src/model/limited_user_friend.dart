@@ -67,7 +67,7 @@ class LimitedUserFriend {
     required this.tags,
   });
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// A `Color`, or an empty string.
   @JsonKey(name: r'bannerColor', required: false, includeIfNull: false)
   final String? bannerColor;
 

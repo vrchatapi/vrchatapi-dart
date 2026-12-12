@@ -23,7 +23,11 @@ part 'limited_instance.g.dart';
 class LimitedInstance {
   /// Returns a new [LimitedInstance] instance.
   LimitedInstance({
+    required this.accessType,
+
     this.active = true,
+
+    required this.calendarEntryId,
 
     required this.capacity,
 
@@ -35,15 +39,21 @@ class LimitedInstance {
 
     required this.disabledPropAbilities,
 
-    required this.displayName,
+    this.displayName,
 
     required this.displayVibeId,
 
     required this.dominantLanguage,
 
+    required this.friendIcons,
+
+    required this.friendOccupants,
+
     this.full = false,
 
     this.groupAccessType,
+
+    this.hasCapacityForYou,
 
     required this.id,
 
@@ -61,7 +71,11 @@ class LimitedInstance {
 
     required this.nUsers,
 
+    required this.ownerIconUrl,
+
     required this.ownerId,
+
+    required this.ownerName,
 
     this.permanent = false,
 
@@ -96,8 +110,15 @@ class LimitedInstance {
     required this.worldId,
   });
 
+  /// `type`, `groupAccessType` and `canRequestInvite` folded into one value.  | `type` | `groupAccessType` | `canRequestInvite` | `accessType` | | --- | --- | --- | --- | | `public` | | | `public` | | `friends` | | | `friends` | | `hidden` | | | `friendsPlus` | | `private` | | `false` | `invite` | | `private` | | `true` | `invitePlus` | | `group` | `public` | | `groupPublic` | | `group` | `plus` | | `groupPlus` | | `group` | `members` | | `group` |
+  @JsonKey(name: r'accessType', required: true, includeIfNull: false)
+  final String accessType;
+
   @JsonKey(name: r'active', required: true, includeIfNull: false)
   final bool active;
+
+  @JsonKey(name: r'calendarEntryId', required: true, includeIfNull: false)
+  final String calendarEntryId;
 
   // minimum: 0
   @JsonKey(name: r'capacity', required: true, includeIfNull: false)
@@ -106,29 +127,40 @@ class LimitedInstance {
   @JsonKey(name: r'categoryId', required: true, includeIfNull: false)
   final String categoryId;
 
+  /// The `languages` the instance was created with.
   @JsonKey(name: r'creationLanguages', required: true, includeIfNull: false)
-  final List<Object> creationLanguages;
+  final List<String> creationLanguages;
 
   @JsonKey(name: r'description', required: true, includeIfNull: true)
   final String? description;
 
   @JsonKey(name: r'disabledPropAbilities', required: true, includeIfNull: false)
-  final List<Object> disabledPropAbilities;
+  final List<String> disabledPropAbilities;
 
-  @JsonKey(name: r'displayName', required: true, includeIfNull: true)
+  @JsonKey(name: r'displayName', required: false, includeIfNull: false)
   final String? displayName;
 
   @JsonKey(name: r'displayVibeId', required: true, includeIfNull: false)
   final String displayVibeId;
 
+  /// A BCP-47 language tag.
   @JsonKey(name: r'dominantLanguage', required: true, includeIfNull: false)
   final String dominantLanguage;
+
+  @JsonKey(name: r'friendIcons', required: true, includeIfNull: false)
+  final List<Object> friendIcons;
+
+  @JsonKey(name: r'friendOccupants', required: true, includeIfNull: false)
+  final List<Object> friendOccupants;
 
   @JsonKey(name: r'full', required: true, includeIfNull: false)
   final bool full;
 
   @JsonKey(name: r'groupAccessType', required: false, includeIfNull: false)
   final GroupAccessType? groupAccessType;
+
+  @JsonKey(name: r'hasCapacityForYou', required: false, includeIfNull: false)
+  final bool? hasCapacityForYou;
 
   /// InstanceID can be \"offline\" on User profiles if you are not friends with that user and \"private\" if you are friends and user is in private instance.
   @JsonKey(name: r'id', required: true, includeIfNull: false)
@@ -163,9 +195,17 @@ class LimitedInstance {
   @JsonKey(name: r'n_users', required: true, includeIfNull: false)
   final int nUsers;
 
+  /// The icon of the group `ownerId` names, or `null` when `ownerId` is.
+  @JsonKey(name: r'ownerIconUrl', required: true, includeIfNull: true)
+  final String? ownerIconUrl;
+
   /// A groupId if the instance type is \"group\", null if instance type is public, or a userId otherwise
   @JsonKey(name: r'ownerId', required: true, includeIfNull: true)
   final String? ownerId;
+
+  /// The `name` of the group `ownerId` names, or `null` when `ownerId` is.
+  @JsonKey(name: r'ownerName', required: true, includeIfNull: true)
+  final String? ownerName;
 
   @JsonKey(name: r'permanent', required: true, includeIfNull: false)
   final bool permanent;
@@ -208,7 +248,7 @@ class LimitedInstance {
   final int userCount;
 
   @JsonKey(name: r'userIcons', required: true, includeIfNull: false)
-  final List<String> userIcons;
+  final List<String?> userIcons;
 
   @JsonKey(name: r'vibeIds', required: true, includeIfNull: false)
   final List<String> vibeIds;
@@ -224,7 +264,9 @@ class LimitedInstance {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is LimitedInstance &&
+          other.accessType == accessType &&
           other.active == active &&
+          other.calendarEntryId == calendarEntryId &&
           other.capacity == capacity &&
           other.categoryId == categoryId &&
           other.creationLanguages == creationLanguages &&
@@ -233,8 +275,11 @@ class LimitedInstance {
           other.displayName == displayName &&
           other.displayVibeId == displayVibeId &&
           other.dominantLanguage == dominantLanguage &&
+          other.friendIcons == friendIcons &&
+          other.friendOccupants == friendOccupants &&
           other.full == full &&
           other.groupAccessType == groupAccessType &&
+          other.hasCapacityForYou == hasCapacityForYou &&
           other.id == id &&
           other.instanceId == instanceId &&
           other.languageRatio == languageRatio &&
@@ -243,7 +288,9 @@ class LimitedInstance {
           other.location == location &&
           other.minimumAvatarPerformance == minimumAvatarPerformance &&
           other.nUsers == nUsers &&
+          other.ownerIconUrl == ownerIconUrl &&
           other.ownerId == ownerId &&
+          other.ownerName == ownerName &&
           other.permanent == permanent &&
           other.photonRegion == photonRegion &&
           other.platforms == platforms &&
@@ -263,7 +310,9 @@ class LimitedInstance {
 
   @override
   int get hashCode =>
+      accessType.hashCode +
       active.hashCode +
+      calendarEntryId.hashCode +
       capacity.hashCode +
       categoryId.hashCode +
       creationLanguages.hashCode +
@@ -272,8 +321,11 @@ class LimitedInstance {
       (displayName == null ? 0 : displayName.hashCode) +
       displayVibeId.hashCode +
       dominantLanguage.hashCode +
+      friendIcons.hashCode +
+      friendOccupants.hashCode +
       full.hashCode +
       groupAccessType.hashCode +
+      hasCapacityForYou.hashCode +
       id.hashCode +
       instanceId.hashCode +
       languageRatio.hashCode +
@@ -284,7 +336,9 @@ class LimitedInstance {
           ? 0
           : minimumAvatarPerformance.hashCode) +
       nUsers.hashCode +
+      (ownerIconUrl == null ? 0 : ownerIconUrl.hashCode) +
       (ownerId == null ? 0 : ownerId.hashCode) +
+      (ownerName == null ? 0 : ownerName.hashCode) +
       permanent.hashCode +
       photonRegion.hashCode +
       platforms.hashCode +

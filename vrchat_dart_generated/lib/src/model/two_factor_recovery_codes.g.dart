@@ -16,9 +16,7 @@ TwoFactorRecoveryCodes _$TwoFactorRecoveryCodesFromJson(
       'otp',
       (v) => (v as List<dynamic>?)
           ?.map(
-            (e) => TwoFactorRecoveryCodesOtpInner.fromJson(
-              e as Map<String, dynamic>,
-            ),
+            (e) => TwoFactorRecoveryCode.fromJson(e as Map<String, dynamic>),
           )
           .toList(),
     ),

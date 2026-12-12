@@ -16,24 +16,24 @@ part 'user_note_target_user.g.dart';
 )
 class UserNoteTargetUser {
   /// Returns a new [UserNoteTargetUser] instance.
-  UserNoteTargetUser({this.id, this.displayName});
+  UserNoteTargetUser({this.displayName, this.id});
+
+  @JsonKey(name: r'displayName', required: false, includeIfNull: false)
+  final String? displayName;
 
   /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
   @JsonKey(name: r'id', required: false, includeIfNull: false)
   final String? id;
 
-  @JsonKey(name: r'displayName', required: false, includeIfNull: false)
-  final String? displayName;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is UserNoteTargetUser &&
-          other.id == id &&
-          other.displayName == displayName;
+          other.displayName == displayName &&
+          other.id == id;
 
   @override
-  int get hashCode => id.hashCode + displayName.hashCode;
+  int get hashCode => displayName.hashCode + id.hashCode;
 
   factory UserNoteTargetUser.fromJson(Map<String, dynamic> json) =>
       _$UserNoteTargetUserFromJson(json);

@@ -24,6 +24,7 @@ Method | HTTP request | Description
 [**getEconomyPayoutStatus**](EconomyApi.md#geteconomypayoutstatus) | **GET** /user/{userId}/economy/payouts/status | Get Economy Payout Status
 [**getEconomyPayouts**](EconomyApi.md#geteconomypayouts) | **GET** /user/{userId}/economy/payouts/list | Get Economy Payouts
 [**getEconomyStatus**](EconomyApi.md#geteconomystatus) | **GET** /economy/status | Get Economy Status
+[**getEconomySubscriptions**](EconomyApi.md#geteconomysubscriptions) | **GET** /economy/subscriptions | List Economy Subscriptions
 [**getLicenseGroup**](EconomyApi.md#getlicensegroup) | **GET** /licenseGroups/{licenseGroupId} | Get License Group
 [**getProductListing**](EconomyApi.md#getproductlisting) | **GET** /listing/{productId} | Get Product Listing
 [**getProductListingAlternate**](EconomyApi.md#getproductlistingalternate) | **GET** /products/{productId} | Get Product Listing (alternate)
@@ -34,8 +35,8 @@ Method | HTTP request | Description
 [**getProductPurchaseStacks**](EconomyApi.md#getproductpurchasestacks) | **GET** /economy/purchases/{productPurchaseId}/stacks | Get Product Purchase Stacks
 [**getProductPurchases**](EconomyApi.md#getproductpurchases) | **GET** /economy/purchases | Get Product Purchases
 [**getRecentSubscription**](EconomyApi.md#getrecentsubscription) | **GET** /user/subscription/recent | Get Recent Subscription
-[**getSteamTransaction**](EconomyApi.md#getsteamtransaction) | **GET** /Steam/transactions/{transactionId} | Get Steam Transaction
-[**getSteamTransactions**](EconomyApi.md#getsteamtransactions) | **GET** /Steam/transactions | List Steam Transactions
+[**getSteamTransaction**](EconomyApi.md#getsteamtransaction) | **GET** /steam/transactions/{transactionId} | Get Steam Transaction
+[**getSteamTransactions**](EconomyApi.md#getsteamtransactions) | **GET** /steam/transactions | List Steam Transactions
 [**getStore**](EconomyApi.md#getstore) | **GET** /economy/store | Get Store
 [**getStoreShelves**](EconomyApi.md#getstoreshelves) | **GET** /economy/store/shelves | Get Store Shelves
 [**getSubscriptions**](EconomyApi.md#getsubscriptions) | **GET** /subscriptions | List Subscriptions
@@ -740,6 +741,57 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**EconomyStatus**](EconomyStatus.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getEconomySubscriptions**
+> List<Object> getEconomySubscriptions(subscriberId, n, offset)
+
+List Economy Subscriptions
+
+List a subscriber's economy subscriptions.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getEconomyApi();
+final String subscriberId = subscriberId_example; // String | 
+final int n = 56; // int | The number of objects to return.
+final int offset = 56; // int | A zero-based offset from the default object sorting from where search results start.
+
+try {
+    final response = api.getEconomySubscriptions(subscriberId, n, offset);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling EconomyApi->getEconomySubscriptions: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subscriberId** | **String**|  | 
+ **n** | **int**| The number of objects to return. | [optional] [default to 60]
+ **offset** | **int**| A zero-based offset from the default object sorting from where search results start. | [optional] 
+
+### Return type
+
+**List&lt;Object&gt;**
 
 ### Authorization
 

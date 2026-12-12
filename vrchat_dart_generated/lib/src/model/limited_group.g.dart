@@ -38,8 +38,16 @@ LimitedGroup _$LimitedGroupFromJson(Map<String, dynamic> json) =>
           (v) => $enumDecodeNullable(_$GroupMemberStatusEnumMap, v),
         ),
         name: $checkedConvert('name', (v) => v as String?),
+        nameplateAnchor: $checkedConvert(
+          'nameplateAnchor',
+          (v) => $enumDecodeNullable(_$GroupNameplateAnchorEnumMap, v),
+        ),
         nameplateId: $checkedConvert('nameplateId', (v) => v),
         nameplateUrl: $checkedConvert('nameplateUrl', (v) => v),
+        onlineMemberCount: $checkedConvert(
+          'onlineMemberCount',
+          (v) => (v as num?)?.toInt(),
+        ),
         ownerId: $checkedConvert('ownerId', (v) => v as String?),
         rules: $checkedConvert('rules', (v) => v as String?),
         shortCode: $checkedConvert('shortCode', (v) => v as String?),
@@ -67,8 +75,10 @@ Map<String, dynamic> _$LimitedGroupToJson(
   'memberCount': ?instance.memberCount,
   'membershipStatus': ?_$GroupMemberStatusEnumMap[instance.membershipStatus],
   'name': ?instance.name,
+  'nameplateAnchor': ?_$GroupNameplateAnchorEnumMap[instance.nameplateAnchor],
   'nameplateId': ?instance.nameplateId,
   'nameplateUrl': ?instance.nameplateUrl,
+  'onlineMemberCount': ?instance.onlineMemberCount,
   'ownerId': ?instance.ownerId,
   'rules': ?instance.rules,
   'shortCode': ?instance.shortCode,
@@ -82,4 +92,9 @@ const _$GroupMemberStatusEnumMap = {
   GroupMemberStatus.member: 'member',
   GroupMemberStatus.requested: 'requested',
   GroupMemberStatus.userblocked: 'userblocked',
+};
+
+const _$GroupNameplateAnchorEnumMap = {
+  GroupNameplateAnchor.anchored: 'anchored',
+  GroupNameplateAnchor.centered: 'centered',
 };

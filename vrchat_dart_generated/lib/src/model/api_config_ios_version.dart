@@ -14,9 +14,9 @@ part 'api_config_ios_version.g.dart';
   disallowUnrecognizedKeys: false,
   explicitToJson: true,
 )
-class APIConfigIosVersion {
-  /// Returns a new [APIConfigIosVersion] instance.
-  APIConfigIosVersion({required this.major, required this.minor});
+class APIConfigIOSVersion {
+  /// Returns a new [APIConfigIOSVersion] instance.
+  APIConfigIOSVersion({required this.major, required this.minor});
 
   @JsonKey(name: r'major', required: true, includeIfNull: false)
   final int major;
@@ -27,17 +27,17 @@ class APIConfigIosVersion {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is APIConfigIosVersion &&
+      other is APIConfigIOSVersion &&
           other.major == major &&
           other.minor == minor;
 
   @override
   int get hashCode => major.hashCode + minor.hashCode;
 
-  factory APIConfigIosVersion.fromJson(Map<String, dynamic> json) =>
-      _$APIConfigIosVersionFromJson(json);
+  factory APIConfigIOSVersion.fromJson(Map<String, dynamic> json) =>
+      _$APIConfigIOSVersionFromJson(json);
 
-  Map<String, dynamic> toJson() => _$APIConfigIosVersionToJson(this);
+  Map<String, dynamic> toJson() => _$APIConfigIOSVersionToJson(this);
 
   @override
   String toString() {

@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:vrchat_dart_generated/src/model/file_analysis_avatar_stats.dart';
+import 'package:vrchat_dart_generated/src/model/performance_ratings.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -46,7 +47,7 @@ class FileAnalysis {
   final int fileSize;
 
   @JsonKey(name: r'performanceRating', required: false, includeIfNull: false)
-  final String? performanceRating;
+  final PerformanceRatings? performanceRating;
 
   @JsonKey(name: r'success', required: true, includeIfNull: false)
   final bool success;

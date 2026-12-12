@@ -13,6 +13,7 @@ CreateWorldRequest _$CreateWorldRequestFromJson(
 ) => $checkedCreate('CreateWorldRequest', json, ($checkedConvert) {
   $checkKeys(json, requiredKeys: const ['assetUrl', 'imageUrl', 'name']);
   final val = CreateWorldRequest(
+    aiDisclosure: $checkedConvert('aiDisclosure', (v) => v as String?),
     assetUrl: $checkedConvert('assetUrl', (v) => v as String),
     assetVersion: $checkedConvert('assetVersion', (v) => (v as num?)?.toInt()),
     authorId: $checkedConvert('authorId', (v) => v as String?),
@@ -42,6 +43,7 @@ CreateWorldRequest _$CreateWorldRequestFromJson(
 
 Map<String, dynamic> _$CreateWorldRequestToJson(CreateWorldRequest instance) =>
     <String, dynamic>{
+      'aiDisclosure': ?instance.aiDisclosure,
       'assetUrl': instance.assetUrl,
       'assetVersion': ?instance.assetVersion,
       'authorId': ?instance.authorId,

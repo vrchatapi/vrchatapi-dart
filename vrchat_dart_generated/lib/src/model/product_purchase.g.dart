@@ -92,7 +92,7 @@ ProductPurchase _$ProductPurchaseFromJson(
     purchaseActive: $checkedConvert('purchaseActive', (v) => v as bool),
     purchaseContext: $checkedConvert(
       'purchaseContext',
-      (v) => ProductPurchasePurchaseContext.fromJson(v as Map<String, dynamic>),
+      (v) => ProductPurchaseContext.fromJson(v as Map<String, dynamic>),
     ),
     purchaseCurrentStatus: $checkedConvert(
       'purchaseCurrentStatus',

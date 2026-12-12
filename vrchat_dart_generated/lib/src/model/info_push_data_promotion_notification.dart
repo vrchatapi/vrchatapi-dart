@@ -23,7 +23,7 @@ class InfoPushDataPromotionNotification {
 
     required this.imageUrl,
 
-    required this.parameter,
+    this.parameter,
 
     required this.title,
   });
@@ -37,8 +37,8 @@ class InfoPushDataPromotionNotification {
   @JsonKey(name: r'imageUrl', required: true, includeIfNull: false)
   final String imageUrl;
 
-  @JsonKey(name: r'parameter', required: true, includeIfNull: false)
-  final String parameter;
+  @JsonKey(name: r'parameter', required: false, includeIfNull: false)
+  final String? parameter;
 
   @JsonKey(name: r'title', required: true, includeIfNull: false)
   final String title;

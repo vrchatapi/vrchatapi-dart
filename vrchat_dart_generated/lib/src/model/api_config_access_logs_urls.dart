@@ -14,9 +14,9 @@ part 'api_config_access_logs_urls.g.dart';
   disallowUnrecognizedKeys: false,
   explicitToJson: true,
 )
-class APIConfigAccessLogsUrls {
-  /// Returns a new [APIConfigAccessLogsUrls] instance.
-  APIConfigAccessLogsUrls({this.default_, this.pico, this.quest, this.xRElite});
+class APIConfigAccessLogsURLs {
+  /// Returns a new [APIConfigAccessLogsURLs] instance.
+  APIConfigAccessLogsURLs({this.default_, this.pico, this.quest, this.xRElite});
 
   @JsonKey(name: r'Default', required: false, includeIfNull: false)
   final String? default_;
@@ -33,7 +33,7 @@ class APIConfigAccessLogsUrls {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is APIConfigAccessLogsUrls &&
+      other is APIConfigAccessLogsURLs &&
           other.default_ == default_ &&
           other.pico == pico &&
           other.quest == quest &&
@@ -43,10 +43,10 @@ class APIConfigAccessLogsUrls {
   int get hashCode =>
       default_.hashCode + pico.hashCode + quest.hashCode + xRElite.hashCode;
 
-  factory APIConfigAccessLogsUrls.fromJson(Map<String, dynamic> json) =>
-      _$APIConfigAccessLogsUrlsFromJson(json);
+  factory APIConfigAccessLogsURLs.fromJson(Map<String, dynamic> json) =>
+      _$APIConfigAccessLogsURLsFromJson(json);
 
-  Map<String, dynamic> toJson() => _$APIConfigAccessLogsUrlsToJson(this);
+  Map<String, dynamic> toJson() => _$APIConfigAccessLogsURLsToJson(this);
 
   @override
   String toString() {

@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:vrchat_dart_generated/src/model/performance_ratings.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -31,19 +32,19 @@ class AvatarPerformance {
   });
 
   @JsonKey(name: r'android', required: false, includeIfNull: false)
-  final String? android;
+  final PerformanceRatings? android;
 
   @JsonKey(name: r'android-sort', required: false, includeIfNull: false)
   final int? androidSort;
 
   @JsonKey(name: r'ios', required: false, includeIfNull: false)
-  final String? ios;
+  final PerformanceRatings? ios;
 
   @JsonKey(name: r'ios-sort', required: false, includeIfNull: false)
   final int? iosSort;
 
   @JsonKey(name: r'standalonewindows', required: false, includeIfNull: false)
-  final String? standalonewindows;
+  final PerformanceRatings? standalonewindows;
 
   @JsonKey(
     name: r'standalonewindows-sort',

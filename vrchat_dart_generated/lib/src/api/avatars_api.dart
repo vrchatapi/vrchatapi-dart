@@ -15,6 +15,7 @@ import 'package:vrchat_dart_generated/src/model/create_avatar_request.dart';
 import 'package:vrchat_dart_generated/src/model/current_user.dart';
 import 'package:vrchat_dart_generated/src/model/order_option.dart';
 import 'package:vrchat_dart_generated/src/model/release_status.dart';
+import 'package:vrchat_dart_generated/src/model/search_avatars_marketplace.dart';
 import 'package:vrchat_dart_generated/src/model/service_queue_stats.dart';
 import 'package:vrchat_dart_generated/src/model/service_status.dart';
 import 'package:vrchat_dart_generated/src/model/sort_option_avatar.dart';
@@ -885,7 +886,7 @@ class AvatarsApi {
   }
 
   /// Search Avatars
-  /// Search and list avatars by query filters. You can only search your own or featured avatars. It is not possible as a normal user to search other peoples avatars.
+  /// Search and list avatars by query filters. Without &#x60;marketplace&#x60;, you can only search your own or featured avatars.
   ///
   /// Parameters:
   /// * [featured] - Filters on featured results.
@@ -902,6 +903,14 @@ class AvatarsApi {
   /// * [minUnityVersion] - The minimum Unity version supported by the asset.
   /// * [platform] - The platform the asset supports.
   /// * [isInternalVariant] - Not quite sure what this actually does (exists on the website but doesn't seem to be used)
+  /// * [marketplace] - Search avatars listed in the marketplace.
+  /// * [search] - Text to search for. Requires `marketplace`.
+  /// * [metadata] - Wrap the results in an AvatarList.
+  /// * [minPrice]
+  /// * [maxPrice]
+  /// * [performanceAtLeast]
+  /// * [minAssetVersion]
+  /// * [maxAssetVersion]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -909,9 +918,9 @@ class AvatarsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [List<Avatar>] as data
+  /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<List<Avatar>>> searchAvatars({
+  Future<Response<Object>> searchAvatars({
     bool? featured,
     SortOptionAvatar? sort,
     String? user,
@@ -926,6 +935,14 @@ class AvatarsApi {
     String? minUnityVersion,
     String? platform,
     bool? isInternalVariant,
+    SearchAvatarsMarketplace? marketplace,
+    String? search,
+    bool? metadata,
+    int? minPrice,
+    int? maxPrice,
+    int? performanceAtLeast,
+    int? minAssetVersion,
+    int? maxAssetVersion,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -966,6 +983,14 @@ class AvatarsApi {
       if (minUnityVersion != null) r'minUnityVersion': minUnityVersion,
       if (platform != null) r'platform': platform,
       if (isInternalVariant != null) r'isInternalVariant': isInternalVariant,
+      if (marketplace != null) r'marketplace': marketplace,
+      if (search != null) r'search': search,
+      if (metadata != null) r'metadata': metadata,
+      if (minPrice != null) r'minPrice': minPrice,
+      if (maxPrice != null) r'maxPrice': maxPrice,
+      if (performanceAtLeast != null) r'performanceAtLeast': performanceAtLeast,
+      if (minAssetVersion != null) r'minAssetVersion': minAssetVersion,
+      if (maxAssetVersion != null) r'maxAssetVersion': maxAssetVersion,
     };
 
     final _response = await _dio.request<Object>(
@@ -977,17 +1002,13 @@ class AvatarsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    List<Avatar>? _responseData;
+    Object? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<Avatar>, Avatar>(
-              rawData,
-              'List<Avatar>',
-              growable: true,
-            );
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -998,7 +1019,7 @@ class AvatarsApi {
       );
     }
 
-    return Response<List<Avatar>>(
+    return Response<Object>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

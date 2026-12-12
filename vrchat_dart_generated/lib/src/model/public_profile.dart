@@ -7,6 +7,7 @@ import 'package:vrchat_dart_generated/src/model/limited_world.dart';
 import 'package:vrchat_dart_generated/src/model/profile_represented_group.dart';
 import 'package:vrchat_dart_generated/src/model/world_favorite_list.dart';
 import 'package:vrchat_dart_generated/src/model/banner_type.dart';
+import 'package:vrchat_dart_generated/src/model/profile_background_type.dart';
 import 'package:vrchat_dart_generated/src/model/user_status.dart';
 import 'package:vrchat_dart_generated/src/model/profile_groups.dart';
 import 'package:vrchat_dart_generated/src/model/badge.dart';
@@ -128,7 +129,7 @@ class PublicProfile {
   @JsonKey(name: r'ageVerified', required: false, includeIfNull: false)
   final bool? ageVerified;
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// A `Color`, or an empty string.
   @JsonKey(
     name: r'backgroundGradientBottom',
     required: false,
@@ -136,7 +137,7 @@ class PublicProfile {
   )
   final String? backgroundGradientBottom;
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// A `Color`, or an empty string.
   @JsonKey(
     name: r'backgroundGradientTop',
     required: false,
@@ -151,12 +152,12 @@ class PublicProfile {
   final String? backgroundTextureId;
 
   @JsonKey(name: r'backgroundType', required: false, includeIfNull: false)
-  final String? backgroundType;
+  final ProfileBackgroundType? backgroundType;
 
   @JsonKey(name: r'badges', required: false, includeIfNull: false)
   final List<Badge>? badges;
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// A `Color`, or an empty string.
   @JsonKey(name: r'bannerColor', required: false, includeIfNull: false)
   final String? bannerColor;
 
@@ -256,18 +257,18 @@ class PublicProfile {
   @JsonKey(name: r'statusDescription', required: false, includeIfNull: false)
   final String? statusDescription;
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// Six hexadecimal digits, without a leading `#`.
   @JsonKey(name: r'themeButtonColor', required: false, includeIfNull: false)
   final String? themeButtonColor;
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// Six hexadecimal digits, without a leading `#`.
   @JsonKey(name: r'themeIconColor', required: false, includeIfNull: false)
   final String? themeIconColor;
 
   @JsonKey(name: r'themeId', required: false, includeIfNull: false)
   final String? themeId;
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// Six hexadecimal digits, without a leading `#`.
   @JsonKey(name: r'themeSubtextColor', required: false, includeIfNull: false)
   final String? themeSubtextColor;
 

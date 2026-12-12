@@ -123,7 +123,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **discoverCalendarEvents**
-> CalendarEventDiscovery discoverCalendarEvents(scope, categories, tags, featuredResults, nonFeaturedResults, personalizedResults, minimumInterestCount, minimumRemainingMinutes, upcomingOffsetMinutes, n, nextCursor)
+> CalendarEventDiscovery discoverCalendarEvents(scope, categories, tags, featuredResults, nonFeaturedResults, personalizedResults, minimumInterestCount, minimumRemainingMinutes, upcomingOffsetMinutes, n, nextCursor, requireLinkedInstance, upcomingSort)
 
 Discover calendar events
 
@@ -149,9 +149,11 @@ final int minimumRemainingMinutes = 10; // int | Filter for calendar event disco
 final int upcomingOffsetMinutes = 10080; // int | Filter for calendar event discovery.
 final int n = 56; // int | The number of objects to return.
 final String nextCursor = nextCursor_example; // String | Cursor returned from previous calendar discovery queries (see nextCursor property of the schema CalendarEventDiscovery).
+final bool requireLinkedInstance = true; // bool | 
+final CalendarEventDiscoverySort upcomingSort = ; // CalendarEventDiscoverySort | 
 
 try {
-    final response = api.discoverCalendarEvents(scope, categories, tags, featuredResults, nonFeaturedResults, personalizedResults, minimumInterestCount, minimumRemainingMinutes, upcomingOffsetMinutes, n, nextCursor);
+    final response = api.discoverCalendarEvents(scope, categories, tags, featuredResults, nonFeaturedResults, personalizedResults, minimumInterestCount, minimumRemainingMinutes, upcomingOffsetMinutes, n, nextCursor, requireLinkedInstance, upcomingSort);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling CalendarApi->discoverCalendarEvents: $e\n');
@@ -173,6 +175,8 @@ Name | Type | Description  | Notes
  **upcomingOffsetMinutes** | **int**| Filter for calendar event discovery. | [optional] 
  **n** | **int**| The number of objects to return. | [optional] [default to 60]
  **nextCursor** | **String**| Cursor returned from previous calendar discovery queries (see nextCursor property of the schema CalendarEventDiscovery). | [optional] 
+ **requireLinkedInstance** | **bool**|  | [optional] 
+ **upcomingSort** | [**CalendarEventDiscoverySort**](.md)|  | [optional] 
 
 ### Return type
 

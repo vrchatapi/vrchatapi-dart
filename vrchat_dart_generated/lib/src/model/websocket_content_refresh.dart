@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:vrchat_dart_generated/src/model/inventory_item_type.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_content_refresh_action_type.dart';
 
 import 'package:json_annotation/json_annotation.dart';
@@ -27,7 +26,7 @@ class WebsocketContentRefresh {
 
     required this.itemId,
 
-    required this.itemType,
+    this.itemType = 'bundle',
   });
 
   @JsonKey(name: r'actionType', required: true, includeIfNull: false)
@@ -43,7 +42,7 @@ class WebsocketContentRefresh {
   final String itemId;
 
   @JsonKey(name: r'itemType', required: true, includeIfNull: false)
-  final InventoryItemType itemType;
+  final String itemType;
 
   @override
   bool operator ==(Object other) =>

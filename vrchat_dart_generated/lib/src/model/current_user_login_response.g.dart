@@ -195,7 +195,7 @@ CurrentUserLoginResponse _$CurrentUserLoginResponseFromJson(
         'platform_history',
         (v) => (v as List<dynamic>?)
             ?.map(
-              (e) => PlatformHistoryEntry.fromJson(e as Map<String, dynamic>),
+              (e) => PlatformHistoryItem.fromJson(e as Map<String, dynamic>),
             )
             .toList(),
       ),
@@ -418,7 +418,6 @@ Map<String, dynamic> _$CurrentUserLoginResponseToJson(
 const _$AgeVerificationStatusEnumMap = {
   AgeVerificationStatus.plus18: '18+',
   AgeVerificationStatus.hidden: 'hidden',
-  AgeVerificationStatus.verified: 'verified',
 };
 
 const _$BannerTypeEnumMap = {

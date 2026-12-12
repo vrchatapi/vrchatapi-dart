@@ -513,11 +513,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **searchAvatars**
-> List<Avatar> searchAvatars(featured, sort, user, userId, n, order, offset, tag, notag, releaseStatus, maxUnityVersion, minUnityVersion, platform, isInternalVariant)
+> Object searchAvatars(featured, sort, user, userId, n, order, offset, tag, notag, releaseStatus, maxUnityVersion, minUnityVersion, platform, isInternalVariant, marketplace, search, metadata, minPrice, maxPrice, performanceAtLeast, minAssetVersion, maxAssetVersion)
 
 Search Avatars
 
-Search and list avatars by query filters. You can only search your own or featured avatars. It is not possible as a normal user to search other peoples avatars.
+Search and list avatars by query filters. Without `marketplace`, you can only search your own or featured avatars.
 
 ### Example
 ```dart
@@ -542,9 +542,17 @@ final String maxUnityVersion = maxUnityVersion_example; // String | The maximum 
 final String minUnityVersion = minUnityVersion_example; // String | The minimum Unity version supported by the asset.
 final String platform = platform_example; // String | The platform the asset supports.
 final bool isInternalVariant = false; // bool | Not quite sure what this actually does (exists on the website but doesn't seem to be used)
+final SearchAvatarsMarketplace marketplace = ; // SearchAvatarsMarketplace | Search avatars listed in the marketplace.
+final String search = search_example; // String | Text to search for. Requires `marketplace`.
+final bool metadata = true; // bool | Wrap the results in an AvatarList.
+final int minPrice = 56; // int | 
+final int maxPrice = 56; // int | 
+final int performanceAtLeast = 56; // int | 
+final int minAssetVersion = 56; // int | 
+final int maxAssetVersion = 56; // int | 
 
 try {
-    final response = api.searchAvatars(featured, sort, user, userId, n, order, offset, tag, notag, releaseStatus, maxUnityVersion, minUnityVersion, platform, isInternalVariant);
+    final response = api.searchAvatars(featured, sort, user, userId, n, order, offset, tag, notag, releaseStatus, maxUnityVersion, minUnityVersion, platform, isInternalVariant, marketplace, search, metadata, minPrice, maxPrice, performanceAtLeast, minAssetVersion, maxAssetVersion);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling AvatarsApi->searchAvatars: $e\n');
@@ -569,10 +577,18 @@ Name | Type | Description  | Notes
  **minUnityVersion** | **String**| The minimum Unity version supported by the asset. | [optional] 
  **platform** | **String**| The platform the asset supports. | [optional] 
  **isInternalVariant** | **bool**| Not quite sure what this actually does (exists on the website but doesn't seem to be used) | [optional] 
+ **marketplace** | [**SearchAvatarsMarketplace**](.md)| Search avatars listed in the marketplace. | [optional] 
+ **search** | **String**| Text to search for. Requires `marketplace`. | [optional] 
+ **metadata** | **bool**| Wrap the results in an AvatarList. | [optional] 
+ **minPrice** | **int**|  | [optional] 
+ **maxPrice** | **int**|  | [optional] 
+ **performanceAtLeast** | **int**|  | [optional] 
+ **minAssetVersion** | **int**|  | [optional] 
+ **maxAssetVersion** | **int**|  | [optional] 
 
 ### Return type
 
-[**List&lt;Avatar&gt;**](Avatar.md)
+**Object**
 
 ### Authorization
 

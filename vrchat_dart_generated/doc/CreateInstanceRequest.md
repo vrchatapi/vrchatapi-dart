@@ -20,6 +20,8 @@ Name | Type | Description | Notes
 **hardClose** | **bool** | Currently unused, but will eventually be a flag to set if the closing of the instance should kick people. | [optional] [default to false]
 **instancePersistenceEnabled** | **bool** |  | [optional] 
 **inviteOnly** | **bool** |  | [optional] [default to false]
+**languages** | **List&lt;String&gt;** | Returned as the instance's `creationLanguages`. | [optional] 
+**minimumAvatarPerformance** | [**CreateInstanceRequestMinimumAvatarPerformance**](CreateInstanceRequestMinimumAvatarPerformance.md) |  | [optional] 
 **ownerId** | **String** | A groupId if the instance type is \"group\", null if instance type is public, or a userId otherwise | [optional] 
 **playerPersistenceEnabled** | **bool** |  | [optional] 
 **queueEnabled** | **bool** |  | [optional] [default to false]

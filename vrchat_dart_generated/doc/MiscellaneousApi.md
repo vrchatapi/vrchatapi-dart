@@ -18,6 +18,7 @@ Method | HTTP request | Description
 [**getFrontendBranches**](MiscellaneousApi.md#getfrontendbranches) | **GET** /frontend/branches | List Frontend Branches
 [**getHealth**](MiscellaneousApi.md#gethealth) | **GET** /health | Check API Health
 [**getInfoPush**](MiscellaneousApi.md#getinfopush) | **GET** /infoPush | Show Information Notices
+[**getInfoPushContent**](MiscellaneousApi.md#getinfopushcontent) | **GET** /infoPush/{entryId}/content | Get Content Shelf Results
 [**getJavaScript**](MiscellaneousApi.md#getjavascript) | **GET** /js/app.js | Download JavaScript
 [**getPermission**](MiscellaneousApi.md#getpermission) | **GET** /permissions/{permissionId} | Get Permission
 [**getSystemTime**](MiscellaneousApi.md#getsystemtime) | **GET** /time | Current System Time
@@ -167,7 +168,7 @@ Fetches the CSS code to the frontend React website.
 import 'package:vrchat_dart_generated/api.dart';
 
 final api = VrchatDartGenerated().getMiscellaneousApi();
-final String variant = variant_example; // String | Specifies which `variant` of the site. Public is the end-user site, while `internal` is the staff-only site with special pages for moderation and management.
+final FrontendVariant variant = ; // FrontendVariant | Specifies which `variant` of the site. Public is the end-user site, while `internal` is the staff-only site with special pages for moderation and management.
 final String branch = branch_example; // String | Specifies which git branch the site should load frontend source code from.
 
 try {
@@ -182,7 +183,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **variant** | **String**| Specifies which `variant` of the site. Public is the end-user site, while `internal` is the staff-only site with special pages for moderation and management. | [optional] [default to 'public']
+ **variant** | [**FrontendVariant**](.md)| Specifies which `variant` of the site. Public is the end-user site, while `internal` is the staff-only site with special pages for moderation and management. | [optional] 
  **branch** | **String**| Specifies which git branch the site should load frontend source code from. | [optional] [default to 'main']
 
 ### Return type
@@ -361,11 +362,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getInfoPush**
-> List<InfoPush> getInfoPush(require, include)
+> List<InfoPush> getInfoPush(require, include, discover)
 
 Show Information Notices
 
-IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.  `include` is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an \"any of\" search.  `require` is used to limit what Information Pushes should be included in the response. This is usually used in combination with `include`, and is an \"all of\" search.
+IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
 
 ### Example
 ```dart
@@ -376,11 +377,12 @@ import 'package:vrchat_dart_generated/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
 
 final api = VrchatDartGenerated().getMiscellaneousApi();
-final String require = require_example; // String | Tags to include (comma-separated). All of the tags needs to be present.
-final String include = include_example; // String | Tags to include (comma-separated). Any of the tags needs to be present.
+final List<String> require = ; // List<String> | Filter by tags. An entry needs all of them.
+final List<String> include = ; // List<String> | Filter by tags. An entry needs at least one of them.
+final bool discover = true; // bool | 
 
 try {
-    final response = api.getInfoPush(require, include);
+    final response = api.getInfoPush(require, include, discover);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling MiscellaneousApi->getInfoPush: $e\n');
@@ -391,12 +393,64 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **require** | **String**| Tags to include (comma-separated). All of the tags needs to be present. | [optional] 
- **include** | **String**| Tags to include (comma-separated). Any of the tags needs to be present. | [optional] 
+ **require** | [**List&lt;String&gt;**](String.md)| Filter by tags. An entry needs all of them. | 
+ **include** | [**List&lt;String&gt;**](String.md)| Filter by tags. An entry needs at least one of them. | 
+ **discover** | **bool**|  | [optional] 
 
 ### Return type
 
 [**List&lt;InfoPush&gt;**](InfoPush.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getInfoPushContent**
+> InfoPushContent getInfoPushContent(entryId, n, nextCursor)
+
+Get Content Shelf Results
+
+Runs the `contentSource` of a `ContentShelf` entry and returns its results. It runs the source's own `params`, including filters the account may not pass to the source's endpoint directly.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getMiscellaneousApi();
+final String entryId = ips_1fddd7dc-7d3f-4fc3-9e0a-f03378d4c520; // String | The ID of a `ContentShelf` entry.
+final int n = 56; // int | The number of results to return. Only a content source with `pagination` pages.
+final String nextCursor = nextCursor_example; // String | The `nextCursor` of the previous page. Only a content source with `pagination` pages.
+
+try {
+    final response = api.getInfoPushContent(entryId, n, nextCursor);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling MiscellaneousApi->getInfoPushContent: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **entryId** | **String**| The ID of a `ContentShelf` entry. | 
+ **n** | **int**| The number of results to return. Only a content source with `pagination` pages. | [optional] 
+ **nextCursor** | **String**| The `nextCursor` of the previous page. Only a content source with `pagination` pages. | [optional] 
+
+### Return type
+
+[**InfoPushContent**](InfoPushContent.md)
 
 ### Authorization
 
@@ -421,7 +475,7 @@ Fetches the JavaScript code to the frontend React website.
 import 'package:vrchat_dart_generated/api.dart';
 
 final api = VrchatDartGenerated().getMiscellaneousApi();
-final String variant = variant_example; // String | Specifies which `variant` of the site. Public is the end-user site, while `internal` is the staff-only site with special pages for moderation and management.
+final FrontendVariant variant = ; // FrontendVariant | Specifies which `variant` of the site. Public is the end-user site, while `internal` is the staff-only site with special pages for moderation and management.
 final String branch = branch_example; // String | Specifies which git branch the site should load frontend source code from.
 
 try {
@@ -436,7 +490,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **variant** | **String**| Specifies which `variant` of the site. Public is the end-user site, while `internal` is the staff-only site with special pages for moderation and management. | [optional] [default to 'public']
+ **variant** | [**FrontendVariant**](.md)| Specifies which `variant` of the site. Public is the end-user site, while `internal` is the staff-only site with special pages for moderation and management. | [optional] 
  **branch** | **String**| Specifies which git branch the site should load frontend source code from. | [optional] [default to 'main']
 
 ### Return type

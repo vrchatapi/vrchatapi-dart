@@ -14,6 +14,7 @@ import 'package:vrchat_dart_generated/src/model/calendar_event.dart';
 import 'package:vrchat_dart_generated/src/model/calendar_event_discovery.dart';
 import 'package:vrchat_dart_generated/src/model/calendar_event_discovery_inclusion.dart';
 import 'package:vrchat_dart_generated/src/model/calendar_event_discovery_scope.dart';
+import 'package:vrchat_dart_generated/src/model/calendar_event_discovery_sort.dart';
 import 'package:vrchat_dart_generated/src/model/create_calendar_event_request.dart';
 import 'package:vrchat_dart_generated/src/model/follow_calendar_event_request.dart';
 import 'package:vrchat_dart_generated/src/model/paginated_calendar_event_list.dart';
@@ -236,6 +237,8 @@ class CalendarApi {
   /// * [upcomingOffsetMinutes] - Filter for calendar event discovery.
   /// * [n] - The number of objects to return.
   /// * [nextCursor] - Cursor returned from previous calendar discovery queries (see nextCursor property of the schema CalendarEventDiscovery).
+  /// * [requireLinkedInstance]
+  /// * [upcomingSort]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -257,6 +260,8 @@ class CalendarApi {
     int? upcomingOffsetMinutes,
     int? n = 60,
     String? nextCursor,
+    bool? requireLinkedInstance,
+    CalendarEventDiscoverySort? upcomingSort,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -298,6 +303,9 @@ class CalendarApi {
         r'upcomingOffsetMinutes': upcomingOffsetMinutes,
       if (n != null) r'n': n,
       if (nextCursor != null) r'nextCursor': nextCursor,
+      if (requireLinkedInstance != null)
+        r'requireLinkedInstance': requireLinkedInstance,
+      if (upcomingSort != null) r'upcomingSort': upcomingSort,
     };
 
     final _response = await _dio.request<Object>(

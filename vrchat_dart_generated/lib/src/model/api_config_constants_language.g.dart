@@ -8,10 +8,10 @@ part of 'api_config_constants_language.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-APIConfigConstantsLANGUAGE _$APIConfigConstantsLANGUAGEFromJson(
+APIConfigConstantsLanguage _$APIConfigConstantsLanguageFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate('APIConfigConstantsLANGUAGE', json, ($checkedConvert) {
-  final val = APIConfigConstantsLANGUAGE(
+) => $checkedCreate('APIConfigConstantsLanguage', json, ($checkedConvert) {
+  final val = APIConfigConstantsLanguage(
     spokenLanguageOptions: $checkedConvert(
       'SPOKEN_LANGUAGE_OPTIONS',
       (v) =>
@@ -21,8 +21,8 @@ APIConfigConstantsLANGUAGE _$APIConfigConstantsLANGUAGEFromJson(
   return val;
 }, fieldKeyMap: const {'spokenLanguageOptions': 'SPOKEN_LANGUAGE_OPTIONS'});
 
-Map<String, dynamic> _$APIConfigConstantsLANGUAGEToJson(
-  APIConfigConstantsLANGUAGE instance,
+Map<String, dynamic> _$APIConfigConstantsLanguageToJson(
+  APIConfigConstantsLanguage instance,
 ) => <String, dynamic>{
   'SPOKEN_LANGUAGE_OPTIONS': ?instance.spokenLanguageOptions,
 };

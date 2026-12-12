@@ -46,6 +46,7 @@ Group _$GroupFromJson(
           ?.map((e) => GroupGallery.fromJson(e as Map<String, dynamic>))
           .toList(),
     ),
+    groupId: $checkedConvert('groupId', (v) => v as String?),
     iconId: $checkedConvert('iconId', (v) => v as String?),
     iconUrl: $checkedConvert('iconUrl', (v) => v as String?),
     id: $checkedConvert('id', (v) => v as String?),
@@ -81,8 +82,12 @@ Group _$GroupFromJson(
           v == null ? null : GroupMyMember.fromJson(v as Map<String, dynamic>),
     ),
     name: $checkedConvert('name', (v) => v as String?),
+    nameplateAnchor: $checkedConvert(
+      'nameplateAnchor',
+      (v) => $enumDecodeNullable(_$GroupNameplateAnchorEnumMap, v),
+    ),
     nameplateId: $checkedConvert('nameplateId', (v) => v),
-    nameplateUrl: $checkedConvert('nameplateUrl', (v) => v),
+    nameplateUrl: $checkedConvert('nameplateUrl', (v) => v as String?),
     onlineMemberCount: $checkedConvert(
       'onlineMemberCount',
       (v) => (v as num?)?.toInt(),
@@ -126,6 +131,7 @@ Map<String, dynamic> _$GroupToJson(Group instance) => <String, dynamic>{
   'description': ?instance.description,
   'discriminator': ?instance.discriminator,
   'galleries': ?instance.galleries?.map((e) => e.toJson()).toList(),
+  'groupId': ?instance.groupId,
   'iconId': ?instance.iconId,
   'iconUrl': ?instance.iconUrl,
   'id': ?instance.id,
@@ -139,6 +145,7 @@ Map<String, dynamic> _$GroupToJson(Group instance) => <String, dynamic>{
   'membershipStatus': ?_$GroupMemberStatusEnumMap[instance.membershipStatus],
   'myMember': ?instance.myMember?.toJson(),
   'name': ?instance.name,
+  'nameplateAnchor': ?_$GroupNameplateAnchorEnumMap[instance.nameplateAnchor],
   'nameplateId': ?instance.nameplateId,
   'nameplateUrl': ?instance.nameplateUrl,
   'onlineMemberCount': ?instance.onlineMemberCount,
@@ -167,6 +174,11 @@ const _$GroupMemberStatusEnumMap = {
   GroupMemberStatus.member: 'member',
   GroupMemberStatus.requested: 'requested',
   GroupMemberStatus.userblocked: 'userblocked',
+};
+
+const _$GroupNameplateAnchorEnumMap = {
+  GroupNameplateAnchor.anchored: 'anchored',
+  GroupNameplateAnchor.centered: 'centered',
 };
 
 const _$GroupPrivacyEnumMap = {

@@ -20,17 +20,17 @@ APIConfigConstants _$APIConfigConstantsFromJson(Map<String, dynamic> json) =>
         final val = APIConfigConstants(
           groups: $checkedConvert(
             'GROUPS',
-            (v) => APIConfigConstantsGROUPS.fromJson(v as Map<String, dynamic>),
+            (v) => APIConfigConstantsGroups.fromJson(v as Map<String, dynamic>),
           ),
           instance: $checkedConvert(
             'INSTANCE',
             (v) =>
-                APIConfigConstantsINSTANCE.fromJson(v as Map<String, dynamic>),
+                APIConfigConstantsInstance.fromJson(v as Map<String, dynamic>),
           ),
           language: $checkedConvert(
             'LANGUAGE',
             (v) =>
-                APIConfigConstantsLANGUAGE.fromJson(v as Map<String, dynamic>),
+                APIConfigConstantsLanguage.fromJson(v as Map<String, dynamic>),
           ),
         );
         return val;

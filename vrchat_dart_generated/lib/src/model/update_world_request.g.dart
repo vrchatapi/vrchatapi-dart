@@ -12,6 +12,7 @@ UpdateWorldRequest _$UpdateWorldRequestFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('UpdateWorldRequest', json, ($checkedConvert) {
   final val = UpdateWorldRequest(
+    aiDisclosure: $checkedConvert('aiDisclosure', (v) => v as String?),
     assetUrl: $checkedConvert('assetUrl', (v) => v as String?),
     assetVersion: $checkedConvert('assetVersion', (v) => v as String?),
     authorId: $checkedConvert('authorId', (v) => v as String?),
@@ -23,6 +24,7 @@ UpdateWorldRequest _$UpdateWorldRequestFromJson(
       (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
     ),
     imageUrl: $checkedConvert('imageUrl', (v) => v as String?),
+    metadata: $checkedConvert('metadata', (v) => v),
     name: $checkedConvert('name', (v) => v as String?),
     platform: $checkedConvert('platform', (v) => v as String?),
     previewYoutubeId: $checkedConvert('previewYoutubeId', (v) => v as String?),
@@ -53,6 +55,7 @@ UpdateWorldRequest _$UpdateWorldRequestFromJson(
 
 Map<String, dynamic> _$UpdateWorldRequestToJson(UpdateWorldRequest instance) =>
     <String, dynamic>{
+      'aiDisclosure': ?instance.aiDisclosure,
       'assetUrl': ?instance.assetUrl,
       'assetVersion': ?instance.assetVersion,
       'authorId': ?instance.authorId,
@@ -61,6 +64,7 @@ Map<String, dynamic> _$UpdateWorldRequestToJson(UpdateWorldRequest instance) =>
       'description': ?instance.description,
       'disabledPropAbilities': ?instance.disabledPropAbilities,
       'imageUrl': ?instance.imageUrl,
+      'metadata': ?instance.metadata,
       'name': ?instance.name,
       'platform': ?instance.platform,
       'previewYoutubeId': ?instance.previewYoutubeId,

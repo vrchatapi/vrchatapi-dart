@@ -13,26 +13,11 @@ EquipInventoryItemRequest _$EquipInventoryItemRequestFromJson(
 ) => $checkedCreate('EquipInventoryItemRequest', json, ($checkedConvert) {
   $checkKeys(json, requiredKeys: const ['equipSlot']);
   final val = EquipInventoryItemRequest(
-    equipSlot: $checkedConvert(
-      'equipSlot',
-      (v) => $enumDecode(_$InventoryEquipSlotEnumMap, v),
-    ),
+    equipSlot: $checkedConvert('equipSlot', (v) => v as String? ?? ''),
   );
   return val;
 });
 
 Map<String, dynamic> _$EquipInventoryItemRequestToJson(
   EquipInventoryItemRequest instance,
-) => <String, dynamic>{
-  'equipSlot': _$InventoryEquipSlotEnumMap[instance.equipSlot]!,
-};
-
-const _$InventoryEquipSlotEnumMap = {
-  InventoryEquipSlot.empty: '',
-  InventoryEquipSlot.drone: 'drone',
-  InventoryEquipSlot.iconFrame: 'iconFrame',
-  InventoryEquipSlot.nameplateEffect: 'nameplateEffect',
-  InventoryEquipSlot.portal: 'portal',
-  InventoryEquipSlot.profileEffect: 'profileEffect',
-  InventoryEquipSlot.warp: 'warp',
-};
+) => <String, dynamic>{'equipSlot': instance.equipSlot};

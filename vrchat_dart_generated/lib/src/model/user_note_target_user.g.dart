@@ -11,11 +11,11 @@ part of 'user_note_target_user.dart';
 UserNoteTargetUser _$UserNoteTargetUserFromJson(Map<String, dynamic> json) =>
     $checkedCreate('UserNoteTargetUser', json, ($checkedConvert) {
       final val = UserNoteTargetUser(
-        id: $checkedConvert('id', (v) => v as String?),
         displayName: $checkedConvert('displayName', (v) => v as String?),
+        id: $checkedConvert('id', (v) => v as String?),
       );
       return val;
     });
 
 Map<String, dynamic> _$UserNoteTargetUserToJson(UserNoteTargetUser instance) =>
-    <String, dynamic>{'id': ?instance.id, 'displayName': ?instance.displayName};
+    <String, dynamic>{'displayName': ?instance.displayName, 'id': ?instance.id};

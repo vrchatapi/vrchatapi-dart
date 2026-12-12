@@ -16,10 +16,10 @@ part 'websocket_notification_v2_delete.g.dart';
 )
 class WebsocketNotificationV2Delete {
   /// Returns a new [WebsocketNotificationV2Delete] instance.
-  WebsocketNotificationV2Delete({required this.id, required this.version});
+  WebsocketNotificationV2Delete({required this.ids, required this.version});
 
-  @JsonKey(name: r'id', required: true, includeIfNull: false)
-  final String id;
+  @JsonKey(name: r'ids', required: true, includeIfNull: false)
+  final List<String> ids;
 
   @JsonKey(name: r'version', required: true, includeIfNull: false)
   final int version;
@@ -28,11 +28,11 @@ class WebsocketNotificationV2Delete {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is WebsocketNotificationV2Delete &&
-          other.id == id &&
+          other.ids == ids &&
           other.version == version;
 
   @override
-  int get hashCode => id.hashCode + version.hashCode;
+  int get hashCode => ids.hashCode + version.hashCode;
 
   factory WebsocketNotificationV2Delete.fromJson(Map<String, dynamic> json) =>
       _$WebsocketNotificationV2DeleteFromJson(json);

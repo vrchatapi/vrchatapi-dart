@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **contentType** | **String** |  | 
 **fileId** | **String** |  | 
 **itemId** | **String** |  | 
-**itemType** | [**InventoryItemType**](InventoryItemType.md) |  | 
+**itemType** | **String** |  | [default to 'bundle']
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

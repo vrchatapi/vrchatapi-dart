@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **locationGiftingNonSubPrioEnabled** | **bool** | Toggles whether users without a current VRC+ subscription are priority recipients for gift drops | [default to true]
 **voiceEnableDegradation** | **bool** | Unknown, probably voice optimization testing | [default to false]
 **voiceEnableReceiverLimiting** | **bool** | Unknown, probably voice optimization testing | [default to true]
-**accessLogsUrls** | [**APIConfigAccessLogsUrls**](APIConfigAccessLogsUrls.md) |  | 
+**accessLogsUrls** | [**APIConfigAccessLogsURLs**](APIConfigAccessLogsURLs.md) |  | 
 **address** | **String** | VRChat's office address | 
 **ageVerificationInviteVisible** | **bool** |  | 
 **ageVerificationP** | **bool** |  | 
@@ -82,8 +82,8 @@ Name | Type | Description | Notes
 **economyLedgerBackfill** | **bool** | Unknown | [optional] 
 **economyLedgerMigrationStop** | **String** | Unknown | [optional] 
 **economyLedgerMode** | **String** | Unknown | 
-**economyPauseEnd** | [**DateTime**](DateTime.md) | Unknown | 
-**economyPauseStart** | [**DateTime**](DateTime.md) | Unknown | 
+**economyPauseEnd** | [**DateTime**](DateTime.md) | A date and time in the form of an RFC 3339 `date-time`, except that the UTC offset can be written without its colon, as in `+0000`. | 
+**economyPauseStart** | [**DateTime**](DateTime.md) | A date and time in the form of an RFC 3339 `date-time`, except that the UTC offset can be written without its colon, as in `+0000`. | 
 **economyPurchaseRepairEnabled** | **bool** | Unknown | 
 **economyState** | **int** | Unknown | [default to 1]
 **enableVRCPlusWorldLists** | **bool** |  | [optional] 
@@ -100,10 +100,10 @@ Name | Type | Description | Notes
 **hubWorldId** | **String** | WorldID be \"offline\" on User profiles if you are not friends with that user. | 
 **imageHostUrlList** | **List&lt;String&gt;** | A list of explicitly allowed origins that worlds can request images from via the Udon's [VRCImageDownloader#DownloadImage](https://creators.vrchat.com/worlds/udon/image-loading/#downloadimage). | 
 **iosAppVersion** | **List&lt;String&gt;** | Current app version for iOS | 
-**iosVersion** | [**APIConfigIosVersion**](APIConfigIosVersion.md) |  | 
+**iosVersion** | [**APIConfigIOSVersion**](APIConfigIOSVersion.md) |  | 
 **jobsEmail** | **String** | VRChat's job application email | 
-**loadingScreenWeights** | [**Map&lt;String, APIConfigLoadingScreenWeights&gt;**](APIConfigLoadingScreenWeights.md) | Relative weight of each info-push category on the loading screen, per audience. | [optional] 
-**lowMemoryGoHomeTimeout** | [**Map&lt;String, APIConfigLowMemoryGoHomeTimeoutValue&gt;**](APIConfigLowMemoryGoHomeTimeoutValue.md) | Low-memory timeout, keyed by platform. | [optional] 
+**loadingScreenWeights** | [**Map&lt;String, APIConfigLoadingScreenWeights&gt;**](APIConfigLoadingScreenWeights.md) |  | [optional] 
+**lowMemoryGoHomeTimeout** | [**Map&lt;String, APIConfigLowMemoryGoHomeTimeoutValue&gt;**](APIConfigLowMemoryGoHomeTimeoutValue.md) |  | [optional] 
 **maxUserEmoji** | **int** | The maximum number of custom emoji each user may have at a given time. | [default to 18]
 **maxUserStickers** | **int** | The maximum number of custom stickers each user may have at a given time. | [default to 18]
 **maximumUnityVersionForUploads** | **String** |  | [optional] 
@@ -121,11 +121,11 @@ Name | Type | Description | Notes
 **profileDefaults** | [**APIConfigProfileDefaults**](APIConfigProfileDefaults.md) |  | [optional] 
 **propComponentList** | **List&lt;String&gt;** | SDK3 component type names. | [optional] 
 **publicKey** | **String** | Public key, hex encoded | 
-**questMinimumLowMemoryThreshold** | **Map&lt;String, int&gt;** | Low-memory threshold, keyed by platform. | [optional] 
-**reportCategories** | [**Map&lt;String, ReportCategory&gt;**](ReportCategory.md) | Categories available for reporting objectionable content | 
+**questMinimumLowMemoryThreshold** | **Map&lt;String, int&gt;** |  | [optional] 
+**reportCategories** | [**Map&lt;String, ReportCategory&gt;**](ReportCategory.md) |  | 
 **reportFormUrl** | **String** | URL to the report form | [default to 'https://help.vrchat.com/hc/en-us/requests/new?ticket_form_id=1500000182242&tf_360056455174=user_report&tf_360057451993={userId}&tf_1500001445142={reportedId}&tf_subject={reason} {category} By {contentType} {reportedName}&tf_description={description}']
-**reportOptions** | [**Map&lt;String, Map&lt;String, List&lt;String&gt;&gt;&gt;**](Map.md) | Options for reporting content. Select a key+value from this mapping as the `type` of the report. Select one key+value from the object at reportOptions[type] as the `category` of the report. reportCategories[category] contains user-facing text to display for all possible categories. Select one value from the array at reportOptions[type][category] as the `reason` of the report. reportReasons[reason] contains user-facing text to display for all possible categories. | 
-**reportReasons** | [**Map&lt;String, ReportReason&gt;**](ReportReason.md) | Reasons available for submitting a report | 
+**reportOptions** | [**Map&lt;String, Map&lt;String, List&lt;String&gt;&gt;&gt;**](Map.md) |  | 
+**reportReasons** | [**Map&lt;String, ReportReason&gt;**](ReportReason.md) |  | 
 **requireAgeVerificationBetaTag** | **bool** |  | 
 **sdkDeveloperFaqUrl** | **String** | Link to the developer FAQ | 
 **sdkDiscordUrl** | **String** | Link to the official VRChat Discord | 

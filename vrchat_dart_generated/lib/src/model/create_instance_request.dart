@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:vrchat_dart_generated/src/model/instance_type.dart';
 import 'package:vrchat_dart_generated/src/model/instance_content_settings.dart';
+import 'package:vrchat_dart_generated/src/model/create_instance_request_minimum_avatar_performance.dart';
 import 'package:vrchat_dart_generated/src/model/group_access_type.dart';
 import 'package:vrchat_dart_generated/src/model/create_instance_request_region.dart';
 
@@ -44,6 +45,10 @@ class CreateInstanceRequest {
     this.instancePersistenceEnabled,
 
     this.inviteOnly = false,
+
+    this.languages,
+
+    this.minimumAvatarPerformance,
 
     this.ownerId,
 
@@ -105,6 +110,17 @@ class CreateInstanceRequest {
   @JsonKey(name: r'inviteOnly', required: false, includeIfNull: false)
   final bool? inviteOnly;
 
+  /// Returned as the instance's `creationLanguages`.
+  @JsonKey(name: r'languages', required: false, includeIfNull: false)
+  final List<String>? languages;
+
+  @JsonKey(
+    name: r'minimumAvatarPerformance',
+    required: false,
+    includeIfNull: false,
+  )
+  final CreateInstanceRequestMinimumAvatarPerformance? minimumAvatarPerformance;
+
   /// A groupId if the instance type is \"group\", null if instance type is public, or a userId otherwise
   @JsonKey(name: r'ownerId', required: false, includeIfNull: false)
   final String? ownerId;
@@ -152,6 +168,8 @@ class CreateInstanceRequest {
           other.hardClose == hardClose &&
           other.instancePersistenceEnabled == instancePersistenceEnabled &&
           other.inviteOnly == inviteOnly &&
+          other.languages == languages &&
+          other.minimumAvatarPerformance == minimumAvatarPerformance &&
           other.ownerId == ownerId &&
           other.playerPersistenceEnabled == playerPersistenceEnabled &&
           other.queueEnabled == queueEnabled &&
@@ -177,6 +195,8 @@ class CreateInstanceRequest {
           ? 0
           : instancePersistenceEnabled.hashCode) +
       inviteOnly.hashCode +
+      languages.hashCode +
+      minimumAvatarPerformance.hashCode +
       (ownerId == null ? 0 : ownerId.hashCode) +
       (playerPersistenceEnabled == null
           ? 0

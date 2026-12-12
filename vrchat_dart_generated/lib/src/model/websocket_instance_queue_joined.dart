@@ -17,14 +17,14 @@ part 'websocket_instance_queue_joined.g.dart';
 class WebsocketInstanceQueueJoined {
   /// Returns a new [WebsocketInstanceQueueJoined] instance.
   WebsocketInstanceQueueJoined({
-    required this.location,
+    required this.instanceLocation,
 
     required this.position,
   });
 
   /// Represents a unique location, consisting of a world identifier and an instance identifier, or \"offline\" if the user is not on your friends list.
-  @JsonKey(name: r'location', required: true, includeIfNull: false)
-  final String location;
+  @JsonKey(name: r'instanceLocation', required: true, includeIfNull: false)
+  final String instanceLocation;
 
   @JsonKey(name: r'position', required: true, includeIfNull: false)
   final int position;
@@ -33,11 +33,11 @@ class WebsocketInstanceQueueJoined {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is WebsocketInstanceQueueJoined &&
-          other.location == location &&
+          other.instanceLocation == instanceLocation &&
           other.position == position;
 
   @override
-  int get hashCode => location.hashCode + position.hashCode;
+  int get hashCode => instanceLocation.hashCode + position.hashCode;
 
   factory WebsocketInstanceQueueJoined.fromJson(Map<String, dynamic> json) =>
       _$WebsocketInstanceQueueJoinedFromJson(json);

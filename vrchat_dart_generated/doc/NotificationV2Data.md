@@ -8,6 +8,10 @@ import 'package:vrchat_dart_generated/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**announcementTitle** | **String** |  | [optional] 
+**groupId** | **String** |  | [optional] 
+**groupName** | **String** |  | [optional] 
+**managerUserDisplayName** | **String** |  | [optional] 
 **badgeDescription** | **String** |  | [optional] 
 **badgeId** | **String** |  | [optional] 
 **badgeName** | **String** |  | [optional] 
@@ -15,9 +19,6 @@ Name | Type | Description | Notes
 **ownerId** | **String** |  | [optional] 
 **ownerName** | **String** |  | [optional] 
 **title** | **String** |  | [optional] 
-**announcementTitle** | **String** |  | [optional] 
-**groupId** | **String** |  | [optional] 
-**groupName** | **String** |  | [optional] 
 **transferTargetDisplayName** | **String** |  | [optional] 
 **ownerUserDisplayName** | **String** |  | [optional] 
 

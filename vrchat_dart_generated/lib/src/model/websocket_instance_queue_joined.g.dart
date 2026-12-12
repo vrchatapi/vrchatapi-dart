@@ -11,9 +11,9 @@ part of 'websocket_instance_queue_joined.dart';
 WebsocketInstanceQueueJoined _$WebsocketInstanceQueueJoinedFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('WebsocketInstanceQueueJoined', json, ($checkedConvert) {
-  $checkKeys(json, requiredKeys: const ['location', 'position']);
+  $checkKeys(json, requiredKeys: const ['instanceLocation', 'position']);
   final val = WebsocketInstanceQueueJoined(
-    location: $checkedConvert('location', (v) => v as String),
+    instanceLocation: $checkedConvert('instanceLocation', (v) => v as String),
     position: $checkedConvert('position', (v) => (v as num).toInt()),
   );
   return val;
@@ -22,6 +22,6 @@ WebsocketInstanceQueueJoined _$WebsocketInstanceQueueJoinedFromJson(
 Map<String, dynamic> _$WebsocketInstanceQueueJoinedToJson(
   WebsocketInstanceQueueJoined instance,
 ) => <String, dynamic>{
-  'location': instance.location,
+  'instanceLocation': instance.instanceLocation,
   'position': instance.position,
 };

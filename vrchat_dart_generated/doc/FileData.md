@@ -8,7 +8,7 @@ import 'package:vrchat_dart_generated/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**category** | **String** |  | [default to 'queued']
+**category** | [**FileDataCategory**](FileDataCategory.md) |  | 
 **fileName** | **String** |  | 
 **md5** | **String** |  | [optional] 
 **sizeInBytes** | **int** |  | 

@@ -3,6 +3,10 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:vrchat_dart_generated/src/model/order_option.dart';
+import 'package:vrchat_dart_generated/src/model/instance_region.dart';
+import 'package:vrchat_dart_generated/src/model/instance_discovery_mode.dart';
+import 'package:vrchat_dart_generated/src/model/instance_discovery_world_pool.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -17,55 +21,25 @@ part 'dynamic_content_row.g.dart';
 class DynamicContentRow {
   /// Returns a new [DynamicContentRow] instance.
   DynamicContentRow({
+    required this.name,
+
+    required this.platform,
+
     this.anyStyle,
 
     this.anyTag,
-
-    this.avatarSpecific,
-
-    this.bannersTag,
-
-    this.categories,
-
-    this.featuredResults,
-
-    this.groupPool,
-
-    this.index,
 
     this.marketplace,
 
     this.maxPrice,
 
-    this.minOccupants,
-
     this.minPrice,
-
-    this.minimumInterestCount,
-
-    this.minimumRemainingMinutes,
-
-    this.mode,
-
-    this.n,
-
-    required this.name,
-
-    this.nonFeaturedResults,
 
     this.notag,
 
     this.params,
 
-    this.personalizedResults,
-
-    required this.platform,
-
-    this.region,
-
-    this.scope,
-
-    this.shortName,
+    this.primaryStyle,
 
     this.sortHeading,
 
@@ -77,14 +51,53 @@ class DynamicContentRow {
 
     this.tag,
 
-    this.tags,
-
     this.type,
+
+    this.categories,
+
+    this.featuredResults,
+
+    this.minimumInterestCount,
+
+    this.minimumRemainingMinutes,
+
+    this.nonFeaturedResults,
+
+    this.personalizedResults,
+
+    this.scope,
+
+    this.tags,
 
     this.upcomingOffsetMinutes,
 
+    this.groupPool,
+
+    this.minOccupants,
+
+    this.mode,
+
+    this.n,
+
+    this.region,
+
     this.worldPool,
+
+    this.avatarSpecific,
+
+    this.bannersTag,
+
+    this.index,
+
+    this.shortName,
   });
+
+  @JsonKey(name: r'name', required: true, includeIfNull: true)
+  final Object? name;
+
+  /// Usually \"ThisPlatformSupported\", but can also be other values such as \"all\" or platform specific identifiers.
+  @JsonKey(name: r'platform', required: true, includeIfNull: false)
+  final String platform;
 
   @JsonKey(name: r'anyStyle', required: false, includeIfNull: false)
   final List<String>? anyStyle;
@@ -92,58 +105,14 @@ class DynamicContentRow {
   @JsonKey(name: r'anyTag', required: false, includeIfNull: false)
   final List<String>? anyTag;
 
-  @JsonKey(name: r'avatarSpecific', required: false, includeIfNull: false)
-  final bool? avatarSpecific;
-
-  @JsonKey(name: r'bannersTag', required: false, includeIfNull: false)
-  final String? bannersTag;
-
-  @JsonKey(name: r'categories', required: false, includeIfNull: false)
-  final List<String>? categories;
-
-  @JsonKey(name: r'featuredResults', required: false, includeIfNull: false)
-  final String? featuredResults;
-
-  @JsonKey(name: r'groupPool', required: false, includeIfNull: false)
-  final String? groupPool;
-
-  // minimum: 0
-  @JsonKey(name: r'index', required: false, includeIfNull: false)
-  final int? index;
-
   @JsonKey(name: r'marketplace', required: false, includeIfNull: false)
   final String? marketplace;
 
   @JsonKey(name: r'maxPrice', required: false, includeIfNull: false)
   final int? maxPrice;
 
-  @JsonKey(name: r'minOccupants', required: false, includeIfNull: false)
-  final int? minOccupants;
-
   @JsonKey(name: r'minPrice', required: false, includeIfNull: false)
   final int? minPrice;
-
-  @JsonKey(name: r'minimumInterestCount', required: false, includeIfNull: false)
-  final int? minimumInterestCount;
-
-  @JsonKey(
-    name: r'minimumRemainingMinutes',
-    required: false,
-    includeIfNull: false,
-  )
-  final int? minimumRemainingMinutes;
-
-  @JsonKey(name: r'mode', required: false, includeIfNull: false)
-  final String? mode;
-
-  @JsonKey(name: r'n', required: false, includeIfNull: false)
-  final int? n;
-
-  @JsonKey(name: r'name', required: true, includeIfNull: true)
-  final Object? name;
-
-  @JsonKey(name: r'nonFeaturedResults', required: false, includeIfNull: false)
-  final String? nonFeaturedResults;
 
   @JsonKey(name: r'notag', required: false, includeIfNull: false)
   final List<String>? notag;
@@ -151,27 +120,15 @@ class DynamicContentRow {
   @JsonKey(name: r'params', required: false, includeIfNull: false)
   final Map<String, Object>? params;
 
-  @JsonKey(name: r'personalizedResults', required: false, includeIfNull: false)
-  final String? personalizedResults;
-
-  /// Usually \"ThisPlatformSupported\", but can also be other values such as \"all\" or platform specific identifiers.
-  @JsonKey(name: r'platform', required: true, includeIfNull: false)
-  final String platform;
-
-  @JsonKey(name: r'region', required: false, includeIfNull: false)
-  final String? region;
-
-  @JsonKey(name: r'scope', required: false, includeIfNull: false)
-  final String? scope;
-
-  @JsonKey(name: r'shortName', required: false, includeIfNull: false)
-  final Object? shortName;
+  /// An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the `working-copy` link in `info.x-links`, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as `info.x-agents` asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  `info.description` has the rest of the project's guidance.
+  @JsonKey(name: r'primaryStyle', required: false, includeIfNull: false)
+  final Object? primaryStyle;
 
   @JsonKey(name: r'sortHeading', required: false, includeIfNull: false)
   final String? sortHeading;
 
   @JsonKey(name: r'sortOrder', required: false, includeIfNull: false)
-  final String? sortOrder;
+  final OrderOption? sortOrder;
 
   @JsonKey(name: r'sortOwnership', required: false, includeIfNull: false)
   final String? sortOwnership;
@@ -183,12 +140,36 @@ class DynamicContentRow {
   @JsonKey(name: r'tag', required: false, includeIfNull: false)
   final String? tag;
 
-  @JsonKey(name: r'tags', required: false, includeIfNull: false)
-  final List<String>? tags;
-
-  /// Type is not present if it is a world.
   @JsonKey(name: r'type', required: false, includeIfNull: false)
   final String? type;
+
+  @JsonKey(name: r'categories', required: false, includeIfNull: false)
+  final List<String>? categories;
+
+  @JsonKey(name: r'featuredResults', required: false, includeIfNull: false)
+  final String? featuredResults;
+
+  @JsonKey(name: r'minimumInterestCount', required: false, includeIfNull: false)
+  final int? minimumInterestCount;
+
+  @JsonKey(
+    name: r'minimumRemainingMinutes',
+    required: false,
+    includeIfNull: false,
+  )
+  final int? minimumRemainingMinutes;
+
+  @JsonKey(name: r'nonFeaturedResults', required: false, includeIfNull: false)
+  final String? nonFeaturedResults;
+
+  @JsonKey(name: r'personalizedResults', required: false, includeIfNull: false)
+  final String? personalizedResults;
+
+  @JsonKey(name: r'scope', required: false, includeIfNull: false)
+  final String? scope;
+
+  @JsonKey(name: r'tags', required: false, includeIfNull: false)
+  final List<String>? tags;
 
   @JsonKey(
     name: r'upcomingOffsetMinutes',
@@ -197,84 +178,114 @@ class DynamicContentRow {
   )
   final int? upcomingOffsetMinutes;
 
+  @JsonKey(name: r'groupPool', required: false, includeIfNull: false)
+  final String? groupPool;
+
+  @JsonKey(name: r'minOccupants', required: false, includeIfNull: false)
+  final int? minOccupants;
+
+  @JsonKey(name: r'mode', required: false, includeIfNull: false)
+  final InstanceDiscoveryMode? mode;
+
+  @JsonKey(name: r'n', required: false, includeIfNull: false)
+  final int? n;
+
+  @JsonKey(name: r'region', required: false, includeIfNull: false)
+  final InstanceRegion? region;
+
   @JsonKey(name: r'worldPool', required: false, includeIfNull: false)
-  final String? worldPool;
+  final InstanceDiscoveryWorldPool? worldPool;
+
+  @JsonKey(name: r'avatarSpecific', required: false, includeIfNull: false)
+  final bool? avatarSpecific;
+
+  @JsonKey(name: r'bannersTag', required: false, includeIfNull: false)
+  final String? bannersTag;
+
+  // minimum: 0
+  @JsonKey(name: r'index', required: false, includeIfNull: false)
+  final int? index;
+
+  @JsonKey(name: r'shortName', required: false, includeIfNull: false)
+  final Object? shortName;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is DynamicContentRow &&
+          other.name == name &&
+          other.platform == platform &&
           other.anyStyle == anyStyle &&
           other.anyTag == anyTag &&
-          other.avatarSpecific == avatarSpecific &&
-          other.bannersTag == bannersTag &&
-          other.categories == categories &&
-          other.featuredResults == featuredResults &&
-          other.groupPool == groupPool &&
-          other.index == index &&
           other.marketplace == marketplace &&
           other.maxPrice == maxPrice &&
-          other.minOccupants == minOccupants &&
           other.minPrice == minPrice &&
-          other.minimumInterestCount == minimumInterestCount &&
-          other.minimumRemainingMinutes == minimumRemainingMinutes &&
-          other.mode == mode &&
-          other.n == n &&
-          other.name == name &&
-          other.nonFeaturedResults == nonFeaturedResults &&
           other.notag == notag &&
           other.params == params &&
-          other.personalizedResults == personalizedResults &&
-          other.platform == platform &&
-          other.region == region &&
-          other.scope == scope &&
-          other.shortName == shortName &&
+          other.primaryStyle == primaryStyle &&
           other.sortHeading == sortHeading &&
           other.sortOrder == sortOrder &&
           other.sortOwnership == sortOwnership &&
           other.style == style &&
           other.tag == tag &&
-          other.tags == tags &&
           other.type == type &&
+          other.categories == categories &&
+          other.featuredResults == featuredResults &&
+          other.minimumInterestCount == minimumInterestCount &&
+          other.minimumRemainingMinutes == minimumRemainingMinutes &&
+          other.nonFeaturedResults == nonFeaturedResults &&
+          other.personalizedResults == personalizedResults &&
+          other.scope == scope &&
+          other.tags == tags &&
           other.upcomingOffsetMinutes == upcomingOffsetMinutes &&
-          other.worldPool == worldPool;
+          other.groupPool == groupPool &&
+          other.minOccupants == minOccupants &&
+          other.mode == mode &&
+          other.n == n &&
+          other.region == region &&
+          other.worldPool == worldPool &&
+          other.avatarSpecific == avatarSpecific &&
+          other.bannersTag == bannersTag &&
+          other.index == index &&
+          other.shortName == shortName;
 
   @override
   int get hashCode =>
+      (name == null ? 0 : name.hashCode) +
+      platform.hashCode +
       (anyStyle == null ? 0 : anyStyle.hashCode) +
       (anyTag == null ? 0 : anyTag.hashCode) +
-      (avatarSpecific == null ? 0 : avatarSpecific.hashCode) +
-      bannersTag.hashCode +
-      categories.hashCode +
-      featuredResults.hashCode +
-      groupPool.hashCode +
-      index.hashCode +
-      marketplace.hashCode +
+      (marketplace == null ? 0 : marketplace.hashCode) +
       maxPrice.hashCode +
-      minOccupants.hashCode +
       minPrice.hashCode +
-      minimumInterestCount.hashCode +
-      minimumRemainingMinutes.hashCode +
-      mode.hashCode +
-      n.hashCode +
-      (name == null ? 0 : name.hashCode) +
-      nonFeaturedResults.hashCode +
       (notag == null ? 0 : notag.hashCode) +
       params.hashCode +
-      personalizedResults.hashCode +
-      platform.hashCode +
-      (region == null ? 0 : region.hashCode) +
-      scope.hashCode +
-      (shortName == null ? 0 : shortName.hashCode) +
+      (primaryStyle == null ? 0 : primaryStyle.hashCode) +
       sortHeading.hashCode +
       sortOrder.hashCode +
       sortOwnership.hashCode +
       (style == null ? 0 : style.hashCode) +
       (tag == null ? 0 : tag.hashCode) +
-      (tags == null ? 0 : tags.hashCode) +
       type.hashCode +
+      categories.hashCode +
+      featuredResults.hashCode +
+      minimumInterestCount.hashCode +
+      minimumRemainingMinutes.hashCode +
+      nonFeaturedResults.hashCode +
+      personalizedResults.hashCode +
+      scope.hashCode +
+      (tags == null ? 0 : tags.hashCode) +
       upcomingOffsetMinutes.hashCode +
-      worldPool.hashCode;
+      groupPool.hashCode +
+      minOccupants.hashCode +
+      mode.hashCode +
+      n.hashCode +
+      region.hashCode +
+      worldPool.hashCode +
+      (avatarSpecific == null ? 0 : avatarSpecific.hashCode) +
+      bannersTag.hashCode +
+      index.hashCode +
+      (shortName == null ? 0 : shortName.hashCode);
 
   factory DynamicContentRow.fromJson(Map<String, dynamic> json) =>
       _$DynamicContentRowFromJson(json);

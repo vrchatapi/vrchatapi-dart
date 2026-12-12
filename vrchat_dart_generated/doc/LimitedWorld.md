@@ -13,13 +13,14 @@ Name | Type | Description | Notes
 **capacity** | **int** |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
 **defaultContentSettings** | [**InstanceContentSettings**](InstanceContentSettings.md) |  | [optional] 
-**disabledPropAbilities** | **List&lt;Object&gt;** |  | [optional] 
+**disabledPropAbilities** | **List&lt;String&gt;** |  | [optional] 
 **favorites** | **int** |  | [default to 0]
 **heat** | **int** |  | [default to 0]
 **id** | **String** | WorldID be \"offline\" on User profiles if you are not friends with that user. | 
 **imageUrl** | **String** |  | 
 **isHypeTrainEligible** | **bool** |  | [optional] 
 **labsPublicationDate** | **String** |  | 
+**majorUpdatedAt** | [**DateTime**](DateTime.md) |  | 
 **name** | **String** |  | 
 **occupants** | **int** |  | [default to 0]
 **organization** | **String** |  | [default to 'vrchat']
@@ -30,6 +31,7 @@ Name | Type | Description | Notes
 **recommendedCapacity** | **int** |  | [optional] 
 **releaseStatus** | [**ReleaseStatus**](ReleaseStatus.md) |  | 
 **storeId** | **String** |  | [optional] 
+**supportedPlatforms** | **List&lt;String&gt;** |  | 
 **tags** | **List&lt;String&gt;** |  | 
 **thumbnailImageUrl** | **String** |  | 
 **udonProducts** | **List&lt;String&gt;** |  | [optional] 

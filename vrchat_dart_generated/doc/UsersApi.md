@@ -13,7 +13,9 @@ Method | HTTP request | Description
 [**checkUserPersistenceExists**](UsersApi.md#checkuserpersistenceexists) | **GET** /users/{userId}/{worldId}/persist/exists | Check User Persistence Exists
 [**clearUserTutorials**](UsersApi.md#clearusertutorials) | **DELETE** /users/{userId}/tutorial | Clear User Tutorials
 [**completeUserTutorial**](UsersApi.md#completeusertutorial) | **POST** /users/{userId}/tutorial | Complete User Tutorial
+[**createProfileTheme**](UsersApi.md#createprofiletheme) | **POST** /profile/theme | Create Profile Theme
 [**deleteAllUserPersistenceData**](UsersApi.md#deletealluserpersistencedata) | **DELETE** /users/{userId}/persist | Delete All User Persistence Data
+[**deleteProfileTheme**](UsersApi.md#deleteprofiletheme) | **DELETE** /profile/theme/{themeId} | Delete Profile Theme
 [**deleteUserPersistence**](UsersApi.md#deleteuserpersistence) | **DELETE** /users/{userId}/{worldId}/persist | Delete User Persistence
 [**getAgeVerificationStatus**](UsersApi.md#getageverificationstatus) | **GET** /ageVerification/status | Get Age Verification Status
 [**getBlockedGroups**](UsersApi.md#getblockedgroups) | **GET** /users/{userId}/groups/userblocked | Get User Group Blocks
@@ -40,6 +42,7 @@ Method | HTTP request | Description
 [**searchUsers**](UsersApi.md#searchusers) | **GET** /users | Search All Users
 [**updateBadge**](UsersApi.md#updatebadge) | **PUT** /users/{userId}/badges/{badgeId} | Update User Badge
 [**updateProfile**](UsersApi.md#updateprofile) | **PUT** /profile/{userId} | Update Profile
+[**updateProfileTheme**](UsersApi.md#updateprofiletheme) | **PUT** /profile/theme/{themeId} | Update Profile Theme
 [**updateUser**](UsersApi.md#updateuser) | **PUT** /users/{userId} | Update User Info
 [**updateUserClientConfig**](UsersApi.md#updateuserclientconfig) | **PUT** /users/{userId}/clientConfig | Update User Client Config
 [**updateUserNote**](UsersApi.md#updateusernote) | **POST** /userNotes | Update User Note
@@ -244,6 +247,53 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **createProfileTheme**
+> ProfileTheme createProfileTheme(createProfileThemeRequest)
+
+Create Profile Theme
+
+Creates a profile theme owned by the current user. `updateProfile` selects it by `themeId`, and its response lists the user's themes.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getUsersApi();
+final CreateProfileThemeRequest createProfileThemeRequest = ; // CreateProfileThemeRequest | 
+
+try {
+    final response = api.createProfileTheme(createProfileThemeRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling UsersApi->createProfileTheme: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createProfileThemeRequest** | [**CreateProfileThemeRequest**](CreateProfileThemeRequest.md)|  | 
+
+### Return type
+
+[**ProfileTheme**](ProfileTheme.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **deleteAllUserPersistenceData**
 > deleteAllUserPersistenceData(userId)
 
@@ -287,6 +337,53 @@ void (empty response body)
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deleteProfileTheme**
+> String deleteProfileTheme(themeId)
+
+Delete Profile Theme
+
+Deletes a profile theme owned by the current user.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getUsersApi();
+final String themeId = themeId_example; // String | Must be a valid profile theme ID.
+
+try {
+    final response = api.deleteProfileTheme(themeId);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling UsersApi->deleteProfileTheme: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **themeId** | **String**| Must be a valid profile theme ID. | 
+
+### Return type
+
+**String**
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1553,6 +1650,55 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: application/json
  - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **updateProfileTheme**
+> String updateProfileTheme(themeId, updateProfileThemeRequest)
+
+Update Profile Theme
+
+Updates a profile theme owned by the current user. Properties left out keep their value.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getUsersApi();
+final String themeId = themeId_example; // String | Must be a valid profile theme ID.
+final UpdateProfileThemeRequest updateProfileThemeRequest = ; // UpdateProfileThemeRequest | 
+
+try {
+    final response = api.updateProfileTheme(themeId, updateProfileThemeRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling UsersApi->updateProfileTheme: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **themeId** | **String**| Must be a valid profile theme ID. | 
+ **updateProfileThemeRequest** | [**UpdateProfileThemeRequest**](UpdateProfileThemeRequest.md)|  | [optional] 
+
+### Return type
+
+**String**
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: text/plain, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

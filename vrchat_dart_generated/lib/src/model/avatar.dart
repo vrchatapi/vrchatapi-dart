@@ -3,9 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:vrchat_dart_generated/src/model/avatar_published_listings_inner.dart';
 import 'package:vrchat_dart_generated/src/model/avatar_unity_package_url_object.dart';
 import 'package:vrchat_dart_generated/src/model/avatar_performance.dart';
+import 'package:vrchat_dart_generated/src/model/avatar_published_listing.dart';
 import 'package:vrchat_dart_generated/src/model/avatar_styles.dart';
 import 'package:vrchat_dart_generated/src/model/release_status.dart';
 import 'package:vrchat_dart_generated/src/model/unity_package.dart';
@@ -55,6 +55,8 @@ class Avatar {
 
     this.lowestPrice,
 
+    required this.majorUpdatedAt,
+
     required this.name,
 
     this.pendingUpload = false,
@@ -97,9 +99,8 @@ class Avatar {
   @JsonKey(name: r'assetUrl', required: false, includeIfNull: false)
   final String? assetUrl;
 
-  /// Not present from general search `/avatars`, only on specific requests `/avatars/{avatarId}`. **Deprecation:** `Object` has unknown usage/fields, and is always empty. Use normal `Url` field instead.
   @JsonKey(name: r'assetUrlObject', required: false, includeIfNull: false)
-  final Object? assetUrlObject;
+  final Map<String, Object>? assetUrlObject;
 
   /// An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the `working-copy` link in `info.x-links`, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as `info.x-agents` asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  `info.description` has the rest of the project's guidance.
   @JsonKey(name: r'attribution', required: false, includeIfNull: false)
@@ -139,6 +140,9 @@ class Avatar {
   @JsonKey(name: r'lowestPrice', required: false, includeIfNull: false)
   final int? lowestPrice;
 
+  @JsonKey(name: r'major_updated_at', required: true, includeIfNull: false)
+  final DateTime majorUpdatedAt;
+
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final String name;
 
@@ -152,7 +156,7 @@ class Avatar {
   final String? productId;
 
   @JsonKey(name: r'publishedListings', required: false, includeIfNull: false)
-  final List<AvatarPublishedListingsInner>? publishedListings;
+  final List<AvatarPublishedListing>? publishedListings;
 
   @JsonKey(name: r'releaseStatus', required: true, includeIfNull: false)
   final ReleaseStatus releaseStatus;
@@ -172,9 +176,8 @@ class Avatar {
   @JsonKey(name: r'unityPackageUrl', required: true, includeIfNull: false)
   final String unityPackageUrl;
 
-  @Deprecated('unityPackageUrlObject has been deprecated')
   @JsonKey(name: r'unityPackageUrlObject', required: true, includeIfNull: false)
-  final AvatarUnityPackageUrlObject unityPackageUrlObject;
+  final AvatarUnityPackageURLObject unityPackageUrlObject;
 
   @JsonKey(name: r'unityPackages', required: true, includeIfNull: false)
   final Set<UnityPackage> unityPackages;
@@ -206,6 +209,7 @@ class Avatar {
           other.listingDate == listingDate &&
           other.lock == lock &&
           other.lowestPrice == lowestPrice &&
+          other.majorUpdatedAt == majorUpdatedAt &&
           other.name == name &&
           other.pendingUpload == pendingUpload &&
           other.performance == performance &&
@@ -240,6 +244,7 @@ class Avatar {
       (listingDate == null ? 0 : listingDate.hashCode) +
       lock.hashCode +
       lowestPrice.hashCode +
+      majorUpdatedAt.hashCode +
       name.hashCode +
       pendingUpload.hashCode +
       performance.hashCode +

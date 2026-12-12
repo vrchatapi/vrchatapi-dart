@@ -8,7 +8,7 @@ import 'package:vrchat_dart_generated/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**emojiId** | **String** | Either a FileID or a string constant for default emojis | 
+**emojiId** | **String** | A default emoji, or the FileID of an uploaded one. | 
 **emojiVersion** | **int** |  | 
 **inventoryItemId** | **String** |  | 
 

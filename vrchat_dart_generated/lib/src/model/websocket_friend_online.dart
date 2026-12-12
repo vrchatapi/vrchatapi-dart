@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:vrchat_dart_generated/src/model/user.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -23,6 +24,8 @@ class WebsocketFriendOnline {
 
     required this.platform,
 
+    required this.user,
+
     required this.userId,
   });
 
@@ -37,6 +40,9 @@ class WebsocketFriendOnline {
   @JsonKey(name: r'platform', required: true, includeIfNull: false)
   final String platform;
 
+  @JsonKey(name: r'user', required: true, includeIfNull: false)
+  final User user;
+
   /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
   @JsonKey(name: r'userId', required: true, includeIfNull: false)
   final String userId;
@@ -48,6 +54,7 @@ class WebsocketFriendOnline {
           other.canRequestInvite == canRequestInvite &&
           other.location == location &&
           other.platform == platform &&
+          other.user == user &&
           other.userId == userId;
 
   @override
@@ -55,6 +62,7 @@ class WebsocketFriendOnline {
       canRequestInvite.hashCode +
       location.hashCode +
       platform.hashCode +
+      user.hashCode +
       userId.hashCode;
 
   factory WebsocketFriendOnline.fromJson(Map<String, dynamic> json) =>

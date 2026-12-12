@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:vrchat_dart_generated/src/model/banner_type.dart';
+import 'package:vrchat_dart_generated/src/model/profile_background_type.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -49,7 +50,7 @@ class UpdateProfileRequest {
     this.userIcon,
   });
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// Six hexadecimal digits, without a leading `#`.
   @JsonKey(
     name: r'backgroundGradientBottom',
     required: false,
@@ -57,7 +58,7 @@ class UpdateProfileRequest {
   )
   final String? backgroundGradientBottom;
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// Six hexadecimal digits, without a leading `#`.
   @JsonKey(
     name: r'backgroundGradientTop',
     required: false,
@@ -69,9 +70,9 @@ class UpdateProfileRequest {
   final String? backgroundTextureId;
 
   @JsonKey(name: r'backgroundType', required: false, includeIfNull: false)
-  final UpdateProfileRequestBackgroundTypeEnum? backgroundType;
+  final ProfileBackgroundType? backgroundType;
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// Six hexadecimal digits, without a leading `#`.
   @JsonKey(name: r'bannerColor', required: false, includeIfNull: false)
   final String? bannerColor;
 
@@ -152,22 +153,4 @@ class UpdateProfileRequest {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum UpdateProfileRequestBackgroundTypeEnum {
-  @JsonValue(r'default')
-  default_(r'default'),
-  @JsonValue(r'gradient')
-  gradient(r'gradient'),
-  @JsonValue(r'inventory')
-  inventory(r'inventory'),
-  @JsonValue(r'texture')
-  texture(r'texture');
-
-  const UpdateProfileRequestBackgroundTypeEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

@@ -5,7 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:vrchat_dart_generated/src/model/inventory_notification_details.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_metadata.dart';
-import 'package:vrchat_dart_generated/src/model/inventory_item_type.dart';
+import 'package:vrchat_dart_generated/src/model/product_listing_attribution.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -44,7 +44,7 @@ class InventoryTemplate {
 
     this.initialToggleState,
 
-    required this.itemType,
+    this.itemType = 'bundle',
 
     required this.itemTypeLabel,
 
@@ -67,9 +67,8 @@ class InventoryTemplate {
     required this.validateUserAttributes,
   });
 
-  /// An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the `working-copy` link in `info.x-links`, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as `info.x-agents` asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  `info.description` has the rest of the project's guidance.
   @JsonKey(name: r'attribution', required: false, includeIfNull: false)
-  final Object? attribution;
+  final ProductListingAttribution? attribution;
 
   /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
   @JsonKey(name: r'authorId', required: true, includeIfNull: false)
@@ -82,7 +81,7 @@ class InventoryTemplate {
   final DateTime createdAt;
 
   @JsonKey(name: r'defaultAttributes', required: true, includeIfNull: false)
-  final Object defaultAttributes;
+  final Map<String, Object> defaultAttributes;
 
   @JsonKey(name: r'description', required: true, includeIfNull: false)
   final String description;
@@ -106,7 +105,7 @@ class InventoryTemplate {
   final bool? initialToggleState;
 
   @JsonKey(name: r'itemType', required: true, includeIfNull: false)
-  final InventoryItemType itemType;
+  final String itemType;
 
   @JsonKey(name: r'itemTypeLabel', required: true, includeIfNull: false)
   final String itemTypeLabel;
@@ -172,7 +171,7 @@ class InventoryTemplate {
 
   @override
   int get hashCode =>
-      (attribution == null ? 0 : attribution.hashCode) +
+      attribution.hashCode +
       authorId.hashCode +
       collections.hashCode +
       createdAt.hashCode +

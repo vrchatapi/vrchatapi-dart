@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **createdAt** | [**DateTime**](DateTime.md) |  | [optional] 
 **encryptionKey** | **String** |  | [optional] 
 **fileSize** | **int** |  | 
-**performanceRating** | **String** |  | [optional] 
+**performanceRating** | [**PerformanceRatings**](PerformanceRatings.md) |  | [optional] 
 **success** | **bool** |  | 
 **uncompressedSize** | **int** |  | 
 

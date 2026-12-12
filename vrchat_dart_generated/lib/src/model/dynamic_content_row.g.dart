@@ -13,6 +13,8 @@ DynamicContentRow _$DynamicContentRowFromJson(
 ) => $checkedCreate('DynamicContentRow', json, ($checkedConvert) {
   $checkKeys(json, requiredKeys: const ['name', 'platform']);
   final val = DynamicContentRow(
+    name: $checkedConvert('name', (v) => v),
+    platform: $checkedConvert('platform', (v) => v as String),
     anyStyle: $checkedConvert(
       'anyStyle',
       (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
@@ -21,34 +23,9 @@ DynamicContentRow _$DynamicContentRowFromJson(
       'anyTag',
       (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
     ),
-    avatarSpecific: $checkedConvert('avatarSpecific', (v) => v as bool?),
-    bannersTag: $checkedConvert('bannersTag', (v) => v as String?),
-    categories: $checkedConvert(
-      'categories',
-      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
-    ),
-    featuredResults: $checkedConvert('featuredResults', (v) => v as String?),
-    groupPool: $checkedConvert('groupPool', (v) => v as String?),
-    index: $checkedConvert('index', (v) => (v as num?)?.toInt()),
     marketplace: $checkedConvert('marketplace', (v) => v as String?),
     maxPrice: $checkedConvert('maxPrice', (v) => (v as num?)?.toInt()),
-    minOccupants: $checkedConvert('minOccupants', (v) => (v as num?)?.toInt()),
     minPrice: $checkedConvert('minPrice', (v) => (v as num?)?.toInt()),
-    minimumInterestCount: $checkedConvert(
-      'minimumInterestCount',
-      (v) => (v as num?)?.toInt(),
-    ),
-    minimumRemainingMinutes: $checkedConvert(
-      'minimumRemainingMinutes',
-      (v) => (v as num?)?.toInt(),
-    ),
-    mode: $checkedConvert('mode', (v) => v as String?),
-    n: $checkedConvert('n', (v) => (v as num?)?.toInt()),
-    name: $checkedConvert('name', (v) => v),
-    nonFeaturedResults: $checkedConvert(
-      'nonFeaturedResults',
-      (v) => v as String?,
-    ),
     notag: $checkedConvert(
       'notag',
       (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
@@ -58,67 +35,128 @@ DynamicContentRow _$DynamicContentRowFromJson(
       (v) =>
           (v as Map<String, dynamic>?)?.map((k, e) => MapEntry(k, e as Object)),
     ),
+    primaryStyle: $checkedConvert('primaryStyle', (v) => v),
+    sortHeading: $checkedConvert('sortHeading', (v) => v as String?),
+    sortOrder: $checkedConvert(
+      'sortOrder',
+      (v) => $enumDecodeNullable(_$OrderOptionEnumMap, v),
+    ),
+    sortOwnership: $checkedConvert('sortOwnership', (v) => v as String?),
+    style: $checkedConvert('style', (v) => v as String?),
+    tag: $checkedConvert('tag', (v) => v as String?),
+    type: $checkedConvert('type', (v) => v as String?),
+    categories: $checkedConvert(
+      'categories',
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+    ),
+    featuredResults: $checkedConvert('featuredResults', (v) => v as String?),
+    minimumInterestCount: $checkedConvert(
+      'minimumInterestCount',
+      (v) => (v as num?)?.toInt(),
+    ),
+    minimumRemainingMinutes: $checkedConvert(
+      'minimumRemainingMinutes',
+      (v) => (v as num?)?.toInt(),
+    ),
+    nonFeaturedResults: $checkedConvert(
+      'nonFeaturedResults',
+      (v) => v as String?,
+    ),
     personalizedResults: $checkedConvert(
       'personalizedResults',
       (v) => v as String?,
     ),
-    platform: $checkedConvert('platform', (v) => v as String),
-    region: $checkedConvert('region', (v) => v as String?),
     scope: $checkedConvert('scope', (v) => v as String?),
-    shortName: $checkedConvert('shortName', (v) => v),
-    sortHeading: $checkedConvert('sortHeading', (v) => v as String?),
-    sortOrder: $checkedConvert('sortOrder', (v) => v as String?),
-    sortOwnership: $checkedConvert('sortOwnership', (v) => v as String?),
-    style: $checkedConvert('style', (v) => v as String?),
-    tag: $checkedConvert('tag', (v) => v as String?),
     tags: $checkedConvert(
       'tags',
       (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
     ),
-    type: $checkedConvert('type', (v) => v as String?),
     upcomingOffsetMinutes: $checkedConvert(
       'upcomingOffsetMinutes',
       (v) => (v as num?)?.toInt(),
     ),
-    worldPool: $checkedConvert('worldPool', (v) => v as String?),
+    groupPool: $checkedConvert('groupPool', (v) => v as String?),
+    minOccupants: $checkedConvert('minOccupants', (v) => (v as num?)?.toInt()),
+    mode: $checkedConvert(
+      'mode',
+      (v) => $enumDecodeNullable(_$InstanceDiscoveryModeEnumMap, v),
+    ),
+    n: $checkedConvert('n', (v) => (v as num?)?.toInt()),
+    region: $checkedConvert(
+      'region',
+      (v) => $enumDecodeNullable(_$InstanceRegionEnumMap, v),
+    ),
+    worldPool: $checkedConvert(
+      'worldPool',
+      (v) => $enumDecodeNullable(_$InstanceDiscoveryWorldPoolEnumMap, v),
+    ),
+    avatarSpecific: $checkedConvert('avatarSpecific', (v) => v as bool?),
+    bannersTag: $checkedConvert('bannersTag', (v) => v as String?),
+    index: $checkedConvert('index', (v) => (v as num?)?.toInt()),
+    shortName: $checkedConvert('shortName', (v) => v),
   );
   return val;
 });
 
 Map<String, dynamic> _$DynamicContentRowToJson(DynamicContentRow instance) =>
     <String, dynamic>{
+      'name': instance.name,
+      'platform': instance.platform,
       'anyStyle': ?instance.anyStyle,
       'anyTag': ?instance.anyTag,
-      'avatarSpecific': ?instance.avatarSpecific,
-      'bannersTag': ?instance.bannersTag,
-      'categories': ?instance.categories,
-      'featuredResults': ?instance.featuredResults,
-      'groupPool': ?instance.groupPool,
-      'index': ?instance.index,
       'marketplace': ?instance.marketplace,
       'maxPrice': ?instance.maxPrice,
-      'minOccupants': ?instance.minOccupants,
       'minPrice': ?instance.minPrice,
-      'minimumInterestCount': ?instance.minimumInterestCount,
-      'minimumRemainingMinutes': ?instance.minimumRemainingMinutes,
-      'mode': ?instance.mode,
-      'n': ?instance.n,
-      'name': instance.name,
-      'nonFeaturedResults': ?instance.nonFeaturedResults,
       'notag': ?instance.notag,
       'params': ?instance.params,
-      'personalizedResults': ?instance.personalizedResults,
-      'platform': instance.platform,
-      'region': ?instance.region,
-      'scope': ?instance.scope,
-      'shortName': ?instance.shortName,
+      'primaryStyle': ?instance.primaryStyle,
       'sortHeading': ?instance.sortHeading,
-      'sortOrder': ?instance.sortOrder,
+      'sortOrder': ?_$OrderOptionEnumMap[instance.sortOrder],
       'sortOwnership': ?instance.sortOwnership,
       'style': ?instance.style,
       'tag': ?instance.tag,
-      'tags': ?instance.tags,
       'type': ?instance.type,
+      'categories': ?instance.categories,
+      'featuredResults': ?instance.featuredResults,
+      'minimumInterestCount': ?instance.minimumInterestCount,
+      'minimumRemainingMinutes': ?instance.minimumRemainingMinutes,
+      'nonFeaturedResults': ?instance.nonFeaturedResults,
+      'personalizedResults': ?instance.personalizedResults,
+      'scope': ?instance.scope,
+      'tags': ?instance.tags,
       'upcomingOffsetMinutes': ?instance.upcomingOffsetMinutes,
-      'worldPool': ?instance.worldPool,
+      'groupPool': ?instance.groupPool,
+      'minOccupants': ?instance.minOccupants,
+      'mode': ?_$InstanceDiscoveryModeEnumMap[instance.mode],
+      'n': ?instance.n,
+      'region': ?_$InstanceRegionEnumMap[instance.region],
+      'worldPool': ?_$InstanceDiscoveryWorldPoolEnumMap[instance.worldPool],
+      'avatarSpecific': ?instance.avatarSpecific,
+      'bannersTag': ?instance.bannersTag,
+      'index': ?instance.index,
+      'shortName': ?instance.shortName,
     };
+
+const _$OrderOptionEnumMap = {
+  OrderOption.ascending: 'ascending',
+  OrderOption.descending: 'descending',
+};
+
+const _$InstanceDiscoveryModeEnumMap = {
+  InstanceDiscoveryMode.active: 'active',
+  InstanceDiscoveryMode.match: 'match',
+  InstanceDiscoveryMode.population: 'population',
+  InstanceDiscoveryMode.random: 'random',
+};
+
+const _$InstanceRegionEnumMap = {
+  InstanceRegion.eu: 'eu',
+  InstanceRegion.jp: 'jp',
+  InstanceRegion.us: 'us',
+  InstanceRegion.use: 'use',
+  InstanceRegion.unknown: 'unknown',
+};
+
+const _$InstanceDiscoveryWorldPoolEnumMap = {
+  InstanceDiscoveryWorldPool.trending: 'trending',
+};

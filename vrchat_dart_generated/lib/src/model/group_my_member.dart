@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:vrchat_dart_generated/src/model/group_member_status.dart';
 import 'package:vrchat_dart_generated/src/model/group_permissions.dart';
 
 import 'package:json_annotation/json_annotation.dart';
@@ -121,7 +122,7 @@ class GroupMyMember {
   final String? managerNotes;
 
   @JsonKey(name: r'membershipStatus', required: false, includeIfNull: false)
-  final String? membershipStatus;
+  final GroupMemberStatus? membershipStatus;
 
   @JsonKey(name: r'permissions', required: false, includeIfNull: false)
   final List<GroupPermissions>? permissions;

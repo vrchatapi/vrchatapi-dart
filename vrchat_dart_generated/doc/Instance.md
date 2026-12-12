@@ -8,6 +8,7 @@ import 'package:vrchat_dart_generated/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**accessType** | **String** | `type`, `groupAccessType` and `canRequestInvite` folded into one value.  | `type` | `groupAccessType` | `canRequestInvite` | `accessType` | | --- | --- | --- | --- | | `public` | | | `public` | | `friends` | | | `friends` | | `hidden` | | | `friendsPlus` | | `private` | | `false` | `invite` | | `private` | | `true` | `invitePlus` | | `group` | `public` | | `groupPublic` | | `group` | `plus` | | `groupPlus` | | `group` | `members` | | `group` | | 
 **active** | **bool** |  | [optional] [default to true]
 **ageGate** | **bool** |  | [optional] 
 **calendarEntryId** | **String** |  | [optional] 
@@ -17,13 +18,13 @@ Name | Type | Description | Notes
 **clientNumber** | **String** | Always returns \"unknown\". | 
 **closedAt** | [**DateTime**](DateTime.md) |  | [optional] 
 **contentSettings** | [**InstanceContentSettings**](InstanceContentSettings.md) |  | [optional] 
-**creationLanguages** | **List&lt;Object&gt;** |  | [optional] 
+**creationLanguages** | **List&lt;String&gt;** | The `languages` the instance was created with. | [optional] 
 **creatorId** | **String** | A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed. | [optional] 
 **description** | **String** |  | [optional] 
-**disabledPropAbilities** | **List&lt;Object&gt;** |  | [optional] 
+**disabledPropAbilities** | **List&lt;String&gt;** |  | [optional] 
 **displayName** | **String** |  | [optional] 
 **displayVibeId** | **String** |  | [optional] 
-**dominantLanguage** | **String** |  | [optional] 
+**dominantLanguage** | **String** | A BCP-47 language tag. | [optional] 
 **friends** | **String** | A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed. | [optional] 
 **full** | **bool** |  | [default to false]
 **gameServerVersion** | **int** |  | [optional] 
@@ -31,6 +32,7 @@ Name | Type | Description | Notes
 **hardClose** | **bool** |  | [optional] 
 **hasCapacityForYou** | **bool** |  | [optional] 
 **hidden** | **String** | A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed. | [optional] 
+**hypeTrain** | [**InstanceHypeTrain**](InstanceHypeTrain.md) |  | [optional] 
 **id** | **String** | InstanceID can be \"offline\" on User profiles if you are not friends with that user and \"private\" if you are friends and user is in private instance. | 
 **instanceId** | **String** | InstanceID can be \"offline\" on User profiles if you are not friends with that user and \"private\" if you are friends and user is in private instance. | 
 **instancePersistenceEnabled** | **bool** |  | [optional] 

@@ -13,7 +13,7 @@ WorldMetadata _$WorldMetadataFromJson(Map<String, dynamic> json) =>
       $checkKeys(json, requiredKeys: const ['id', 'metadata']);
       final val = WorldMetadata(
         id: $checkedConvert('id', (v) => v as String),
-        metadata: $checkedConvert('metadata', (v) => v as Object),
+        metadata: $checkedConvert('metadata', (v) => v),
       );
       return val;
     });

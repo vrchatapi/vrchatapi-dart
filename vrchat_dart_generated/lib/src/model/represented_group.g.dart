@@ -28,6 +28,10 @@ RepresentedGroup _$RepresentedGroupFromJson(Map<String, dynamic> json) =>
           (v) => $enumDecodeNullable(_$GroupUserVisibilityEnumMap, v),
         ),
         name: $checkedConvert('name', (v) => v as String?),
+        nameplateAnchor: $checkedConvert(
+          'nameplateAnchor',
+          (v) => $enumDecodeNullable(_$GroupNameplateAnchorEnumMap, v),
+        ),
         nameplateId: $checkedConvert('nameplateId', (v) => v),
         nameplateUrl: $checkedConvert('nameplateUrl', (v) => v),
         ownerId: $checkedConvert('ownerId', (v) => v as String?),
@@ -36,6 +40,7 @@ RepresentedGroup _$RepresentedGroupFromJson(Map<String, dynamic> json) =>
           (v) => $enumDecodeNullable(_$GroupPrivacyEnumMap, v),
         ),
         shortCode: $checkedConvert('shortCode', (v) => v as String?),
+        storeId: $checkedConvert('storeId', (v) => v as String?),
       );
       return val;
     });
@@ -54,17 +59,24 @@ Map<String, dynamic> _$RepresentedGroupToJson(
   'memberCount': ?instance.memberCount,
   'memberVisibility': ?_$GroupUserVisibilityEnumMap[instance.memberVisibility],
   'name': ?instance.name,
+  'nameplateAnchor': ?_$GroupNameplateAnchorEnumMap[instance.nameplateAnchor],
   'nameplateId': ?instance.nameplateId,
   'nameplateUrl': ?instance.nameplateUrl,
   'ownerId': ?instance.ownerId,
   'privacy': ?_$GroupPrivacyEnumMap[instance.privacy],
   'shortCode': ?instance.shortCode,
+  'storeId': ?instance.storeId,
 };
 
 const _$GroupUserVisibilityEnumMap = {
   GroupUserVisibility.friends: 'friends',
   GroupUserVisibility.hidden: 'hidden',
   GroupUserVisibility.visible: 'visible',
+};
+
+const _$GroupNameplateAnchorEnumMap = {
+  GroupNameplateAnchor.anchored: 'anchored',
+  GroupNameplateAnchor.centered: 'centered',
 };
 
 const _$GroupPrivacyEnumMap = {

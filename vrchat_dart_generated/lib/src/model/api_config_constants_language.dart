@@ -14,11 +14,10 @@ part 'api_config_constants_language.g.dart';
   disallowUnrecognizedKeys: false,
   explicitToJson: true,
 )
-class APIConfigConstantsLANGUAGE {
-  /// Returns a new [APIConfigConstantsLANGUAGE] instance.
-  APIConfigConstantsLANGUAGE({this.spokenLanguageOptions});
+class APIConfigConstantsLanguage {
+  /// Returns a new [APIConfigConstantsLanguage] instance.
+  APIConfigConstantsLanguage({this.spokenLanguageOptions});
 
-  /// Supported spoken language options
   @JsonKey(
     name: r'SPOKEN_LANGUAGE_OPTIONS',
     required: false,
@@ -29,16 +28,16 @@ class APIConfigConstantsLANGUAGE {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is APIConfigConstantsLANGUAGE &&
+      other is APIConfigConstantsLanguage &&
           other.spokenLanguageOptions == spokenLanguageOptions;
 
   @override
   int get hashCode => spokenLanguageOptions.hashCode;
 
-  factory APIConfigConstantsLANGUAGE.fromJson(Map<String, dynamic> json) =>
-      _$APIConfigConstantsLANGUAGEFromJson(json);
+  factory APIConfigConstantsLanguage.fromJson(Map<String, dynamic> json) =>
+      _$APIConfigConstantsLanguageFromJson(json);
 
-  Map<String, dynamic> toJson() => _$APIConfigConstantsLANGUAGEToJson(this);
+  Map<String, dynamic> toJson() => _$APIConfigConstantsLanguageToJson(this);
 
   @override
   String toString() {

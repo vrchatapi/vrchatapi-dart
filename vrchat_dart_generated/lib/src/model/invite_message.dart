@@ -59,6 +59,7 @@ class InviteMessage {
   @JsonKey(name: r'slot', required: true, includeIfNull: false)
   final int slot;
 
+  /// A date and time in the form of an RFC 3339 `date-time`, except that the UTC offset can be written without its colon, as in `+0000`.
   @JsonKey(name: r'updatedAt', required: true, includeIfNull: false)
   final DateTime updatedAt;
 

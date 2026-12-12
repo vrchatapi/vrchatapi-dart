@@ -14,7 +14,7 @@ WebsocketUserUpdate _$WebsocketUserUpdateFromJson(Map<String, dynamic> json) =>
       final val = WebsocketUserUpdate(
         user: $checkedConvert(
           'user',
-          (v) => User.fromJson(v as Map<String, dynamic>),
+          (v) => WebsocketUserUpdateUser.fromJson(v as Map<String, dynamic>),
         ),
         userId: $checkedConvert('userId', (v) => v as String),
       );

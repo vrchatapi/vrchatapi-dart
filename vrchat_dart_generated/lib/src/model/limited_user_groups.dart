@@ -3,6 +3,9 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:vrchat_dart_generated/src/model/group_privacy.dart';
+import 'package:vrchat_dart_generated/src/model/group_nameplate_anchor.dart';
+import 'package:vrchat_dart_generated/src/model/group_user_visibility.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -46,6 +49,8 @@ class LimitedUserGroups {
     this.mutualGroup,
 
     this.name,
+
+    this.nameplateAnchor,
 
     this.nameplateId,
 
@@ -97,7 +102,7 @@ class LimitedUserGroups {
   final int? memberCount;
 
   @JsonKey(name: r'memberVisibility', required: false, includeIfNull: false)
-  final String? memberVisibility;
+  final GroupUserVisibility? memberVisibility;
 
   @JsonKey(name: r'mutualGroup', required: false, includeIfNull: false)
   final bool? mutualGroup;
@@ -105,20 +110,22 @@ class LimitedUserGroups {
   @JsonKey(name: r'name', required: false, includeIfNull: false)
   final String? name;
 
+  @JsonKey(name: r'nameplateAnchor', required: false, includeIfNull: false)
+  final GroupNameplateAnchor? nameplateAnchor;
+
   /// An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the `working-copy` link in `info.x-links`, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as `info.x-agents` asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  `info.description` has the rest of the project's guidance.
   @JsonKey(name: r'nameplateId', required: false, includeIfNull: false)
   final Object? nameplateId;
 
-  /// An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the `working-copy` link in `info.x-links`, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as `info.x-agents` asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  `info.description` has the rest of the project's guidance.
   @JsonKey(name: r'nameplateUrl', required: false, includeIfNull: false)
-  final Object? nameplateUrl;
+  final String? nameplateUrl;
 
   /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
   @JsonKey(name: r'ownerId', required: false, includeIfNull: false)
   final String? ownerId;
 
   @JsonKey(name: r'privacy', required: false, includeIfNull: false)
-  final String? privacy;
+  final GroupPrivacy? privacy;
 
   @JsonKey(name: r'shortCode', required: false, includeIfNull: false)
   final String? shortCode;
@@ -145,6 +152,7 @@ class LimitedUserGroups {
           other.memberVisibility == memberVisibility &&
           other.mutualGroup == mutualGroup &&
           other.name == name &&
+          other.nameplateAnchor == nameplateAnchor &&
           other.nameplateId == nameplateId &&
           other.nameplateUrl == nameplateUrl &&
           other.ownerId == ownerId &&
@@ -169,6 +177,7 @@ class LimitedUserGroups {
       memberVisibility.hashCode +
       mutualGroup.hashCode +
       name.hashCode +
+      nameplateAnchor.hashCode +
       (nameplateId == null ? 0 : nameplateId.hashCode) +
       (nameplateUrl == null ? 0 : nameplateUrl.hashCode) +
       ownerId.hashCode +

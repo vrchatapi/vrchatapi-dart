@@ -14,16 +14,22 @@ AvatarPerformance _$AvatarPerformanceFromJson(Map<String, dynamic> json) =>
       json,
       ($checkedConvert) {
         final val = AvatarPerformance(
-          android: $checkedConvert('android', (v) => v as String?),
+          android: $checkedConvert(
+            'android',
+            (v) => $enumDecodeNullable(_$PerformanceRatingsEnumMap, v),
+          ),
           androidSort: $checkedConvert(
             'android-sort',
             (v) => (v as num?)?.toInt(),
           ),
-          ios: $checkedConvert('ios', (v) => v as String?),
+          ios: $checkedConvert(
+            'ios',
+            (v) => $enumDecodeNullable(_$PerformanceRatingsEnumMap, v),
+          ),
           iosSort: $checkedConvert('ios-sort', (v) => (v as num?)?.toInt()),
           standalonewindows: $checkedConvert(
             'standalonewindows',
-            (v) => v as String?,
+            (v) => $enumDecodeNullable(_$PerformanceRatingsEnumMap, v),
           ),
           standalonewindowsSort: $checkedConvert(
             'standalonewindows-sort',
@@ -39,12 +45,22 @@ AvatarPerformance _$AvatarPerformanceFromJson(Map<String, dynamic> json) =>
       },
     );
 
-Map<String, dynamic> _$AvatarPerformanceToJson(AvatarPerformance instance) =>
-    <String, dynamic>{
-      'android': ?instance.android,
-      'android-sort': ?instance.androidSort,
-      'ios': ?instance.ios,
-      'ios-sort': ?instance.iosSort,
-      'standalonewindows': ?instance.standalonewindows,
-      'standalonewindows-sort': ?instance.standalonewindowsSort,
-    };
+Map<String, dynamic> _$AvatarPerformanceToJson(
+  AvatarPerformance instance,
+) => <String, dynamic>{
+  'android': ?_$PerformanceRatingsEnumMap[instance.android],
+  'android-sort': ?instance.androidSort,
+  'ios': ?_$PerformanceRatingsEnumMap[instance.ios],
+  'ios-sort': ?instance.iosSort,
+  'standalonewindows': ?_$PerformanceRatingsEnumMap[instance.standalonewindows],
+  'standalonewindows-sort': ?instance.standalonewindowsSort,
+};
+
+const _$PerformanceRatingsEnumMap = {
+  PerformanceRatings.excellent: 'Excellent',
+  PerformanceRatings.good: 'Good',
+  PerformanceRatings.medium: 'Medium',
+  PerformanceRatings.none: 'None',
+  PerformanceRatings.poor: 'Poor',
+  PerformanceRatings.veryPoor: 'VeryPoor',
+};

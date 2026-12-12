@@ -51,17 +51,25 @@ class CalendarEvent {
 
     this.imageUrl,
 
+    this.interestedFriendCount,
+
     this.interestedUserCount,
 
     this.isDraft,
 
     this.languages,
 
+    this.linkedInstanceCount,
+
     this.occurrenceKind,
 
     this.occurrenceModified,
 
+    this.ownerIconUrl,
+
     this.ownerId,
+
+    this.ownerName,
 
     this.platforms,
 
@@ -136,6 +144,13 @@ class CalendarEvent {
   @JsonKey(name: r'imageUrl', required: false, includeIfNull: false)
   final String? imageUrl;
 
+  @JsonKey(
+    name: r'interestedFriendCount',
+    required: false,
+    includeIfNull: false,
+  )
+  final int? interestedFriendCount;
+
   @JsonKey(name: r'interestedUserCount', required: false, includeIfNull: false)
   final int? interestedUserCount;
 
@@ -146,14 +161,25 @@ class CalendarEvent {
   @JsonKey(name: r'languages', required: false, includeIfNull: false)
   final List<String>? languages;
 
+  @JsonKey(name: r'linkedInstanceCount', required: false, includeIfNull: false)
+  final int? linkedInstanceCount;
+
   @JsonKey(name: r'occurrenceKind', required: false, includeIfNull: false)
   final CalendarEventOccurrenceKind? occurrenceKind;
 
   @JsonKey(name: r'occurrenceModified', required: false, includeIfNull: false)
   final bool? occurrenceModified;
 
+  /// The icon of the group `ownerId` names.
+  @JsonKey(name: r'ownerIconUrl', required: false, includeIfNull: false)
+  final String? ownerIconUrl;
+
   @JsonKey(name: r'ownerId', required: false, includeIfNull: false)
   final String? ownerId;
+
+  /// The `name` of the group `ownerId` names.
+  @JsonKey(name: r'ownerName', required: false, includeIfNull: false)
+  final String? ownerName;
 
   @JsonKey(name: r'platforms', required: false, includeIfNull: false)
   final List<CalendarEventPlatform>? platforms;
@@ -208,12 +234,16 @@ class CalendarEvent {
           other.id == id &&
           other.imageId == imageId &&
           other.imageUrl == imageUrl &&
+          other.interestedFriendCount == interestedFriendCount &&
           other.interestedUserCount == interestedUserCount &&
           other.isDraft == isDraft &&
           other.languages == languages &&
+          other.linkedInstanceCount == linkedInstanceCount &&
           other.occurrenceKind == occurrenceKind &&
           other.occurrenceModified == occurrenceModified &&
+          other.ownerIconUrl == ownerIconUrl &&
           other.ownerId == ownerId &&
+          other.ownerName == ownerName &&
           other.platforms == platforms &&
           other.recurrence == recurrence &&
           other.roleIds == roleIds &&
@@ -242,12 +272,16 @@ class CalendarEvent {
       id.hashCode +
       imageId.hashCode +
       imageUrl.hashCode +
+      interestedFriendCount.hashCode +
       interestedUserCount.hashCode +
       isDraft.hashCode +
       languages.hashCode +
+      linkedInstanceCount.hashCode +
       occurrenceKind.hashCode +
       occurrenceModified.hashCode +
+      ownerIconUrl.hashCode +
       ownerId.hashCode +
+      ownerName.hashCode +
       platforms.hashCode +
       recurrence.hashCode +
       (roleIds == null ? 0 : roleIds.hashCode) +

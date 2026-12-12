@@ -360,7 +360,7 @@ class APIConfig {
   final bool voiceEnableReceiverLimiting;
 
   @JsonKey(name: r'accessLogsUrls', required: true, includeIfNull: false)
-  final APIConfigAccessLogsUrls accessLogsUrls;
+  final APIConfigAccessLogsURLs accessLogsUrls;
 
   /// VRChat's office address
   @JsonKey(name: r'address', required: true, includeIfNull: false)
@@ -703,11 +703,11 @@ class APIConfig {
   @JsonKey(name: r'economyLedgerMode', required: true, includeIfNull: false)
   final String economyLedgerMode;
 
-  /// Unknown
+  /// A date and time in the form of an RFC 3339 `date-time`, except that the UTC offset can be written without its colon, as in `+0000`.
   @JsonKey(name: r'economyPauseEnd', required: true, includeIfNull: false)
   final DateTime economyPauseEnd;
 
-  /// Unknown
+  /// A date and time in the form of an RFC 3339 `date-time`, except that the UTC offset can be written without its colon, as in `+0000`.
   @JsonKey(name: r'economyPauseStart', required: true, includeIfNull: false)
   final DateTime economyPauseStart;
 
@@ -796,17 +796,15 @@ class APIConfig {
   final List<String> iosAppVersion;
 
   @JsonKey(name: r'iosVersion', required: true, includeIfNull: false)
-  final APIConfigIosVersion iosVersion;
+  final APIConfigIOSVersion iosVersion;
 
   /// VRChat's job application email
   @JsonKey(name: r'jobsEmail', required: true, includeIfNull: false)
   final String jobsEmail;
 
-  /// Relative weight of each info-push category on the loading screen, per audience.
   @JsonKey(name: r'loadingScreenWeights', required: false, includeIfNull: false)
   final Map<String, APIConfigLoadingScreenWeights>? loadingScreenWeights;
 
-  /// Low-memory timeout, keyed by platform.
   @JsonKey(
     name: r'lowMemoryGoHomeTimeout',
     required: false,
@@ -915,7 +913,6 @@ class APIConfig {
   @JsonKey(name: r'publicKey', required: true, includeIfNull: false)
   final String publicKey;
 
-  /// Low-memory threshold, keyed by platform.
   @JsonKey(
     name: r'questMinimumLowMemoryThreshold',
     required: false,
@@ -923,7 +920,6 @@ class APIConfig {
   )
   final Map<String, int>? questMinimumLowMemoryThreshold;
 
-  /// Categories available for reporting objectionable content
   @JsonKey(name: r'reportCategories', required: true, includeIfNull: false)
   final Map<String, ReportCategory> reportCategories;
 
@@ -937,11 +933,9 @@ class APIConfig {
   )
   final String reportFormUrl;
 
-  /// Options for reporting content. Select a key+value from this mapping as the `type` of the report. Select one key+value from the object at reportOptions[type] as the `category` of the report. reportCategories[category] contains user-facing text to display for all possible categories. Select one value from the array at reportOptions[type][category] as the `reason` of the report. reportReasons[reason] contains user-facing text to display for all possible categories.
   @JsonKey(name: r'reportOptions', required: true, includeIfNull: false)
   final Map<String, Map<String, List<String>>> reportOptions;
 
-  /// Reasons available for submitting a report
   @JsonKey(name: r'reportReasons', required: true, includeIfNull: false)
   final Map<String, ReportReason> reportReasons;
 

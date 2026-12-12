@@ -59,6 +59,10 @@ CalendarEvent _$CalendarEventFromJson(
     id: $checkedConvert('id', (v) => v as String),
     imageId: $checkedConvert('imageId', (v) => v as String?),
     imageUrl: $checkedConvert('imageUrl', (v) => v as String?),
+    interestedFriendCount: $checkedConvert(
+      'interestedFriendCount',
+      (v) => (v as num?)?.toInt(),
+    ),
     interestedUserCount: $checkedConvert(
       'interestedUserCount',
       (v) => (v as num?)?.toInt(),
@@ -68,6 +72,10 @@ CalendarEvent _$CalendarEventFromJson(
       'languages',
       (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
     ),
+    linkedInstanceCount: $checkedConvert(
+      'linkedInstanceCount',
+      (v) => (v as num?)?.toInt(),
+    ),
     occurrenceKind: $checkedConvert(
       'occurrenceKind',
       (v) => $enumDecodeNullable(_$CalendarEventOccurrenceKindEnumMap, v),
@@ -76,7 +84,9 @@ CalendarEvent _$CalendarEventFromJson(
       'occurrenceModified',
       (v) => v as bool?,
     ),
+    ownerIconUrl: $checkedConvert('ownerIconUrl', (v) => v as String?),
     ownerId: $checkedConvert('ownerId', (v) => v as String?),
+    ownerName: $checkedConvert('ownerName', (v) => v as String?),
     platforms: $checkedConvert(
       'platforms',
       (v) => (v as List<dynamic>?)
@@ -135,13 +145,17 @@ Map<String, dynamic> _$CalendarEventToJson(CalendarEvent instance) =>
       'id': instance.id,
       'imageId': ?instance.imageId,
       'imageUrl': ?instance.imageUrl,
+      'interestedFriendCount': ?instance.interestedFriendCount,
       'interestedUserCount': ?instance.interestedUserCount,
       'isDraft': ?instance.isDraft,
       'languages': ?instance.languages,
+      'linkedInstanceCount': ?instance.linkedInstanceCount,
       'occurrenceKind':
           ?_$CalendarEventOccurrenceKindEnumMap[instance.occurrenceKind],
       'occurrenceModified': ?instance.occurrenceModified,
+      'ownerIconUrl': ?instance.ownerIconUrl,
       'ownerId': ?instance.ownerId,
+      'ownerName': ?instance.ownerName,
       'platforms': ?instance.platforms
           ?.map((e) => _$CalendarEventPlatformEnumMap[e]!)
           .toList(),

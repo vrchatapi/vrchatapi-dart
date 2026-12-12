@@ -32,7 +32,12 @@ InventoryTemplate _$InventoryTemplateFromJson(
     ],
   );
   final val = InventoryTemplate(
-    attribution: $checkedConvert('attribution', (v) => v),
+    attribution: $checkedConvert(
+      'attribution',
+      (v) => v == null
+          ? null
+          : ProductListingAttribution.fromJson(v as Map<String, dynamic>),
+    ),
     authorId: $checkedConvert('authorId', (v) => v as String),
     collections: $checkedConvert(
       'collections',
@@ -42,7 +47,11 @@ InventoryTemplate _$InventoryTemplateFromJson(
       'created_at',
       (v) => DateTime.parse(v as String),
     ),
-    defaultAttributes: $checkedConvert('defaultAttributes', (v) => v as Object),
+    defaultAttributes: $checkedConvert(
+      'defaultAttributes',
+      (v) =>
+          (v as Map<String, dynamic>).map((k, e) => MapEntry(k, e as Object)),
+    ),
     description: $checkedConvert('description', (v) => v as String),
     dropStatus: $checkedConvert('dropStatus', (v) => v as String?),
     equipSlots: $checkedConvert(
@@ -59,10 +68,7 @@ InventoryTemplate _$InventoryTemplateFromJson(
       'initialToggleState',
       (v) => v as bool?,
     ),
-    itemType: $checkedConvert(
-      'itemType',
-      (v) => $enumDecode(_$InventoryItemTypeEnumMap, v),
-    ),
+    itemType: $checkedConvert('itemType', (v) => v as String? ?? 'bundle'),
     itemTypeLabel: $checkedConvert('itemTypeLabel', (v) => v as String),
     metadata: $checkedConvert(
       'metadata',
@@ -101,7 +107,7 @@ InventoryTemplate _$InventoryTemplateFromJson(
 
 Map<String, dynamic> _$InventoryTemplateToJson(InventoryTemplate instance) =>
     <String, dynamic>{
-      'attribution': ?instance.attribution,
+      'attribution': ?instance.attribution?.toJson(),
       'authorId': instance.authorId,
       'collections': instance.collections,
       'created_at': instance.createdAt.toIso8601String(),
@@ -113,7 +119,7 @@ Map<String, dynamic> _$InventoryTemplateToJson(InventoryTemplate instance) =>
       'id': instance.id,
       'imageUrl': instance.imageUrl,
       'initialToggleState': ?instance.initialToggleState,
-      'itemType': _$InventoryItemTypeEnumMap[instance.itemType]!,
+      'itemType': instance.itemType,
       'itemTypeLabel': instance.itemTypeLabel,
       'metadata': ?instance.metadata?.toJson(),
       'name': instance.name,
@@ -125,16 +131,3 @@ Map<String, dynamic> _$InventoryTemplateToJson(InventoryTemplate instance) =>
       'updated_at': instance.updatedAt.toIso8601String(),
       'validateUserAttributes': instance.validateUserAttributes,
     };
-
-const _$InventoryItemTypeEnumMap = {
-  InventoryItemType.bundle: 'bundle',
-  InventoryItemType.droneskin: 'droneskin',
-  InventoryItemType.emoji: 'emoji',
-  InventoryItemType.iconFrame: 'iconFrame',
-  InventoryItemType.nameplateEffect: 'nameplateEffect',
-  InventoryItemType.portalskin: 'portalskin',
-  InventoryItemType.profileEffect: 'profileEffect',
-  InventoryItemType.prop: 'prop',
-  InventoryItemType.sticker: 'sticker',
-  InventoryItemType.warpeffect: 'warpeffect',
-};

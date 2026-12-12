@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:vrchat_dart_generated/src/model/inventory_item_type.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_user_attributes.dart';
 
 import 'package:json_annotation/json_annotation.dart';
@@ -25,7 +24,7 @@ class UserCosmetic {
 
     required this.id,
 
-    required this.itemType,
+    this.itemType = 'bundle',
 
     required this.templateId,
 
@@ -42,7 +41,7 @@ class UserCosmetic {
   final String id;
 
   @JsonKey(name: r'itemType', required: true, includeIfNull: false)
-  final InventoryItemType itemType;
+  final String itemType;
 
   @JsonKey(name: r'templateId', required: true, includeIfNull: false)
   final String templateId;

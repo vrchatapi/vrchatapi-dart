@@ -16,6 +16,11 @@ ProfileRepresentedGroup _$ProfileRepresentedGroupFromJson(
     iconUrl: $checkedConvert('iconUrl', (v) => v as String?),
     id: $checkedConvert('id', (v) => v as String?),
     name: $checkedConvert('name', (v) => v as String?),
+    nameplateAnchor: $checkedConvert(
+      'nameplateAnchor',
+      (v) => $enumDecodeNullable(_$GroupNameplateAnchorEnumMap, v),
+    ),
+    nameplateUrl: $checkedConvert('nameplateUrl', (v) => v),
   );
   return val;
 });
@@ -27,4 +32,11 @@ Map<String, dynamic> _$ProfileRepresentedGroupToJson(
   'iconUrl': ?instance.iconUrl,
   'id': ?instance.id,
   'name': ?instance.name,
+  'nameplateAnchor': ?_$GroupNameplateAnchorEnumMap[instance.nameplateAnchor],
+  'nameplateUrl': ?instance.nameplateUrl,
+};
+
+const _$GroupNameplateAnchorEnumMap = {
+  GroupNameplateAnchor.anchored: 'anchored',
+  GroupNameplateAnchor.centered: 'centered',
 };

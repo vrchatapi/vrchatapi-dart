@@ -18,6 +18,8 @@ part 'update_world_request.g.dart';
 class UpdateWorldRequest {
   /// Returns a new [UpdateWorldRequest] instance.
   UpdateWorldRequest({
+    this.aiDisclosure,
+
     this.assetUrl,
 
     this.assetVersion,
@@ -33,6 +35,8 @@ class UpdateWorldRequest {
     this.disabledPropAbilities,
 
     this.imageUrl,
+
+    this.metadata,
 
     this.name,
 
@@ -52,6 +56,9 @@ class UpdateWorldRequest {
 
     this.urlList,
   });
+
+  @JsonKey(name: r'aiDisclosure', required: false, includeIfNull: false)
+  final String? aiDisclosure;
 
   @JsonKey(name: r'assetUrl', required: false, includeIfNull: false)
   final String? assetUrl;
@@ -83,6 +90,10 @@ class UpdateWorldRequest {
 
   @JsonKey(name: r'imageUrl', required: false, includeIfNull: false)
   final String? imageUrl;
+
+  /// Replaces the world's metadata. A string is parsed as JSON.
+  @JsonKey(name: r'metadata', required: false, includeIfNull: false)
+  final Object? metadata;
 
   @JsonKey(name: r'name', required: false, includeIfNull: false)
   final String? name;
@@ -116,6 +127,7 @@ class UpdateWorldRequest {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is UpdateWorldRequest &&
+          other.aiDisclosure == aiDisclosure &&
           other.assetUrl == assetUrl &&
           other.assetVersion == assetVersion &&
           other.authorId == authorId &&
@@ -124,6 +136,7 @@ class UpdateWorldRequest {
           other.description == description &&
           other.disabledPropAbilities == disabledPropAbilities &&
           other.imageUrl == imageUrl &&
+          other.metadata == metadata &&
           other.name == name &&
           other.platform == platform &&
           other.previewYoutubeId == previewYoutubeId &&
@@ -136,6 +149,7 @@ class UpdateWorldRequest {
 
   @override
   int get hashCode =>
+      aiDisclosure.hashCode +
       assetUrl.hashCode +
       assetVersion.hashCode +
       authorId.hashCode +
@@ -144,6 +158,7 @@ class UpdateWorldRequest {
       description.hashCode +
       disabledPropAbilities.hashCode +
       imageUrl.hashCode +
+      (metadata == null ? 0 : metadata.hashCode) +
       name.hashCode +
       platform.hashCode +
       (previewYoutubeId == null ? 0 : previewYoutubeId.hashCode) +

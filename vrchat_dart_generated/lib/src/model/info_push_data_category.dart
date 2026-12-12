@@ -18,49 +18,49 @@ part 'info_push_data_category.g.dart';
 class InfoPushDataCategory {
   /// Returns a new [InfoPushDataCategory] instance.
   InfoPushDataCategory({
-    this.ids,
+    required this.ids,
+
+    required this.name,
 
     this.ipsQuery,
 
+    required this.type,
+
     this.maxCells,
-
-    this.name,
-
-    this.type,
   });
 
-  @JsonKey(name: r'ids', required: false, includeIfNull: false)
-  final List<String>? ids;
+  @JsonKey(name: r'ids', required: true, includeIfNull: false)
+  final List<String> ids;
+
+  @JsonKey(name: r'name', required: true, includeIfNull: true)
+  final Object? name;
 
   @JsonKey(name: r'ipsQuery', required: false, includeIfNull: false)
   final InfoPushIpsQuery? ipsQuery;
 
+  @JsonKey(name: r'type', required: true, includeIfNull: false)
+  final String type;
+
   @JsonKey(name: r'maxCells', required: false, includeIfNull: false)
   final int? maxCells;
-
-  @JsonKey(name: r'name', required: false, includeIfNull: false)
-  final Object? name;
-
-  @JsonKey(name: r'type', required: false, includeIfNull: false)
-  final String? type;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is InfoPushDataCategory &&
           other.ids == ids &&
-          other.ipsQuery == ipsQuery &&
-          other.maxCells == maxCells &&
           other.name == name &&
-          other.type == type;
+          other.ipsQuery == ipsQuery &&
+          other.type == type &&
+          other.maxCells == maxCells;
 
   @override
   int get hashCode =>
       ids.hashCode +
-      ipsQuery.hashCode +
-      maxCells.hashCode +
       (name == null ? 0 : name.hashCode) +
-      type.hashCode;
+      ipsQuery.hashCode +
+      type.hashCode +
+      maxCells.hashCode;
 
   factory InfoPushDataCategory.fromJson(Map<String, dynamic> json) =>
       _$InfoPushDataCategoryFromJson(json);

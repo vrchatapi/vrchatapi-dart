@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:vrchat_dart_generated/src/model/file_status.dart';
+import 'package:vrchat_dart_generated/src/model/file_data_category.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -18,7 +19,7 @@ part 'file_data.g.dart';
 class FileData {
   /// Returns a new [FileData] instance.
   FileData({
-    this.category = FileDataCategoryEnum.queued,
+    required this.category,
 
     required this.fileName,
 
@@ -34,7 +35,7 @@ class FileData {
   });
 
   @JsonKey(name: r'category', required: true, includeIfNull: false)
-  final FileDataCategoryEnum category;
+  final FileDataCategory category;
 
   @JsonKey(name: r'fileName', required: true, includeIfNull: false)
   final String fileName;
@@ -86,20 +87,4 @@ class FileData {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum FileDataCategoryEnum {
-  @JsonValue(r'multipart')
-  multipart(r'multipart'),
-  @JsonValue(r'queued')
-  queued(r'queued'),
-  @JsonValue(r'simple')
-  simple(r'simple');
-
-  const FileDataCategoryEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

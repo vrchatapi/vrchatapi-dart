@@ -19,6 +19,8 @@ class WebsocketNotification {
   WebsocketNotification({
     required this.createdAt,
 
+    required this.displayCategory,
+
     required this.id,
 
     required this.message,
@@ -38,6 +40,9 @@ class WebsocketNotification {
 
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
   final DateTime createdAt;
+
+  @JsonKey(name: r'displayCategory', required: true, includeIfNull: false)
+  final String displayCategory;
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
   final String id;
@@ -72,6 +77,7 @@ class WebsocketNotification {
       identical(this, other) ||
       other is WebsocketNotification &&
           other.createdAt == createdAt &&
+          other.displayCategory == displayCategory &&
           other.id == id &&
           other.message == message &&
           other.receiverUserId == receiverUserId &&
@@ -84,6 +90,7 @@ class WebsocketNotification {
   @override
   int get hashCode =>
       createdAt.hashCode +
+      displayCategory.hashCode +
       id.hashCode +
       message.hashCode +
       receiverUserId.hashCode +

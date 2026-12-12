@@ -44,6 +44,8 @@ class LimitedWorld {
 
     required this.labsPublicationDate,
 
+    required this.majorUpdatedAt,
+
     required this.name,
 
     this.occupants = 0,
@@ -63,6 +65,8 @@ class LimitedWorld {
     required this.releaseStatus,
 
     this.storeId,
+
+    required this.supportedPlatforms,
 
     required this.tags,
 
@@ -102,7 +106,7 @@ class LimitedWorld {
     required: false,
     includeIfNull: false,
   )
-  final List<Object>? disabledPropAbilities;
+  final List<String>? disabledPropAbilities;
 
   // minimum: 0
   @JsonKey(name: r'favorites', required: true, includeIfNull: false)
@@ -124,6 +128,9 @@ class LimitedWorld {
 
   @JsonKey(name: r'labsPublicationDate', required: true, includeIfNull: false)
   final String labsPublicationDate;
+
+  @JsonKey(name: r'major_updated_at', required: true, includeIfNull: false)
+  final DateTime majorUpdatedAt;
 
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final String name;
@@ -156,6 +163,9 @@ class LimitedWorld {
 
   @JsonKey(name: r'storeId', required: false, includeIfNull: false)
   final String? storeId;
+
+  @JsonKey(name: r'supportedPlatforms', required: true, includeIfNull: false)
+  final List<String> supportedPlatforms;
 
   @JsonKey(name: r'tags', required: true, includeIfNull: false)
   final List<String> tags;
@@ -192,6 +202,7 @@ class LimitedWorld {
           other.imageUrl == imageUrl &&
           other.isHypeTrainEligible == isHypeTrainEligible &&
           other.labsPublicationDate == labsPublicationDate &&
+          other.majorUpdatedAt == majorUpdatedAt &&
           other.name == name &&
           other.occupants == occupants &&
           other.organization == organization &&
@@ -202,6 +213,7 @@ class LimitedWorld {
           other.recommendedCapacity == recommendedCapacity &&
           other.releaseStatus == releaseStatus &&
           other.storeId == storeId &&
+          other.supportedPlatforms == supportedPlatforms &&
           other.tags == tags &&
           other.thumbnailImageUrl == thumbnailImageUrl &&
           other.udonProducts == udonProducts &&
@@ -223,6 +235,7 @@ class LimitedWorld {
       imageUrl.hashCode +
       isHypeTrainEligible.hashCode +
       labsPublicationDate.hashCode +
+      majorUpdatedAt.hashCode +
       name.hashCode +
       occupants.hashCode +
       organization.hashCode +
@@ -233,6 +246,7 @@ class LimitedWorld {
       recommendedCapacity.hashCode +
       releaseStatus.hashCode +
       storeId.hashCode +
+      supportedPlatforms.hashCode +
       tags.hashCode +
       thumbnailImageUrl.hashCode +
       udonProducts.hashCode +

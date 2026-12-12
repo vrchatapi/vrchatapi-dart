@@ -32,7 +32,7 @@ FileAnalysis _$FileAnalysisFromJson(Map<String, dynamic> json) =>
         fileSize: $checkedConvert('fileSize', (v) => (v as num).toInt()),
         performanceRating: $checkedConvert(
           'performanceRating',
-          (v) => v as String?,
+          (v) => $enumDecodeNullable(_$PerformanceRatingsEnumMap, v),
         ),
         success: $checkedConvert('success', (v) => v as bool),
         uncompressedSize: $checkedConvert(
@@ -43,13 +43,23 @@ FileAnalysis _$FileAnalysisFromJson(Map<String, dynamic> json) =>
       return val;
     }, fieldKeyMap: const {'createdAt': 'created_at'});
 
-Map<String, dynamic> _$FileAnalysisToJson(FileAnalysis instance) =>
-    <String, dynamic>{
-      'avatarStats': instance.avatarStats.toJson(),
-      'created_at': ?instance.createdAt?.toIso8601String(),
-      'encryptionKey': ?instance.encryptionKey,
-      'fileSize': instance.fileSize,
-      'performanceRating': ?instance.performanceRating,
-      'success': instance.success,
-      'uncompressedSize': instance.uncompressedSize,
-    };
+Map<String, dynamic> _$FileAnalysisToJson(
+  FileAnalysis instance,
+) => <String, dynamic>{
+  'avatarStats': instance.avatarStats.toJson(),
+  'created_at': ?instance.createdAt?.toIso8601String(),
+  'encryptionKey': ?instance.encryptionKey,
+  'fileSize': instance.fileSize,
+  'performanceRating': ?_$PerformanceRatingsEnumMap[instance.performanceRating],
+  'success': instance.success,
+  'uncompressedSize': instance.uncompressedSize,
+};
+
+const _$PerformanceRatingsEnumMap = {
+  PerformanceRatings.excellent: 'Excellent',
+  PerformanceRatings.good: 'Good',
+  PerformanceRatings.medium: 'Medium',
+  PerformanceRatings.none: 'None',
+  PerformanceRatings.poor: 'Poor',
+  PerformanceRatings.veryPoor: 'VeryPoor',
+};

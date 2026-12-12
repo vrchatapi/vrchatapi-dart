@@ -8,7 +8,7 @@ import 'package:vrchat_dart_generated/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**bannerColor** | **String** | Six hexadecimal digits, without a leading `#`. May be empty. | [optional] 
+**bannerColor** | **String** | A `Color`, or an empty string. | [optional] 
 **bannerType** | [**BannerType**](BannerType.md) |  | [optional] 
 **bannerUrl** | **String** |  | [optional] 
 **currentAvatarImageUrl** | **String** | When profilePicOverride is not empty, use it instead. | [optional] 

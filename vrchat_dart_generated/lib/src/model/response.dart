@@ -16,7 +16,7 @@ part 'response.g.dart';
 )
 class Response {
   /// Returns a new [Response] instance.
-  Response({this.message, required this.statusCode});
+  Response({this.message, required this.statusCode, this.wafCode});
 
   @JsonKey(name: r'message', required: false, includeIfNull: false)
   final String? message;
@@ -25,15 +25,19 @@ class Response {
   @JsonKey(name: r'status_code', required: true, includeIfNull: false)
   final int statusCode;
 
+  @JsonKey(name: r'waf_code', required: false, includeIfNull: false)
+  final int? wafCode;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is Response &&
           other.message == message &&
-          other.statusCode == statusCode;
+          other.statusCode == statusCode &&
+          other.wafCode == wafCode;
 
   @override
-  int get hashCode => message.hashCode + statusCode.hashCode;
+  int get hashCode => message.hashCode + statusCode.hashCode + wafCode.hashCode;
 
   factory Response.fromJson(Map<String, dynamic> json) =>
       _$ResponseFromJson(json);

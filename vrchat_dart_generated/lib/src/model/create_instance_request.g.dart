@@ -42,6 +42,17 @@ CreateInstanceRequest _$CreateInstanceRequestFromJson(
       (v) => v as bool?,
     ),
     inviteOnly: $checkedConvert('inviteOnly', (v) => v as bool? ?? false),
+    languages: $checkedConvert(
+      'languages',
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+    ),
+    minimumAvatarPerformance: $checkedConvert(
+      'minimumAvatarPerformance',
+      (v) => $enumDecodeNullable(
+        _$CreateInstanceRequestMinimumAvatarPerformanceEnumMap,
+        v,
+      ),
+    ),
     ownerId: $checkedConvert('ownerId', (v) => v as String?),
     playerPersistenceEnabled: $checkedConvert(
       'playerPersistenceEnabled',
@@ -81,6 +92,10 @@ Map<String, dynamic> _$CreateInstanceRequestToJson(
   'hardClose': ?instance.hardClose,
   'instancePersistenceEnabled': ?instance.instancePersistenceEnabled,
   'inviteOnly': ?instance.inviteOnly,
+  'languages': ?instance.languages,
+  'minimumAvatarPerformance':
+      ?_$CreateInstanceRequestMinimumAvatarPerformanceEnumMap[instance
+          .minimumAvatarPerformance],
   'ownerId': ?instance.ownerId,
   'playerPersistenceEnabled': ?instance.playerPersistenceEnabled,
   'queueEnabled': ?instance.queueEnabled,
@@ -95,6 +110,13 @@ const _$GroupAccessTypeEnumMap = {
   GroupAccessType.members: 'members',
   GroupAccessType.plus: 'plus',
   GroupAccessType.public: 'public',
+};
+
+const _$CreateInstanceRequestMinimumAvatarPerformanceEnumMap = {
+  CreateInstanceRequestMinimumAvatarPerformance.good: 'Good',
+  CreateInstanceRequestMinimumAvatarPerformance.medium: 'Medium',
+  CreateInstanceRequestMinimumAvatarPerformance.none: 'None',
+  CreateInstanceRequestMinimumAvatarPerformance.poor: 'Poor',
 };
 
 const _$CreateInstanceRequestRegionEnumMap = {

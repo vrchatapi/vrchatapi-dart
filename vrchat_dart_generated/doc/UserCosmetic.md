@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **acquiredOn** | [**DateTime**](DateTime.md) |  | 
 **acquisition** | **String** |  | 
 **id** | **String** |  | 
-**itemType** | [**InventoryItemType**](InventoryItemType.md) |  | 
+**itemType** | **String** |  | [default to 'bundle']
 **templateId** | **String** |  | 
 **userAttributes** | [**InventoryUserAttributes**](InventoryUserAttributes.md) |  | 
 
