@@ -38,6 +38,7 @@ CurrentUser _$CurrentUserFromJson(Map<String, dynamic> json) => $checkedCreate(
         'id',
         'isAdult',
         'isFriend',
+        'last_activity',
         'last_login',
         'last_mobile',
         'last_platform',
@@ -197,7 +198,7 @@ CurrentUser _$CurrentUserFromJson(Map<String, dynamic> json) => $checkedCreate(
       isTemporary: $checkedConvert('isTemporary', (v) => v as bool? ?? false),
       lastActivity: $checkedConvert(
         'last_activity',
-        (v) => v == null ? null : DateTime.parse(v as String),
+        (v) => DateTime.parse(v as String),
       ),
       lastLogin: $checkedConvert(
         'last_login',
@@ -241,7 +242,7 @@ CurrentUser _$CurrentUserFromJson(Map<String, dynamic> json) => $checkedCreate(
         'platform_history',
         (v) => (v as List<dynamic>?)
             ?.map(
-              (e) => PlatformHistoryEntry.fromJson(e as Map<String, dynamic>),
+              (e) => PlatformHistoryItem.fromJson(e as Map<String, dynamic>),
             )
             .toList(),
       ),
@@ -398,7 +399,7 @@ Map<String, dynamic> _$CurrentUserToJson(
   'isEconomyCreator': ?instance.isEconomyCreator,
   'isFriend': instance.isFriend,
   'isTemporary': ?instance.isTemporary,
-  'last_activity': ?instance.lastActivity?.toIso8601String(),
+  'last_activity': instance.lastActivity.toIso8601String(),
   'last_login': instance.lastLogin.toIso8601String(),
   'last_mobile': instance.lastMobile?.toIso8601String(),
   'last_platform': instance.lastPlatform,
@@ -453,7 +454,6 @@ Map<String, dynamic> _$CurrentUserToJson(
 const _$AgeVerificationStatusEnumMap = {
   AgeVerificationStatus.plus18: '18+',
   AgeVerificationStatus.hidden: 'hidden',
-  AgeVerificationStatus.verified: 'verified',
 };
 
 const _$BannerTypeEnumMap = {

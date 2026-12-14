@@ -19,7 +19,7 @@ InfoPushDataClickable _$InfoPushDataClickableFromJson(
     ),
     command: $checkedConvert(
       'command',
-      (v) => $enumDecode(_$InfoPushDataClickableCommandEnumEnumMap, v),
+      (v) => $enumDecode(_$InfoPushCommandEnumMap, v),
     ),
   );
   return val;
@@ -29,20 +29,21 @@ Map<String, dynamic> _$InfoPushDataClickableToJson(
   InfoPushDataClickable instance,
 ) => <String, dynamic>{
   'parameters': ?instance.parameters,
-  'command': _$InfoPushDataClickableCommandEnumEnumMap[instance.command]!,
+  'command': _$InfoPushCommandEnumMap[instance.command]!,
 };
 
-const _$InfoPushDataClickableCommandEnumEnumMap = {
-  InfoPushDataClickableCommandEnum.cannedWorldSearch: 'CannedWorldSearch',
-  InfoPushDataClickableCommandEnum.openAccountUpgrade: 'OpenAccountUpgrade',
-  InfoPushDataClickableCommandEnum.openAvatarsMenu: 'OpenAvatarsMenu',
-  InfoPushDataClickableCommandEnum.openHelpArticle: 'OpenHelpArticle',
-  InfoPushDataClickableCommandEnum.openListingDetails: 'OpenListingDetails',
-  InfoPushDataClickableCommandEnum.openSafetyMenu: 'OpenSafetyMenu',
-  InfoPushDataClickableCommandEnum.openURL: 'OpenURL',
-  InfoPushDataClickableCommandEnum.openVRCPlusMenu: 'OpenVRCPlusMenu',
-  InfoPushDataClickableCommandEnum.openVRChatStore: 'OpenVRChatStore',
-  InfoPushDataClickableCommandEnum.openWorldDetails: 'OpenWorldDetails',
-  InfoPushDataClickableCommandEnum.openWorldsMenu: 'OpenWorldsMenu',
-  InfoPushDataClickableCommandEnum.scrollToShelf: 'scrollToShelf',
+const _$InfoPushCommandEnumMap = {
+  InfoPushCommand.cannedWorldSearch: 'CannedWorldSearch',
+  InfoPushCommand.openAccountUpgrade: 'OpenAccountUpgrade',
+  InfoPushCommand.openAvatarsMenu: 'OpenAvatarsMenu',
+  InfoPushCommand.openHelpArticle: 'OpenHelpArticle',
+  InfoPushCommand.openListingDetails: 'OpenListingDetails',
+  InfoPushCommand.openSafetyMenu: 'OpenSafetyMenu',
+  InfoPushCommand.openURL: 'OpenURL',
+  InfoPushCommand.openVRCPlusMenu: 'OpenVRCPlusMenu',
+  InfoPushCommand.openVRChatStore: 'OpenVRChatStore',
+  InfoPushCommand.openWorldDetails: 'OpenWorldDetails',
+  InfoPushCommand.openWorldsMenu: 'OpenWorldsMenu',
+  InfoPushCommand.event: 'event',
+  InfoPushCommand.scrollToShelf: 'scrollToShelf',
 };

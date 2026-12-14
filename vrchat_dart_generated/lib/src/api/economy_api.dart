@@ -1360,6 +1360,99 @@ class EconomyApi {
     );
   }
 
+  /// List Economy Subscriptions
+  /// List a subscriber&#39;s economy subscriptions.
+  ///
+  /// Parameters:
+  /// * [subscriberId]
+  /// * [n] - The number of objects to return.
+  /// * [offset] - A zero-based offset from the default object sorting from where search results start.
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [List<Object>] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<List<Object>>> getEconomySubscriptions({
+    required String subscriberId,
+    int? n = 60,
+    int? offset,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/economy/subscriptions';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'authCookie',
+            'keyName': 'auth',
+            'where': '',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      r'subscriberId': subscriberId,
+      if (n != null) r'n': n,
+      if (offset != null) r'offset': offset,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    List<Object>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Object>, Object>(
+              rawData,
+              'List<Object>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Object>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Get License Group
   /// Get a single License Group by given ID.
   ///
@@ -2332,7 +2425,7 @@ class EconomyApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/Steam/transactions/{transactionId}'.replaceAll(
+    final _path = r'/steam/transactions/{transactionId}'.replaceAll(
       '{'
       r'transactionId'
       '}',
@@ -2417,7 +2510,7 @@ class EconomyApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/Steam/transactions';
+    final _path = r'/steam/transactions';
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{...?headers},

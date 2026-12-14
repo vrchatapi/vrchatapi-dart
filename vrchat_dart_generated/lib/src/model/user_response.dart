@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:vrchat_dart_generated/src/model/platform_history_item.dart';
 import 'package:vrchat_dart_generated/src/model/developer_type.dart';
 import 'package:vrchat_dart_generated/src/model/banner_type.dart';
 import 'package:vrchat_dart_generated/src/model/user_status.dart';
@@ -10,7 +11,6 @@ import 'package:vrchat_dart_generated/src/model/past_display_name.dart';
 import 'package:vrchat_dart_generated/src/model/current_user_presence.dart';
 import 'package:vrchat_dart_generated/src/model/discord_details.dart';
 import 'package:vrchat_dart_generated/src/model/age_verification_status.dart';
-import 'package:vrchat_dart_generated/src/model/platform_history_entry.dart';
 import 'package:vrchat_dart_generated/src/model/user_state.dart';
 
 import 'package:json_annotation/json_annotation.dart';
@@ -34,89 +34,29 @@ class UserResponse {
 
     this.accountDeletionLog,
 
+    this.accountStanding,
+
+    this.activeFriends,
+
     required this.ageVerificationStatus,
 
     required this.ageVerified,
 
     required this.allowAvatarCopying,
 
+    this.allowWorldsToCountFriendsInInstance,
+
     this.appleDetails,
+
+    this.appleId,
+
+    this.authToken,
 
     this.bannerColor,
 
     this.bannerType,
 
     this.bannerUrl,
-
-    required this.dateJoined,
-
-    required this.developerType,
-
-    this.discordId,
-
-    required this.displayName,
-
-    required this.friendKey,
-
-    this.friendRequestStatus,
-
-    this.iconFrame,
-
-    this.iconUrl,
-
-    required this.id,
-
-    this.instanceId,
-
-    this.isEconomyCreator,
-
-    required this.isFriend,
-
-    this.lastActivity,
-
-    required this.lastLogin,
-
-    this.lastMobile,
-
-    required this.lastPlatform,
-
-    this.location,
-
-    this.nameplateEffect,
-
-    this.note,
-
-    this.platform,
-
-    this.profileEffect,
-
-    required this.pronouns,
-
-    required this.state,
-
-    required this.status,
-
-    required this.statusDescription,
-
-    required this.tags,
-
-    this.travelingToInstance,
-
-    this.travelingToLocation,
-
-    this.travelingToWorld,
-
-    this.worldId,
-
-    this.accountStanding,
-
-    this.activeFriends,
-
-    this.allowWorldsToCountFriendsInInstance,
-
-    this.appleId,
-
-    this.authToken,
 
     this.completedTutorials,
 
@@ -130,13 +70,25 @@ class UserResponse {
 
     this.currentAvatarThumbnailImageUrl,
 
+    required this.dateJoined,
+
+    required this.developerType,
+
     this.discordDetails,
+
+    this.discordId,
+
+    required this.displayName,
 
     this.emailVerified,
 
     this.fallbackAvatar,
 
     this.friendGroupNames,
+
+    required this.friendKey,
+
+    this.friendRequestStatus,
 
     this.friends,
 
@@ -160,11 +112,37 @@ class UserResponse {
 
     this.homeLocation,
 
+    this.iconFrame,
+
+    this.iconUrl,
+
+    required this.id,
+
+    this.instanceId,
+
     this.isAdult,
 
     this.isBoopingEnabled = true,
 
+    this.isEconomyCreator,
+
+    required this.isFriend,
+
     this.isTemporary = false,
+
+    required this.lastActivity,
+
+    required this.lastLogin,
+
+    this.lastMobile,
+
+    required this.lastPlatform,
+
+    this.location,
+
+    this.nameplateEffect,
+
+    this.note,
 
     this.obfuscatedEmail,
 
@@ -182,15 +160,27 @@ class UserResponse {
 
     this.picoId,
 
+    this.platform,
+
     this.platformHistory,
 
     this.presence,
+
+    this.profileEffect,
+
+    required this.pronouns,
 
     this.pronounsHistory,
 
     this.queuedInstance,
 
     this.receiveMobileInvitations,
+
+    required this.state,
+
+    required this.status,
+
+    required this.statusDescription,
 
     this.statusFirstTime,
 
@@ -200,7 +190,15 @@ class UserResponse {
 
     this.steamId,
 
+    required this.tags,
+
     this.temporaryExpiryDate,
+
+    this.travelingToInstance,
+
+    this.travelingToLocation,
+
+    this.travelingToWorld,
 
     this.twitchDetails,
 
@@ -223,6 +221,8 @@ class UserResponse {
     this.usesGeneratedPassword,
 
     this.viveId,
+
+    this.worldId,
   });
 
   @JsonKey(
@@ -241,6 +241,12 @@ class UserResponse {
   @JsonKey(name: r'accountDeletionLog', required: false, includeIfNull: false)
   final List<Object>? accountDeletionLog;
 
+  @JsonKey(name: r'accountStanding', required: false, includeIfNull: false)
+  final String? accountStanding;
+
+  @JsonKey(name: r'activeFriends', required: false, includeIfNull: false)
+  final List<String>? activeFriends;
+
   @JsonKey(name: r'ageVerificationStatus', required: true, includeIfNull: false)
   final AgeVerificationStatus ageVerificationStatus;
 
@@ -251,122 +257,6 @@ class UserResponse {
   @JsonKey(name: r'allowAvatarCopying', required: true, includeIfNull: false)
   final bool allowAvatarCopying;
 
-  /// Details of an account on another service linked to this one.
-  @JsonKey(name: r'appleDetails', required: false, includeIfNull: false)
-  final Object? appleDetails;
-
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
-  @JsonKey(name: r'bannerColor', required: false, includeIfNull: false)
-  final String? bannerColor;
-
-  @JsonKey(name: r'bannerType', required: false, includeIfNull: false)
-  final BannerType? bannerType;
-
-  @JsonKey(name: r'bannerUrl', required: false, includeIfNull: false)
-  final String? bannerUrl;
-
-  @JsonKey(name: r'date_joined', required: true, includeIfNull: false)
-  final DateTime dateJoined;
-
-  @JsonKey(name: r'developerType', required: true, includeIfNull: false)
-  final DeveloperType developerType;
-
-  @JsonKey(name: r'discordId', required: false, includeIfNull: false)
-  final String? discordId;
-
-  @JsonKey(name: r'displayName', required: true, includeIfNull: false)
-  final String displayName;
-
-  @JsonKey(name: r'friendKey', required: true, includeIfNull: false)
-  final String friendKey;
-
-  /// State of a friend request between the caller and this user. VRChat sends the string `\"null\"`, not JSON `null`.
-  @JsonKey(name: r'friendRequestStatus', required: false, includeIfNull: false)
-  final String? friendRequestStatus;
-
-  @JsonKey(name: r'iconFrame', required: false, includeIfNull: false)
-  final String? iconFrame;
-
-  @JsonKey(name: r'iconUrl', required: false, includeIfNull: false)
-  final String? iconUrl;
-
-  /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
-  @JsonKey(name: r'id', required: true, includeIfNull: false)
-  final String id;
-
-  /// InstanceID can be \"offline\" on User profiles if you are not friends with that user and \"private\" if you are friends and user is in private instance.
-  @JsonKey(name: r'instanceId', required: false, includeIfNull: false)
-  final String? instanceId;
-
-  @JsonKey(name: r'isEconomyCreator', required: false, includeIfNull: false)
-  final bool? isEconomyCreator;
-
-  @JsonKey(name: r'isFriend', required: true, includeIfNull: false)
-  final bool isFriend;
-
-  @JsonKey(name: r'last_activity', required: false, includeIfNull: false)
-  final String? lastActivity;
-
-  @JsonKey(name: r'last_login', required: true, includeIfNull: false)
-  final String lastLogin;
-
-  @JsonKey(name: r'last_mobile', required: false, includeIfNull: false)
-  final String? lastMobile;
-
-  /// This is normally `android`, `ios`, `standalonewindows`, `web`, or the empty value ``, but also supposedly can be any random Unity version such as `2019.2.4-801-Release` or `2019.2.2-772-Release` or even `unknownplatform`.
-  @JsonKey(name: r'last_platform', required: true, includeIfNull: false)
-  final String lastPlatform;
-
-  /// Represents a unique location, consisting of a world identifier and an instance identifier, or \"offline\" if the user is not on your friends list.
-  @JsonKey(name: r'location', required: false, includeIfNull: false)
-  final String? location;
-
-  @JsonKey(name: r'nameplateEffect', required: false, includeIfNull: false)
-  final String? nameplateEffect;
-
-  @JsonKey(name: r'note', required: false, includeIfNull: false)
-  final String? note;
-
-  @JsonKey(name: r'platform', required: false, includeIfNull: false)
-  final String? platform;
-
-  @JsonKey(name: r'profileEffect', required: false, includeIfNull: false)
-  final String? profileEffect;
-
-  @JsonKey(name: r'pronouns', required: true, includeIfNull: false)
-  final String pronouns;
-
-  @JsonKey(name: r'state', required: true, includeIfNull: false)
-  final UserState state;
-
-  @JsonKey(name: r'status', required: true, includeIfNull: false)
-  final UserStatus status;
-
-  @JsonKey(name: r'statusDescription', required: true, includeIfNull: false)
-  final String statusDescription;
-
-  @JsonKey(name: r'tags', required: true, includeIfNull: false)
-  final List<String> tags;
-
-  @JsonKey(name: r'travelingToInstance', required: false, includeIfNull: false)
-  final String? travelingToInstance;
-
-  @JsonKey(name: r'travelingToLocation', required: false, includeIfNull: false)
-  final String? travelingToLocation;
-
-  @JsonKey(name: r'travelingToWorld', required: false, includeIfNull: false)
-  final String? travelingToWorld;
-
-  /// WorldID be \"offline\" on User profiles if you are not friends with that user.
-  @JsonKey(name: r'worldId', required: false, includeIfNull: false)
-  final String? worldId;
-
-  @JsonKey(name: r'accountStanding', required: false, includeIfNull: false)
-  final String? accountStanding;
-
-  @JsonKey(name: r'activeFriends', required: false, includeIfNull: false)
-  final List<String>? activeFriends;
-
   /// The \"Allow Worlds to Count Friends in Instance\" setting, introduced under [Udon Methods for Friend Info](https://ask.vrchat.com/t/developer-update-24-september-2026/48972#p-90922-udon-methods-for-friend-info-13) in the Developer Update of September 24, 2026.
   @JsonKey(
     name: r'allowWorldsToCountFriendsInInstance',
@@ -375,12 +265,26 @@ class UserResponse {
   )
   final bool? allowWorldsToCountFriendsInInstance;
 
+  /// Details of an account on another service linked to this one.
+  @JsonKey(name: r'appleDetails', required: false, includeIfNull: false)
+  final Object? appleDetails;
+
   @JsonKey(name: r'appleId', required: false, includeIfNull: false)
   final String? appleId;
 
   /// The auth token for NEWLY REGISTERED ACCOUNTS ONLY (/auth/register)
   @JsonKey(name: r'authToken', required: false, includeIfNull: false)
   final String? authToken;
+
+  /// A `Color`, or an empty string.
+  @JsonKey(name: r'bannerColor', required: false, includeIfNull: false)
+  final String? bannerColor;
+
+  @JsonKey(name: r'bannerType', required: false, includeIfNull: false)
+  final BannerType? bannerType;
+
+  @JsonKey(name: r'bannerUrl', required: false, includeIfNull: false)
+  final String? bannerUrl;
 
   @JsonKey(name: r'completedTutorials', required: false, includeIfNull: false)
   final List<String>? completedTutorials;
@@ -411,8 +315,20 @@ class UserResponse {
   )
   final String? currentAvatarThumbnailImageUrl;
 
+  @JsonKey(name: r'date_joined', required: true, includeIfNull: false)
+  final DateTime dateJoined;
+
+  @JsonKey(name: r'developerType', required: true, includeIfNull: false)
+  final DeveloperType developerType;
+
   @JsonKey(name: r'discordDetails', required: false, includeIfNull: false)
   final DiscordDetails? discordDetails;
+
+  @JsonKey(name: r'discordId', required: false, includeIfNull: false)
+  final String? discordId;
+
+  @JsonKey(name: r'displayName', required: true, includeIfNull: false)
+  final String displayName;
 
   @JsonKey(name: r'emailVerified', required: false, includeIfNull: false)
   final bool? emailVerified;
@@ -424,6 +340,13 @@ class UserResponse {
   @Deprecated('friendGroupNames has been deprecated')
   @JsonKey(name: r'friendGroupNames', required: false, includeIfNull: false)
   final List<String>? friendGroupNames;
+
+  @JsonKey(name: r'friendKey', required: true, includeIfNull: false)
+  final String friendKey;
+
+  /// State of a friend request between the caller and this user. VRChat sends the string `\"null\"`, not JSON `null`.
+  @JsonKey(name: r'friendRequestStatus', required: false, includeIfNull: false)
+  final String? friendRequestStatus;
 
   @JsonKey(name: r'friends', required: false, includeIfNull: false)
   final List<String>? friends;
@@ -476,14 +399,57 @@ class UserResponse {
   @JsonKey(name: r'homeLocation', required: false, includeIfNull: false)
   final String? homeLocation;
 
+  @JsonKey(name: r'iconFrame', required: false, includeIfNull: false)
+  final String? iconFrame;
+
+  @JsonKey(name: r'iconUrl', required: false, includeIfNull: false)
+  final String? iconUrl;
+
+  /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
+  @JsonKey(name: r'id', required: true, includeIfNull: false)
+  final String id;
+
+  /// InstanceID can be \"offline\" on User profiles if you are not friends with that user and \"private\" if you are friends and user is in private instance.
+  @JsonKey(name: r'instanceId', required: false, includeIfNull: false)
+  final String? instanceId;
+
   @JsonKey(name: r'isAdult', required: false, includeIfNull: false)
   final bool? isAdult;
 
   @JsonKey(name: r'isBoopingEnabled', required: false, includeIfNull: false)
   final bool? isBoopingEnabled;
 
+  @JsonKey(name: r'isEconomyCreator', required: false, includeIfNull: false)
+  final bool? isEconomyCreator;
+
+  @JsonKey(name: r'isFriend', required: true, includeIfNull: false)
+  final bool isFriend;
+
   @JsonKey(name: r'isTemporary', required: false, includeIfNull: false)
   final bool? isTemporary;
+
+  @JsonKey(name: r'last_activity', required: true, includeIfNull: false)
+  final String lastActivity;
+
+  @JsonKey(name: r'last_login', required: true, includeIfNull: false)
+  final String lastLogin;
+
+  @JsonKey(name: r'last_mobile', required: false, includeIfNull: false)
+  final String? lastMobile;
+
+  /// This is normally `android`, `ios`, `standalonewindows`, `web`, or the empty value ``, but also supposedly can be any random Unity version such as `2019.2.4-801-Release` or `2019.2.2-772-Release` or even `unknownplatform`.
+  @JsonKey(name: r'last_platform', required: true, includeIfNull: false)
+  final String lastPlatform;
+
+  /// Represents a unique location, consisting of a world identifier and an instance identifier, or \"offline\" if the user is not on your friends list.
+  @JsonKey(name: r'location', required: false, includeIfNull: false)
+  final String? location;
+
+  @JsonKey(name: r'nameplateEffect', required: false, includeIfNull: false)
+  final String? nameplateEffect;
+
+  @JsonKey(name: r'note', required: false, includeIfNull: false)
+  final String? note;
 
   @JsonKey(name: r'obfuscatedEmail', required: false, includeIfNull: false)
   final String? obfuscatedEmail;
@@ -517,11 +483,20 @@ class UserResponse {
   @JsonKey(name: r'picoId', required: false, includeIfNull: false)
   final String? picoId;
 
+  @JsonKey(name: r'platform', required: false, includeIfNull: false)
+  final String? platform;
+
   @JsonKey(name: r'platform_history', required: false, includeIfNull: false)
-  final List<PlatformHistoryEntry>? platformHistory;
+  final List<PlatformHistoryItem>? platformHistory;
 
   @JsonKey(name: r'presence', required: false, includeIfNull: false)
   final CurrentUserPresence? presence;
+
+  @JsonKey(name: r'profileEffect', required: false, includeIfNull: false)
+  final String? profileEffect;
+
+  @JsonKey(name: r'pronouns', required: true, includeIfNull: false)
+  final String pronouns;
 
   @JsonKey(name: r'pronounsHistory', required: false, includeIfNull: false)
   final List<String>? pronounsHistory;
@@ -536,6 +511,15 @@ class UserResponse {
   )
   final bool? receiveMobileInvitations;
 
+  @JsonKey(name: r'state', required: true, includeIfNull: false)
+  final UserState state;
+
+  @JsonKey(name: r'status', required: true, includeIfNull: false)
+  final UserStatus status;
+
+  @JsonKey(name: r'statusDescription', required: true, includeIfNull: false)
+  final String statusDescription;
+
   @JsonKey(name: r'statusFirstTime', required: false, includeIfNull: false)
   final bool? statusFirstTime;
 
@@ -549,9 +533,21 @@ class UserResponse {
   @JsonKey(name: r'steamId', required: false, includeIfNull: false)
   final String? steamId;
 
+  @JsonKey(name: r'tags', required: true, includeIfNull: false)
+  final List<String> tags;
+
   /// An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the `working-copy` link in `info.x-links`, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as `info.x-agents` asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  `info.description` has the rest of the project's guidance.
   @JsonKey(name: r'temporaryExpiryDate', required: false, includeIfNull: false)
   final Object? temporaryExpiryDate;
+
+  @JsonKey(name: r'travelingToInstance', required: false, includeIfNull: false)
+  final String? travelingToInstance;
+
+  @JsonKey(name: r'travelingToLocation', required: false, includeIfNull: false)
+  final String? travelingToLocation;
+
+  @JsonKey(name: r'travelingToWorld', required: false, includeIfNull: false)
+  final String? travelingToWorld;
 
   /// Details of an account on another service linked to this one.
   @JsonKey(name: r'twitchDetails', required: false, includeIfNull: false)
@@ -596,6 +592,10 @@ class UserResponse {
   @JsonKey(name: r'viveId', required: false, includeIfNull: false)
   final String? viveId;
 
+  /// WorldID be \"offline\" on User profiles if you are not friends with that user.
+  @JsonKey(name: r'worldId', required: false, includeIfNull: false)
+  final String? worldId;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -604,49 +604,19 @@ class UserResponse {
           other.acceptedTOSVersion == acceptedTOSVersion &&
           other.accountDeletionDate == accountDeletionDate &&
           other.accountDeletionLog == accountDeletionLog &&
+          other.accountStanding == accountStanding &&
+          other.activeFriends == activeFriends &&
           other.ageVerificationStatus == ageVerificationStatus &&
           other.ageVerified == ageVerified &&
           other.allowAvatarCopying == allowAvatarCopying &&
+          other.allowWorldsToCountFriendsInInstance ==
+              allowWorldsToCountFriendsInInstance &&
           other.appleDetails == appleDetails &&
+          other.appleId == appleId &&
+          other.authToken == authToken &&
           other.bannerColor == bannerColor &&
           other.bannerType == bannerType &&
           other.bannerUrl == bannerUrl &&
-          other.dateJoined == dateJoined &&
-          other.developerType == developerType &&
-          other.discordId == discordId &&
-          other.displayName == displayName &&
-          other.friendKey == friendKey &&
-          other.friendRequestStatus == friendRequestStatus &&
-          other.iconFrame == iconFrame &&
-          other.iconUrl == iconUrl &&
-          other.id == id &&
-          other.instanceId == instanceId &&
-          other.isEconomyCreator == isEconomyCreator &&
-          other.isFriend == isFriend &&
-          other.lastActivity == lastActivity &&
-          other.lastLogin == lastLogin &&
-          other.lastMobile == lastMobile &&
-          other.lastPlatform == lastPlatform &&
-          other.location == location &&
-          other.nameplateEffect == nameplateEffect &&
-          other.note == note &&
-          other.platform == platform &&
-          other.profileEffect == profileEffect &&
-          other.pronouns == pronouns &&
-          other.state == state &&
-          other.status == status &&
-          other.statusDescription == statusDescription &&
-          other.tags == tags &&
-          other.travelingToInstance == travelingToInstance &&
-          other.travelingToLocation == travelingToLocation &&
-          other.travelingToWorld == travelingToWorld &&
-          other.worldId == worldId &&
-          other.accountStanding == accountStanding &&
-          other.activeFriends == activeFriends &&
-          other.allowWorldsToCountFriendsInInstance ==
-              allowWorldsToCountFriendsInInstance &&
-          other.appleId == appleId &&
-          other.authToken == authToken &&
           other.completedTutorials == completedTutorials &&
           other.contentFilters == contentFilters &&
           other.currentAvatar == currentAvatar &&
@@ -654,10 +624,16 @@ class UserResponse {
           other.currentAvatarTags == currentAvatarTags &&
           other.currentAvatarThumbnailImageUrl ==
               currentAvatarThumbnailImageUrl &&
+          other.dateJoined == dateJoined &&
+          other.developerType == developerType &&
           other.discordDetails == discordDetails &&
+          other.discordId == discordId &&
+          other.displayName == displayName &&
           other.emailVerified == emailVerified &&
           other.fallbackAvatar == fallbackAvatar &&
           other.friendGroupNames == friendGroupNames &&
+          other.friendKey == friendKey &&
+          other.friendRequestStatus == friendRequestStatus &&
           other.friends == friends &&
           other.googleDetails == googleDetails &&
           other.googleId == googleId &&
@@ -669,9 +645,22 @@ class UserResponse {
           other.hasSharedConnectionsOptOut == hasSharedConnectionsOptOut &&
           other.hideContentFilterSettings == hideContentFilterSettings &&
           other.homeLocation == homeLocation &&
+          other.iconFrame == iconFrame &&
+          other.iconUrl == iconUrl &&
+          other.id == id &&
+          other.instanceId == instanceId &&
           other.isAdult == isAdult &&
           other.isBoopingEnabled == isBoopingEnabled &&
+          other.isEconomyCreator == isEconomyCreator &&
+          other.isFriend == isFriend &&
           other.isTemporary == isTemporary &&
+          other.lastActivity == lastActivity &&
+          other.lastLogin == lastLogin &&
+          other.lastMobile == lastMobile &&
+          other.lastPlatform == lastPlatform &&
+          other.location == location &&
+          other.nameplateEffect == nameplateEffect &&
+          other.note == note &&
           other.obfuscatedEmail == obfuscatedEmail &&
           other.obfuscatedPendingEmail == obfuscatedPendingEmail &&
           other.oculusId == oculusId &&
@@ -680,16 +669,26 @@ class UserResponse {
           other.pastDisplayNames == pastDisplayNames &&
           other.personalizationOptOut == personalizationOptOut &&
           other.picoId == picoId &&
+          other.platform == platform &&
           other.platformHistory == platformHistory &&
           other.presence == presence &&
+          other.profileEffect == profileEffect &&
+          other.pronouns == pronouns &&
           other.pronounsHistory == pronounsHistory &&
           other.queuedInstance == queuedInstance &&
           other.receiveMobileInvitations == receiveMobileInvitations &&
+          other.state == state &&
+          other.status == status &&
+          other.statusDescription == statusDescription &&
           other.statusFirstTime == statusFirstTime &&
           other.statusHistory == statusHistory &&
           other.steamDetails == steamDetails &&
           other.steamId == steamId &&
+          other.tags == tags &&
           other.temporaryExpiryDate == temporaryExpiryDate &&
+          other.travelingToInstance == travelingToInstance &&
+          other.travelingToLocation == travelingToLocation &&
+          other.travelingToWorld == travelingToWorld &&
           other.twitchDetails == twitchDetails &&
           other.twitchId == twitchId &&
           other.twoFactorAuthEnabled == twoFactorAuthEnabled &&
@@ -700,7 +699,8 @@ class UserResponse {
           other.userLanguageCode == userLanguageCode &&
           other.username == username &&
           other.usesGeneratedPassword == usesGeneratedPassword &&
-          other.viveId == viveId;
+          other.viveId == viveId &&
+          other.worldId == worldId;
 
   @override
   int get hashCode =>
@@ -708,58 +708,34 @@ class UserResponse {
       acceptedTOSVersion.hashCode +
       (accountDeletionDate == null ? 0 : accountDeletionDate.hashCode) +
       (accountDeletionLog == null ? 0 : accountDeletionLog.hashCode) +
+      accountStanding.hashCode +
+      activeFriends.hashCode +
       ageVerificationStatus.hashCode +
       ageVerified.hashCode +
       allowAvatarCopying.hashCode +
+      allowWorldsToCountFriendsInInstance.hashCode +
       appleDetails.hashCode +
+      appleId.hashCode +
+      authToken.hashCode +
       bannerColor.hashCode +
       bannerType.hashCode +
       bannerUrl.hashCode +
-      dateJoined.hashCode +
-      developerType.hashCode +
-      discordId.hashCode +
-      displayName.hashCode +
-      friendKey.hashCode +
-      friendRequestStatus.hashCode +
-      iconFrame.hashCode +
-      iconUrl.hashCode +
-      id.hashCode +
-      instanceId.hashCode +
-      isEconomyCreator.hashCode +
-      isFriend.hashCode +
-      lastActivity.hashCode +
-      lastLogin.hashCode +
-      (lastMobile == null ? 0 : lastMobile.hashCode) +
-      lastPlatform.hashCode +
-      location.hashCode +
-      nameplateEffect.hashCode +
-      note.hashCode +
-      platform.hashCode +
-      profileEffect.hashCode +
-      pronouns.hashCode +
-      state.hashCode +
-      status.hashCode +
-      statusDescription.hashCode +
-      tags.hashCode +
-      travelingToInstance.hashCode +
-      travelingToLocation.hashCode +
-      travelingToWorld.hashCode +
-      worldId.hashCode +
-      accountStanding.hashCode +
-      activeFriends.hashCode +
-      allowWorldsToCountFriendsInInstance.hashCode +
-      appleId.hashCode +
-      authToken.hashCode +
       completedTutorials.hashCode +
       contentFilters.hashCode +
       currentAvatar.hashCode +
       currentAvatarImageUrl.hashCode +
       currentAvatarTags.hashCode +
       currentAvatarThumbnailImageUrl.hashCode +
+      dateJoined.hashCode +
+      developerType.hashCode +
       discordDetails.hashCode +
+      discordId.hashCode +
+      displayName.hashCode +
       emailVerified.hashCode +
       fallbackAvatar.hashCode +
       friendGroupNames.hashCode +
+      friendKey.hashCode +
+      friendRequestStatus.hashCode +
       friends.hashCode +
       googleDetails.hashCode +
       googleId.hashCode +
@@ -771,9 +747,22 @@ class UserResponse {
       hasSharedConnectionsOptOut.hashCode +
       hideContentFilterSettings.hashCode +
       homeLocation.hashCode +
+      iconFrame.hashCode +
+      iconUrl.hashCode +
+      id.hashCode +
+      instanceId.hashCode +
       isAdult.hashCode +
       isBoopingEnabled.hashCode +
+      isEconomyCreator.hashCode +
+      isFriend.hashCode +
       isTemporary.hashCode +
+      lastActivity.hashCode +
+      lastLogin.hashCode +
+      (lastMobile == null ? 0 : lastMobile.hashCode) +
+      lastPlatform.hashCode +
+      location.hashCode +
+      nameplateEffect.hashCode +
+      note.hashCode +
       obfuscatedEmail.hashCode +
       obfuscatedPendingEmail.hashCode +
       oculusId.hashCode +
@@ -782,16 +771,26 @@ class UserResponse {
       pastDisplayNames.hashCode +
       personalizationOptOut.hashCode +
       picoId.hashCode +
+      platform.hashCode +
       platformHistory.hashCode +
       presence.hashCode +
+      profileEffect.hashCode +
+      pronouns.hashCode +
       pronounsHistory.hashCode +
       (queuedInstance == null ? 0 : queuedInstance.hashCode) +
       receiveMobileInvitations.hashCode +
+      state.hashCode +
+      status.hashCode +
+      statusDescription.hashCode +
       statusFirstTime.hashCode +
       statusHistory.hashCode +
       steamDetails.hashCode +
       steamId.hashCode +
+      tags.hashCode +
       (temporaryExpiryDate == null ? 0 : temporaryExpiryDate.hashCode) +
+      travelingToInstance.hashCode +
+      travelingToLocation.hashCode +
+      travelingToWorld.hashCode +
       twitchDetails.hashCode +
       twitchId.hashCode +
       twoFactorAuthEnabled.hashCode +
@@ -804,7 +803,8 @@ class UserResponse {
       (userLanguageCode == null ? 0 : userLanguageCode.hashCode) +
       username.hashCode +
       usesGeneratedPassword.hashCode +
-      viveId.hashCode;
+      viveId.hashCode +
+      worldId.hashCode;
 
   factory UserResponse.fromJson(Map<String, dynamic> json) =>
       _$UserResponseFromJson(json);

@@ -408,7 +408,7 @@ import 'package:vrchat_dart_generated/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
 
 final api = VrchatDartGenerated().getNotificationsApi();
-final int limit = 100; // int | The maximum number of entries to get.
+final int limit = 56; // int | The maximum number of notifications to get. The route returns no more than one page, and takes no offset.
 
 try {
     final response = api.getNotificationV2s(limit);
@@ -422,7 +422,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int**| The maximum number of entries to get. | [optional] 
+ **limit** | **int**| The maximum number of notifications to get. The route returns no more than one page, and takes no offset. | [optional] 
 
 ### Return type
 

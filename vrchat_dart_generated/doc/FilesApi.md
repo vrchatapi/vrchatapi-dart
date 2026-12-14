@@ -291,7 +291,7 @@ import 'package:vrchat_dart_generated/api.dart';
 final api = VrchatDartGenerated().getFilesApi();
 final String fileId = fileId_example; // String | Must be a valid file ID.
 final int versionId = 1; // int | Version ID of the asset.
-final String fileType = file; // String | Type of file.
+final FileDataType fileType = ; // FileDataType | Type of file.
 final FinishFileDataUploadRequest finishFileDataUploadRequest = {"etags":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"],"maxParts":"0","nextPartNumber":"0"}; // FinishFileDataUploadRequest | Please see documentation on ETag's: [https://teppen.io/2018/06/23/aws_s3_etags/](https://teppen.io/2018/06/23/aws_s3_etags/)  ETag's should NOT be present when uploading a `signature`.
 
 try {
@@ -308,7 +308,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **fileId** | **String**| Must be a valid file ID. | 
  **versionId** | **int**| Version ID of the asset. | 
- **fileType** | **String**| Type of file. | 
+ **fileType** | [**FileDataType**](.md)| Type of file. | 
  **finishFileDataUploadRequest** | [**FinishFileDataUploadRequest**](FinishFileDataUploadRequest.md)| Please see documentation on ETag's: [https://teppen.io/2018/06/23/aws_s3_etags/](https://teppen.io/2018/06/23/aws_s3_etags/)  ETag's should NOT be present when uploading a `signature`. | [optional] 
 
 ### Return type
@@ -636,7 +636,7 @@ import 'package:vrchat_dart_generated/api.dart';
 final api = VrchatDartGenerated().getFilesApi();
 final String fileId = fileId_example; // String | Must be a valid file ID.
 final int versionId = 1; // int | Version ID of the asset.
-final String fileType = file; // String | Type of file.
+final FileDataType fileType = ; // FileDataType | Type of file.
 
 try {
     final response = api.getFileDataUploadStatus(fileId, versionId, fileType);
@@ -652,7 +652,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **fileId** | **String**| Must be a valid file ID. | 
  **versionId** | **int**| Version ID of the asset. | 
- **fileType** | **String**| Type of file. | 
+ **fileType** | [**FileDataType**](.md)| Type of file. | 
 
 ### Return type
 
@@ -787,7 +787,7 @@ import 'package:vrchat_dart_generated/api.dart';
 final api = VrchatDartGenerated().getFilesApi();
 final String fileId = fileId_example; // String | Must be a valid file ID.
 final int versionId = 1; // int | Version ID of the asset.
-final String fileType = file; // String | Type of file.
+final FileDataType fileType = ; // FileDataType | Type of file.
 final int partNumber = 1; // int | The part number to start uploading. If not provided, the first part will be started.
 
 try {
@@ -804,7 +804,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **fileId** | **String**| Must be a valid file ID. | 
  **versionId** | **int**| Version ID of the asset. | 
- **fileType** | **String**| Type of file. | 
+ **fileType** | [**FileDataType**](.md)| Type of file. | 
  **partNumber** | **int**| The part number to start uploading. If not provided, the first part will be started. | [optional] 
 
 ### Return type

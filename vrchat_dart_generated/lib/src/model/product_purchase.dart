@@ -4,7 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:vrchat_dart_generated/src/model/product_purchase_product.dart';
-import 'package:vrchat_dart_generated/src/model/product_purchase_purchase_context.dart';
+import 'package:vrchat_dart_generated/src/model/product_purchase_context.dart';
 import 'package:vrchat_dart_generated/src/model/product_listing_type.dart';
 
 import 'package:json_annotation/json_annotation.dart';
@@ -160,7 +160,7 @@ class ProductPurchase {
   final bool purchaseActive;
 
   @JsonKey(name: r'purchaseContext', required: true, includeIfNull: false)
-  final ProductPurchasePurchaseContext purchaseContext;
+  final ProductPurchaseContext purchaseContext;
 
   @JsonKey(name: r'purchaseCurrentStatus', required: true, includeIfNull: false)
   final String purchaseCurrentStatus;

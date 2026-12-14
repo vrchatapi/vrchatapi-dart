@@ -15,28 +15,22 @@ InfoPushDataContentSource _$InfoPushDataContentSourceFromJson(
     json,
     requiredKeys: const [
       'computedParams',
-      'endpoint',
-      'kind',
       'method',
       'pagination',
       'paramModifiability',
+      'schemaVersion',
+      'endpoint',
+      'kind',
       'params',
       'responseType',
       'resultsField',
-      'schemaVersion',
     ],
   );
   final val = InfoPushDataContentSource(
-    attributionResponseField: $checkedConvert(
-      'attributionResponseField',
-      (v) => v as String?,
-    ),
     computedParams: $checkedConvert(
       'computedParams',
       (v) => Map<String, String>.from(v as Map),
     ),
-    endpoint: $checkedConvert('endpoint', (v) => v as String),
-    kind: $checkedConvert('kind', (v) => v as String),
     method: $checkedConvert('method', (v) => v as String),
     pagination: $checkedConvert(
       'pagination',
@@ -49,14 +43,20 @@ InfoPushDataContentSource _$InfoPushDataContentSourceFromJson(
       (v) =>
           (v as Map<String, dynamic>).map((k, e) => MapEntry(k, e as Object)),
     ),
+    schemaVersion: $checkedConvert('schemaVersion', (v) => (v as num).toInt()),
+    endpoint: $checkedConvert('endpoint', (v) => v as String),
+    kind: $checkedConvert('kind', (v) => v as String),
     params: $checkedConvert(
       'params',
       (v) =>
-          (v as Map<String, dynamic>).map((k, e) => MapEntry(k, e as Object)),
+          InfoPushDataContentSourceParams.fromJson(v as Map<String, dynamic>),
     ),
     responseType: $checkedConvert('responseType', (v) => v as String),
     resultsField: $checkedConvert('resultsField', (v) => v as String),
-    schemaVersion: $checkedConvert('schemaVersion', (v) => (v as num).toInt()),
+    attributionResponseField: $checkedConvert(
+      'attributionResponseField',
+      (v) => v as String?,
+    ),
   );
   return val;
 });
@@ -64,15 +64,15 @@ InfoPushDataContentSource _$InfoPushDataContentSourceFromJson(
 Map<String, dynamic> _$InfoPushDataContentSourceToJson(
   InfoPushDataContentSource instance,
 ) => <String, dynamic>{
-  'attributionResponseField': ?instance.attributionResponseField,
   'computedParams': instance.computedParams,
-  'endpoint': instance.endpoint,
-  'kind': instance.kind,
   'method': instance.method,
   'pagination': instance.pagination.toJson(),
   'paramModifiability': instance.paramModifiability,
-  'params': instance.params,
+  'schemaVersion': instance.schemaVersion,
+  'endpoint': instance.endpoint,
+  'kind': instance.kind,
+  'params': instance.params.toJson(),
   'responseType': instance.responseType,
   'resultsField': instance.resultsField,
-  'schemaVersion': instance.schemaVersion,
+  'attributionResponseField': ?instance.attributionResponseField,
 };

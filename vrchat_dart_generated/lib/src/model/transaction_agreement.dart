@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:vrchat_dart_generated/src/model/subscription_period.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -94,7 +95,7 @@ class TransactionAgreement {
   final int outstanding;
 
   @JsonKey(name: r'period', required: true, includeIfNull: false)
-  final String period;
+  final SubscriptionPeriod period;
 
   @JsonKey(name: r'recurringAmt', required: true, includeIfNull: false)
   final num recurringAmt;

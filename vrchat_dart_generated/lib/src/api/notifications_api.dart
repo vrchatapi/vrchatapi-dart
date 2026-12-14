@@ -687,7 +687,7 @@ class NotificationsApi {
   /// Retrieve all of the current user&#39;s notifications.
   ///
   /// Parameters:
-  /// * [limit] - The maximum number of entries to get.
+  /// * [limit] - The maximum number of notifications to get. The route returns no more than one page, and takes no offset.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request

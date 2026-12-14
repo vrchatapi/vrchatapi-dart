@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:vrchat_dart_generated/src/model/api_config_constants_instancepopulationbrackets.dart';
+import 'package:vrchat_dart_generated/src/model/api_config_constants_instance_population_brackets.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -15,26 +15,26 @@ part 'api_config_constants_instance.g.dart';
   disallowUnrecognizedKeys: false,
   explicitToJson: true,
 )
-class APIConfigConstantsINSTANCE {
-  /// Returns a new [APIConfigConstantsINSTANCE] instance.
-  APIConfigConstantsINSTANCE({this.populationBrackets});
+class APIConfigConstantsInstance {
+  /// Returns a new [APIConfigConstantsInstance] instance.
+  APIConfigConstantsInstance({this.populationBrackets});
 
   @JsonKey(name: r'POPULATION_BRACKETS', required: false, includeIfNull: false)
-  final APIConfigConstantsINSTANCEPOPULATIONBRACKETS? populationBrackets;
+  final APIConfigConstantsInstancePopulationBrackets? populationBrackets;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is APIConfigConstantsINSTANCE &&
+      other is APIConfigConstantsInstance &&
           other.populationBrackets == populationBrackets;
 
   @override
   int get hashCode => populationBrackets.hashCode;
 
-  factory APIConfigConstantsINSTANCE.fromJson(Map<String, dynamic> json) =>
-      _$APIConfigConstantsINSTANCEFromJson(json);
+  factory APIConfigConstantsInstance.fromJson(Map<String, dynamic> json) =>
+      _$APIConfigConstantsInstanceFromJson(json);
 
-  Map<String, dynamic> toJson() => _$APIConfigConstantsINSTANCEToJson(this);
+  Map<String, dynamic> toJson() => _$APIConfigConstantsInstanceToJson(this);
 
   @override
   String toString() {

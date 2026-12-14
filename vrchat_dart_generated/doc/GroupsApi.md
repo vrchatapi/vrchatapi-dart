@@ -27,6 +27,7 @@ Method | HTTP request | Description
 [**deleteGroupGallery**](GroupsApi.md#deletegroupgallery) | **DELETE** /groups/{groupId}/galleries/{groupGalleryId} | Delete Group Gallery
 [**deleteGroupGalleryImage**](GroupsApi.md#deletegroupgalleryimage) | **DELETE** /groups/{groupId}/galleries/{groupGalleryId}/images/{groupGalleryImageId} | Delete Group Gallery Image
 [**deleteGroupInvite**](GroupsApi.md#deletegroupinvite) | **DELETE** /groups/{groupId}/invites/{userId} | Delete User Invite
+[**deleteGroupNameplateImage**](GroupsApi.md#deletegroupnameplateimage) | **DELETE** /groups/{groupId}/nameplate/image | Delete Group Nameplate Image
 [**deleteGroupPost**](GroupsApi.md#deletegrouppost) | **DELETE** /groups/{groupId}/posts/{notificationId} | Delete a Group post
 [**deleteGroupRole**](GroupsApi.md#deletegrouprole) | **DELETE** /groups/{groupId}/roles/{groupRoleId} | Delete Group Role
 [**getGroup**](GroupsApi.md#getgroup) | **GET** /groups/{groupId} | Get Group by ID
@@ -39,6 +40,7 @@ Method | HTTP request | Description
 [**getGroupInvites**](GroupsApi.md#getgroupinvites) | **GET** /groups/{groupId}/invites | Get Group Invites Sent
 [**getGroupMember**](GroupsApi.md#getgroupmember) | **GET** /groups/{groupId}/members/{userId} | Get Group Member
 [**getGroupMembers**](GroupsApi.md#getgroupmembers) | **GET** /groups/{groupId}/members | List Group Members
+[**getGroupNameplateImage**](GroupsApi.md#getgroupnameplateimage) | **GET** /groups/{groupId}/nameplate/image | Get Group Nameplate Image
 [**getGroupPermissions**](GroupsApi.md#getgrouppermissions) | **GET** /groups/{groupId}/permissions | List Group Permissions
 [**getGroupPosts**](GroupsApi.md#getgroupposts) | **GET** /groups/{groupId}/posts | Get posts from a Group
 [**getGroupRequests**](GroupsApi.md#getgrouprequests) | **GET** /groups/{groupId}/requests | Get Group Join Requests
@@ -53,6 +55,7 @@ Method | HTTP request | Description
 [**respondGroupJoinRequest**](GroupsApi.md#respondgroupjoinrequest) | **PUT** /groups/{groupId}/requests/{userId} | Respond Group Join request
 [**searchGroupMembers**](GroupsApi.md#searchgroupmembers) | **GET** /groups/{groupId}/members/search | Search Group Members
 [**searchGroups**](GroupsApi.md#searchgroups) | **GET** /groups | Search Group
+[**searchGroupsStrict**](GroupsApi.md#searchgroupsstrict) | **GET** /groups/strictsearch | Search Groups Strictly
 [**unbanGroupMember**](GroupsApi.md#unbangroupmember) | **DELETE** /groups/{groupId}/bans/{userId} | Unban Group Member
 [**updateGroup**](GroupsApi.md#updategroup) | **PUT** /groups/{groupId} | Update Group
 [**updateGroupGallery**](GroupsApi.md#updategroupgallery) | **PUT** /groups/{groupId}/galleries/{groupGalleryId} | Update Group Gallery
@@ -60,6 +63,7 @@ Method | HTTP request | Description
 [**updateGroupPost**](GroupsApi.md#updategrouppost) | **PUT** /groups/{groupId}/posts/{notificationId} | Edits a Group post
 [**updateGroupRepresentation**](GroupsApi.md#updategrouprepresentation) | **PUT** /groups/{groupId}/representation | Update Group Representation
 [**updateGroupRole**](GroupsApi.md#updategrouprole) | **PUT** /groups/{groupId}/roles/{groupRoleId} | Update Group Role
+[**uploadGroupNameplateImage**](GroupsApi.md#uploadgroupnameplateimage) | **POST** /groups/{groupId}/nameplate/image | Upload Group Nameplate Image
 
 
 # **addGroupGalleryImage**
@@ -939,6 +943,53 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **deleteGroupNameplateImage**
+> GroupNameplate deleteGroupNameplateImage(groupId)
+
+Delete Group Nameplate Image
+
+Removes the group's nameplate image and resets its anchor to `centered`. A group without one answers the same.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getGroupsApi();
+final String groupId = groupId_example; // String | Must be a valid group ID.
+
+try {
+    final response = api.deleteGroupNameplateImage(groupId);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling GroupsApi->deleteGroupNameplateImage: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **groupId** | **String**| Must be a valid group ID. | 
+
+### Return type
+
+[**GroupNameplate**](GroupNameplate.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **deleteGroupPost**
 > Success deleteGroupPost(groupId, notificationId)
 
@@ -1183,7 +1234,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getGroupAuditLogs**
-> PaginatedGroupAuditLogEntryList getGroupAuditLogs(groupId, n, offset, startDate, endDate, actorIds, eventTypes, targetIds)
+> PaginatedGroupAuditLogList getGroupAuditLogs(groupId, n, offset, startDate, endDate, actorIds, eventTypes, targetIds)
 
 Get Group Audit Logs
 
@@ -1203,9 +1254,9 @@ final int n = 56; // int | The number of objects to return.
 final int offset = 56; // int | A zero-based offset from the default object sorting from where search results start.
 final DateTime startDate = 2013-10-20T19:20:30+01:00; // DateTime | The start date of the search range.
 final DateTime endDate = 2013-10-20T19:20:30+01:00; // DateTime | The end date of the search range.
-final String actorIds = usr_00000000-0000-0000-0000-000000000000,usr_11111111-1111-1111-1111-111111111111; // String | The comma-separated actor ids to search for.
-final String eventTypes = group.member.remove,group.instance.kick; // String | The comma-separated event types to search for.
-final String targetIds = usr_00000000-0000-0000-0000-000000000000,usr_11111111-1111-1111-1111-111111111111; // String | The comma-separated target ids to search for.
+final List<String> actorIds = ; // List<String> | Filter by the users who performed the action.
+final List<String> eventTypes = ; // List<String> | Filter by event type.
+final List<String> targetIds = ; // List<String> | Filter by the IDs the actions were taken on.
 
 try {
     final response = api.getGroupAuditLogs(groupId, n, offset, startDate, endDate, actorIds, eventTypes, targetIds);
@@ -1224,13 +1275,13 @@ Name | Type | Description  | Notes
  **offset** | **int**| A zero-based offset from the default object sorting from where search results start. | [optional] 
  **startDate** | **DateTime**| The start date of the search range. | [optional] 
  **endDate** | **DateTime**| The end date of the search range. | [optional] 
- **actorIds** | **String**| The comma-separated actor ids to search for. | [optional] 
- **eventTypes** | **String**| The comma-separated event types to search for. | [optional] 
- **targetIds** | **String**| The comma-separated target ids to search for. | [optional] 
+ **actorIds** | [**List&lt;String&gt;**](String.md)| Filter by the users who performed the action. | [optional] 
+ **eventTypes** | [**List&lt;String&gt;**](String.md)| Filter by event type. | [optional] 
+ **targetIds** | [**List&lt;String&gt;**](String.md)| Filter by the IDs the actions were taken on. | [optional] 
 
 ### Return type
 
-[**PaginatedGroupAuditLogEntryList**](PaginatedGroupAuditLogEntryList.md)
+[**PaginatedGroupAuditLogList**](PaginatedGroupAuditLogList.md)
 
 ### Authorization
 
@@ -1541,6 +1592,53 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**List&lt;GroupMember&gt;**](GroupMember.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getGroupNameplateImage**
+> GroupNameplate getGroupNameplateImage(groupId)
+
+Get Group Nameplate Image
+
+Returns the group's nameplate image and its anchor.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getGroupsApi();
+final String groupId = groupId_example; // String | Must be a valid group ID.
+
+try {
+    final response = api.getGroupNameplateImage(groupId);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling GroupsApi->getGroupNameplateImage: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **groupId** | **String**| Must be a valid group ID. | 
+
+### Return type
+
+[**GroupNameplate**](GroupNameplate.md)
 
 ### Authorization
 
@@ -2245,6 +2343,57 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **searchGroupsStrict**
+> List<LimitedGroup> searchGroupsStrict(query, n, offset)
+
+Search Groups Strictly
+
+Returns the groups whose short code matches the query. A query of the form `shortCode.discriminator` matches the one group carrying both.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getGroupsApi();
+final String query = query_example; // String | A group short code, optionally followed by a full stop and a discriminator.
+final int n = 56; // int | The number of objects to return.
+final int offset = 56; // int | A zero-based offset from the default object sorting from where search results start.
+
+try {
+    final response = api.searchGroupsStrict(query, n, offset);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling GroupsApi->searchGroupsStrict: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **query** | **String**| A group short code, optionally followed by a full stop and a discriminator. | 
+ **n** | **int**| The number of objects to return. | [optional] [default to 60]
+ **offset** | **int**| A zero-based offset from the default object sorting from where search results start. | [optional] 
+
+### Return type
+
+[**List&lt;LimitedGroup&gt;**](LimitedGroup.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **unbanGroupMember**
 > GroupMember unbanGroupMember(groupId, userId)
 
@@ -2592,6 +2741,57 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **uploadGroupNameplateImage**
+> GroupNameplate uploadGroupNameplateImage(groupId, file, nameplateAnchor)
+
+Upload Group Nameplate Image
+
+Sets the group's nameplate image and its anchor.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getGroupsApi();
+final String groupId = groupId_example; // String | Must be a valid group ID.
+final MultipartFile file = BINARY_DATA_HERE; // MultipartFile | The binary blob of the png file.
+final GroupNameplateAnchor nameplateAnchor = ; // GroupNameplateAnchor | 
+
+try {
+    final response = api.uploadGroupNameplateImage(groupId, file, nameplateAnchor);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling GroupsApi->uploadGroupNameplateImage: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **groupId** | **String**| Must be a valid group ID. | 
+ **file** | **MultipartFile**| The binary blob of the png file. | 
+ **nameplateAnchor** | [**GroupNameplateAnchor**](GroupNameplateAnchor.md)|  | [optional] 
+
+### Return type
+
+[**GroupNameplate**](GroupNameplate.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

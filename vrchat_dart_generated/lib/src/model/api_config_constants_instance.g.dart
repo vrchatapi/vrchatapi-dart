@@ -8,15 +8,15 @@ part of 'api_config_constants_instance.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-APIConfigConstantsINSTANCE _$APIConfigConstantsINSTANCEFromJson(
+APIConfigConstantsInstance _$APIConfigConstantsInstanceFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate('APIConfigConstantsINSTANCE', json, ($checkedConvert) {
-  final val = APIConfigConstantsINSTANCE(
+) => $checkedCreate('APIConfigConstantsInstance', json, ($checkedConvert) {
+  final val = APIConfigConstantsInstance(
     populationBrackets: $checkedConvert(
       'POPULATION_BRACKETS',
       (v) => v == null
           ? null
-          : APIConfigConstantsINSTANCEPOPULATIONBRACKETS.fromJson(
+          : APIConfigConstantsInstancePopulationBrackets.fromJson(
               v as Map<String, dynamic>,
             ),
     ),
@@ -24,8 +24,8 @@ APIConfigConstantsINSTANCE _$APIConfigConstantsINSTANCEFromJson(
   return val;
 }, fieldKeyMap: const {'populationBrackets': 'POPULATION_BRACKETS'});
 
-Map<String, dynamic> _$APIConfigConstantsINSTANCEToJson(
-  APIConfigConstantsINSTANCE instance,
+Map<String, dynamic> _$APIConfigConstantsInstanceToJson(
+  APIConfigConstantsInstance instance,
 ) => <String, dynamic>{
   'POPULATION_BRACKETS': ?instance.populationBrackets?.toJson(),
 };

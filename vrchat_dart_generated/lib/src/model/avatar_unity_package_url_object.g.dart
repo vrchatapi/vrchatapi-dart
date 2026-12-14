@@ -8,15 +8,15 @@ part of 'avatar_unity_package_url_object.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-AvatarUnityPackageUrlObject _$AvatarUnityPackageUrlObjectFromJson(
+AvatarUnityPackageURLObject _$AvatarUnityPackageURLObjectFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate('AvatarUnityPackageUrlObject', json, ($checkedConvert) {
-  final val = AvatarUnityPackageUrlObject(
+) => $checkedCreate('AvatarUnityPackageURLObject', json, ($checkedConvert) {
+  final val = AvatarUnityPackageURLObject(
     unityPackageUrl: $checkedConvert('unityPackageUrl', (v) => v as String?),
   );
   return val;
 });
 
-Map<String, dynamic> _$AvatarUnityPackageUrlObjectToJson(
-  AvatarUnityPackageUrlObject instance,
+Map<String, dynamic> _$AvatarUnityPackageURLObjectToJson(
+  AvatarUnityPackageURLObject instance,
 ) => <String, dynamic>{'unityPackageUrl': ?instance.unityPackageUrl};

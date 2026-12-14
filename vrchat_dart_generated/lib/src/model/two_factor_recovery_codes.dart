@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:vrchat_dart_generated/src/model/two_factor_recovery_codes_otp_inner.dart';
+import 'package:vrchat_dart_generated/src/model/two_factor_recovery_code.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -20,7 +20,7 @@ class TwoFactorRecoveryCodes {
   TwoFactorRecoveryCodes({this.otp, this.requiresTwoFactorAuth});
 
   @JsonKey(name: r'otp', required: false, includeIfNull: false)
-  final List<TwoFactorRecoveryCodesOtpInner>? otp;
+  final List<TwoFactorRecoveryCode>? otp;
 
   @JsonKey(
     name: r'requiresTwoFactorAuth',

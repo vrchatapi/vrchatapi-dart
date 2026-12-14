@@ -60,11 +60,11 @@ class InventoryMetadata {
   @JsonKey(name: r'fileId', required: false, includeIfNull: false)
   final String? fileId;
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// Six hexadecimal digits, without a leading `#`.
   @JsonKey(name: r'gradientEnd', required: false, includeIfNull: false)
   final String? gradientEnd;
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// Six hexadecimal digits, without a leading `#`.
   @JsonKey(name: r'gradientStart', required: false, includeIfNull: false)
   final String? gradientStart;
 

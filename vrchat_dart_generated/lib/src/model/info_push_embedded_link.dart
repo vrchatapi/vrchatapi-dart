@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:vrchat_dart_generated/src/model/info_push_command.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -22,7 +23,7 @@ class InfoPushEmbeddedLink {
   final List<String>? parameters;
 
   @JsonKey(name: r'command', required: false, includeIfNull: false)
-  final String? command;
+  final InfoPushCommand? command;
 
   @JsonKey(name: r'id', required: false, includeIfNull: false)
   final String? id;

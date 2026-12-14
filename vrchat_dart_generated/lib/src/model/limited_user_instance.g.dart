@@ -156,7 +156,6 @@ Map<String, dynamic> _$LimitedUserInstanceToJson(
 const _$AgeVerificationStatusEnumMap = {
   AgeVerificationStatus.plus18: '18+',
   AgeVerificationStatus.hidden: 'hidden',
-  AgeVerificationStatus.verified: 'verified',
 };
 
 const _$DeveloperTypeEnumMap = {

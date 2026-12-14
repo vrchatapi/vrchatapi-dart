@@ -20,6 +20,8 @@ part 'favorited_world.g.dart';
 class FavoritedWorld {
   /// Returns a new [FavoritedWorld] instance.
   FavoritedWorld({
+    this.aiDisclosure,
+
     this.authorId,
 
     required this.authorName,
@@ -52,6 +54,8 @@ class FavoritedWorld {
 
     this.labsPublicationDate,
 
+    this.majorUpdatedAt,
+
     required this.name,
 
     this.occupants = 0,
@@ -70,6 +74,8 @@ class FavoritedWorld {
 
     this.storeId,
 
+    this.supportedPlatforms,
+
     this.tags,
 
     required this.thumbnailImageUrl,
@@ -86,6 +92,10 @@ class FavoritedWorld {
 
     this.visits = 0,
   });
+
+  /// The author's account of how AI was used in the world. Empty when the author gave none.
+  @JsonKey(name: r'aiDisclosure', required: false, includeIfNull: false)
+  final String? aiDisclosure;
 
   /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
   @JsonKey(name: r'authorId', required: false, includeIfNull: false)
@@ -115,7 +125,7 @@ class FavoritedWorld {
     required: false,
     includeIfNull: false,
   )
-  final List<Object>? disabledPropAbilities;
+  final List<String>? disabledPropAbilities;
 
   @JsonKey(name: r'favoriteGroup', required: false, includeIfNull: false)
   final String? favoriteGroup;
@@ -147,6 +157,9 @@ class FavoritedWorld {
   @JsonKey(name: r'labsPublicationDate', required: false, includeIfNull: false)
   final String? labsPublicationDate;
 
+  @JsonKey(name: r'major_updated_at', required: false, includeIfNull: false)
+  final DateTime? majorUpdatedAt;
+
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final String name;
 
@@ -175,6 +188,9 @@ class FavoritedWorld {
 
   @JsonKey(name: r'storeId', required: false, includeIfNull: false)
   final String? storeId;
+
+  @JsonKey(name: r'supportedPlatforms', required: false, includeIfNull: false)
+  final List<String>? supportedPlatforms;
 
   @JsonKey(name: r'tags', required: false, includeIfNull: false)
   final List<String>? tags;
@@ -206,6 +222,7 @@ class FavoritedWorld {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is FavoritedWorld &&
+          other.aiDisclosure == aiDisclosure &&
           other.authorId == authorId &&
           other.authorName == authorName &&
           other.capacity == capacity &&
@@ -222,6 +239,7 @@ class FavoritedWorld {
           other.imageUrl == imageUrl &&
           other.isHypeTrainEligible == isHypeTrainEligible &&
           other.labsPublicationDate == labsPublicationDate &&
+          other.majorUpdatedAt == majorUpdatedAt &&
           other.name == name &&
           other.occupants == occupants &&
           other.organization == organization &&
@@ -231,6 +249,7 @@ class FavoritedWorld {
           other.recommendedCapacity == recommendedCapacity &&
           other.releaseStatus == releaseStatus &&
           other.storeId == storeId &&
+          other.supportedPlatforms == supportedPlatforms &&
           other.tags == tags &&
           other.thumbnailImageUrl == thumbnailImageUrl &&
           other.udonProducts == udonProducts &&
@@ -242,6 +261,7 @@ class FavoritedWorld {
 
   @override
   int get hashCode =>
+      aiDisclosure.hashCode +
       authorId.hashCode +
       authorName.hashCode +
       capacity.hashCode +
@@ -258,6 +278,7 @@ class FavoritedWorld {
       imageUrl.hashCode +
       isHypeTrainEligible.hashCode +
       labsPublicationDate.hashCode +
+      majorUpdatedAt.hashCode +
       name.hashCode +
       occupants.hashCode +
       organization.hashCode +
@@ -267,6 +288,7 @@ class FavoritedWorld {
       recommendedCapacity.hashCode +
       releaseStatus.hashCode +
       storeId.hashCode +
+      supportedPlatforms.hashCode +
       tags.hashCode +
       thumbnailImageUrl.hashCode +
       udonProducts.hashCode +

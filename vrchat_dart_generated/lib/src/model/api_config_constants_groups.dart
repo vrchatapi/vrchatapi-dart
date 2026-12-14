@@ -14,9 +14,9 @@ part 'api_config_constants_groups.g.dart';
   disallowUnrecognizedKeys: false,
   explicitToJson: true,
 )
-class APIConfigConstantsGROUPS {
-  /// Returns a new [APIConfigConstantsGROUPS] instance.
-  APIConfigConstantsGROUPS({
+class APIConfigConstantsGroups {
+  /// Returns a new [APIConfigConstantsGroups] instance.
+  APIConfigConstantsGroups({
     this.capacity = 100000,
 
     this.groupTransferRequirements,
@@ -85,7 +85,7 @@ class APIConfigConstantsGROUPS {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is APIConfigConstantsGROUPS &&
+      other is APIConfigConstantsGroups &&
           other.capacity == capacity &&
           other.groupTransferRequirements == groupTransferRequirements &&
           other.maxInvitesRequests == maxInvitesRequests &&
@@ -110,10 +110,10 @@ class APIConfigConstantsGROUPS {
       maxOwned.hashCode +
       maxRoles.hashCode;
 
-  factory APIConfigConstantsGROUPS.fromJson(Map<String, dynamic> json) =>
-      _$APIConfigConstantsGROUPSFromJson(json);
+  factory APIConfigConstantsGroups.fromJson(Map<String, dynamic> json) =>
+      _$APIConfigConstantsGroupsFromJson(json);
 
-  Map<String, dynamic> toJson() => _$APIConfigConstantsGROUPSToJson(this);
+  Map<String, dynamic> toJson() => _$APIConfigConstantsGroupsToJson(this);
 
   @override
   String toString() {

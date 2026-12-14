@@ -18,6 +18,8 @@ part 'create_world_request.g.dart';
 class CreateWorldRequest {
   /// Returns a new [CreateWorldRequest] instance.
   CreateWorldRequest({
+    this.aiDisclosure,
+
     required this.assetUrl,
 
     this.assetVersion,
@@ -46,6 +48,9 @@ class CreateWorldRequest {
 
     this.unityVersion = '5.3.4p1',
   });
+
+  @JsonKey(name: r'aiDisclosure', required: false, includeIfNull: false)
+  final String? aiDisclosure;
 
   @JsonKey(name: r'assetUrl', required: true, includeIfNull: false)
   final String assetUrl;
@@ -99,6 +104,7 @@ class CreateWorldRequest {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is CreateWorldRequest &&
+          other.aiDisclosure == aiDisclosure &&
           other.assetUrl == assetUrl &&
           other.assetVersion == assetVersion &&
           other.authorId == authorId &&
@@ -116,6 +122,7 @@ class CreateWorldRequest {
 
   @override
   int get hashCode =>
+      aiDisclosure.hashCode +
       assetUrl.hashCode +
       assetVersion.hashCode +
       authorId.hashCode +

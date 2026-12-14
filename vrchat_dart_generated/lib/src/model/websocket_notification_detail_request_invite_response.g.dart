@@ -18,6 +18,7 @@ _$WebsocketNotificationDetailRequestInviteResponseFromJson(
     json,
     requiredKeys: const [
       'created_at',
+      'displayCategory',
       'id',
       'message',
       'senderUserId',
@@ -30,6 +31,7 @@ _$WebsocketNotificationDetailRequestInviteResponseFromJson(
       'created_at',
       (v) => DateTime.parse(v as String),
     ),
+    displayCategory: $checkedConvert('displayCategory', (v) => v as String),
     id: $checkedConvert('id', (v) => v as String),
     message: $checkedConvert('message', (v) => v as String),
     receiverUserId: $checkedConvert('receiverUserId', (v) => v as String?),
@@ -57,6 +59,7 @@ Map<String, dynamic> _$WebsocketNotificationDetailRequestInviteResponseToJson(
   WebsocketNotificationDetailRequestInviteResponse instance,
 ) => <String, dynamic>{
   'created_at': instance.createdAt.toIso8601String(),
+  'displayCategory': instance.displayCategory,
   'id': instance.id,
   'message': instance.message,
   'receiverUserId': ?instance.receiverUserId,

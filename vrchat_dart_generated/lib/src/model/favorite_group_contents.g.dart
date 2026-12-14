@@ -18,7 +18,7 @@ FavoriteGroupContents _$FavoriteGroupContentsFromJson(
       (v) => (v as List<dynamic>)
           .map(
             (e) =>
-                FavoriteGroupContentsEntry.fromJson(e as Map<String, dynamic>),
+                FavoriteGroupContentsItem.fromJson(e as Map<String, dynamic>),
           )
           .toList(),
     ),

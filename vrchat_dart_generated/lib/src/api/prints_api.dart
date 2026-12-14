@@ -266,6 +266,8 @@ class PrintsApi {
   ///
   /// Parameters:
   /// * [userId] - Must be a valid user ID.
+  /// * [n] - The number of prints to return.
+  /// * [offset] - A zero-based offset from the default object sorting from where search results start.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -277,6 +279,8 @@ class PrintsApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<List<Print>>> getUserPrints({
     required String userId,
+    int? n,
+    int? offset,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -307,9 +311,15 @@ class PrintsApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (n != null) r'n': n,
+      if (offset != null) r'offset': offset,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,

@@ -28,10 +28,7 @@ UserCosmetic _$UserCosmeticFromJson(Map<String, dynamic> json) =>
         ),
         acquisition: $checkedConvert('acquisition', (v) => v as String),
         id: $checkedConvert('id', (v) => v as String),
-        itemType: $checkedConvert(
-          'itemType',
-          (v) => $enumDecode(_$InventoryItemTypeEnumMap, v),
-        ),
+        itemType: $checkedConvert('itemType', (v) => v as String? ?? 'bundle'),
         templateId: $checkedConvert('templateId', (v) => v as String),
         userAttributes: $checkedConvert(
           'userAttributes',
@@ -46,20 +43,7 @@ Map<String, dynamic> _$UserCosmeticToJson(UserCosmetic instance) =>
       'acquiredOn': instance.acquiredOn.toIso8601String(),
       'acquisition': instance.acquisition,
       'id': instance.id,
-      'itemType': _$InventoryItemTypeEnumMap[instance.itemType]!,
+      'itemType': instance.itemType,
       'templateId': instance.templateId,
       'userAttributes': instance.userAttributes.toJson(),
     };
-
-const _$InventoryItemTypeEnumMap = {
-  InventoryItemType.bundle: 'bundle',
-  InventoryItemType.droneskin: 'droneskin',
-  InventoryItemType.emoji: 'emoji',
-  InventoryItemType.iconFrame: 'iconFrame',
-  InventoryItemType.nameplateEffect: 'nameplateEffect',
-  InventoryItemType.portalskin: 'portalskin',
-  InventoryItemType.profileEffect: 'profileEffect',
-  InventoryItemType.prop: 'prop',
-  InventoryItemType.sticker: 'sticker',
-  InventoryItemType.warpeffect: 'warpeffect',
-};

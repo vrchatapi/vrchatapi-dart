@@ -147,7 +147,7 @@ APIConfig _$APIConfigFromJson(Map<String, dynamic> json) => $checkedCreate(
       ),
       accessLogsUrls: $checkedConvert(
         'accessLogsUrls',
-        (v) => APIConfigAccessLogsUrls.fromJson(v as Map<String, dynamic>),
+        (v) => APIConfigAccessLogsURLs.fromJson(v as Map<String, dynamic>),
       ),
       address: $checkedConvert('address', (v) => v as String),
       ageVerificationInviteVisible: $checkedConvert(
@@ -460,7 +460,7 @@ APIConfig _$APIConfigFromJson(Map<String, dynamic> json) => $checkedCreate(
       ),
       iosVersion: $checkedConvert(
         'iosVersion',
-        (v) => APIConfigIosVersion.fromJson(v as Map<String, dynamic>),
+        (v) => APIConfigIOSVersion.fromJson(v as Map<String, dynamic>),
       ),
       jobsEmail: $checkedConvert('jobsEmail', (v) => v as String),
       loadingScreenWeights: $checkedConvert(

@@ -13,13 +13,21 @@ WebsocketNotification _$WebsocketNotificationFromJson(
 ) => $checkedCreate('WebsocketNotification', json, ($checkedConvert) {
   $checkKeys(
     json,
-    requiredKeys: const ['created_at', 'id', 'message', 'senderUserId', 'type'],
+    requiredKeys: const [
+      'created_at',
+      'displayCategory',
+      'id',
+      'message',
+      'senderUserId',
+      'type',
+    ],
   );
   final val = WebsocketNotification(
     createdAt: $checkedConvert(
       'created_at',
       (v) => DateTime.parse(v as String),
     ),
+    displayCategory: $checkedConvert('displayCategory', (v) => v as String),
     id: $checkedConvert('id', (v) => v as String),
     message: $checkedConvert('message', (v) => v as String),
     receiverUserId: $checkedConvert('receiverUserId', (v) => v as String?),
@@ -36,6 +44,7 @@ Map<String, dynamic> _$WebsocketNotificationToJson(
   WebsocketNotification instance,
 ) => <String, dynamic>{
   'created_at': instance.createdAt.toIso8601String(),
+  'displayCategory': instance.displayCategory,
   'id': instance.id,
   'message': instance.message,
   'receiverUserId': ?instance.receiverUserId,

@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:vrchat_dart_generated/src/model/inventory_equip_slot.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -17,10 +16,10 @@ part 'equip_inventory_item_request.g.dart';
 )
 class EquipInventoryItemRequest {
   /// Returns a new [EquipInventoryItemRequest] instance.
-  EquipInventoryItemRequest({required this.equipSlot});
+  EquipInventoryItemRequest({this.equipSlot = ''});
 
   @JsonKey(name: r'equipSlot', required: true, includeIfNull: false)
-  final InventoryEquipSlot equipSlot;
+  final String equipSlot;
 
   @override
   bool operator ==(Object other) =>

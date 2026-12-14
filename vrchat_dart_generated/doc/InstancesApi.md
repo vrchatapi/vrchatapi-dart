@@ -11,11 +11,14 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**closeInstance**](InstancesApi.md#closeinstance) | **DELETE** /instances/{worldId}:{instanceId} | Close Instance
 [**createInstance**](InstancesApi.md#createinstance) | **POST** /instances | Create Instance
+[**createInstanceAnnouncement**](InstancesApi.md#createinstanceannouncement) | **POST** /instances/{worldId}:{instanceId}/announce | Create Instance Announcement
 [**discoverInstances**](InstancesApi.md#discoverinstances) | **GET** /instances/discover | Discover Instances
 [**getActiveInstances**](InstancesApi.md#getactiveinstances) | **GET** /instances/active | List Active Instances
 [**getInstance**](InstancesApi.md#getinstance) | **GET** /instances/{worldId}:{instanceId} | Get Instance
 [**getInstanceByShortName**](InstancesApi.md#getinstancebyshortname) | **GET** /instances/s/{shortName} | Get Instance By Short Name
 [**getInstanceCategories**](InstancesApi.md#getinstancecategories) | **GET** /instanceCategories | List Instance Categories
+[**getInstanceCount**](InstancesApi.md#getinstancecount) | **GET** /instances/count | Get Instance Count
+[**getInstanceOptions**](InstancesApi.md#getinstanceoptions) | **GET** /instanceOptions | Get Instance Options
 [**getInstanceVibes**](InstancesApi.md#getinstancevibes) | **GET** /instanceVibes | List Instance Vibes
 [**getRecentLocations**](InstancesApi.md#getrecentlocations) | **GET** /instances/recent | List Recent Locations
 [**getShortName**](InstancesApi.md#getshortname) | **GET** /instances/{worldId}:{instanceId}/shortName | Get Instance Short Name
@@ -122,8 +125,59 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **createInstanceAnnouncement**
+> Object createInstanceAnnouncement(worldId, instanceId, createInstanceAnnouncementRequest)
+
+Create Instance Announcement
+
+Sends an announcement to a group instance. The caller must be present in the instance.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getInstancesApi();
+final String worldId = worldId_example; // String | Must be a valid world ID.
+final String instanceId = instanceId_example; // String | Must be a valid instance ID.
+final CreateInstanceAnnouncementRequest createInstanceAnnouncementRequest = ; // CreateInstanceAnnouncementRequest | 
+
+try {
+    final response = api.createInstanceAnnouncement(worldId, instanceId, createInstanceAnnouncementRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling InstancesApi->createInstanceAnnouncement: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **worldId** | **String**| Must be a valid world ID. | 
+ **instanceId** | **String**| Must be a valid instance ID. | 
+ **createInstanceAnnouncementRequest** | [**CreateInstanceAnnouncementRequest**](CreateInstanceAnnouncementRequest.md)|  | 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **discoverInstances**
-> InstanceDiscovery discoverInstances(n, region, platform, worldId, groupId, vibe, category)
+> InstanceDiscovery discoverInstances(n, region, platform, worldId, groupId, vibe, category, anyWorldTag, boost, capacityLimit, groupHosted, maxOccupants, minOccupants, minSpotsLeft, mode, notWorldTag, worldPool)
 
 Discover Instances
 
@@ -145,9 +199,19 @@ final List<String> worldId = ; // List<String> | Return only instances of these 
 final List<String> groupId = ; // List<String> | Return only instances of these groups.
 final List<String> vibe = ; // List<String> | 
 final String category = category_example; // String | 
+final List<String> anyWorldTag = ; // List<String> | Not every account may use it; the others are answered 403.
+final List<InstanceDiscoveryBoost> boost = ; // List<InstanceDiscoveryBoost> | Only `GET /infoPush/{entryId}/content` accepts it; this route answers 400 to any value.
+final InstanceDiscoveryCapacityLimit capacityLimit = ; // InstanceDiscoveryCapacityLimit | Not every account may use it; the others are answered 403.
+final bool groupHosted = true; // bool | 
+final int maxOccupants = 56; // int | 
+final int minOccupants = 56; // int | 
+final int minSpotsLeft = 56; // int | Not every account may use it; the others are answered 403.
+final InstanceDiscoveryMode mode = ; // InstanceDiscoveryMode | 
+final List<String> notWorldTag = ; // List<String> | Not every account may use it; the others are answered 403.
+final InstanceDiscoveryWorldPool worldPool = ; // InstanceDiscoveryWorldPool | 
 
 try {
-    final response = api.discoverInstances(n, region, platform, worldId, groupId, vibe, category);
+    final response = api.discoverInstances(n, region, platform, worldId, groupId, vibe, category, anyWorldTag, boost, capacityLimit, groupHosted, maxOccupants, minOccupants, minSpotsLeft, mode, notWorldTag, worldPool);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling InstancesApi->discoverInstances: $e\n');
@@ -165,6 +229,16 @@ Name | Type | Description  | Notes
  **groupId** | [**List&lt;String&gt;**](String.md)| Return only instances of these groups. | [optional] 
  **vibe** | [**List&lt;String&gt;**](String.md)|  | [optional] 
  **category** | **String**|  | [optional] 
+ **anyWorldTag** | [**List&lt;String&gt;**](String.md)| Not every account may use it; the others are answered 403. | [optional] 
+ **boost** | [**List&lt;InstanceDiscoveryBoost&gt;**](InstanceDiscoveryBoost.md)| Only `GET /infoPush/{entryId}/content` accepts it; this route answers 400 to any value. | [optional] 
+ **capacityLimit** | [**InstanceDiscoveryCapacityLimit**](.md)| Not every account may use it; the others are answered 403. | [optional] 
+ **groupHosted** | **bool**|  | [optional] 
+ **maxOccupants** | **int**|  | [optional] 
+ **minOccupants** | **int**|  | [optional] 
+ **minSpotsLeft** | **int**| Not every account may use it; the others are answered 403. | [optional] 
+ **mode** | [**InstanceDiscoveryMode**](.md)|  | [optional] 
+ **notWorldTag** | [**List&lt;String&gt;**](String.md)| Not every account may use it; the others are answered 403. | [optional] 
+ **worldPool** | [**InstanceDiscoveryWorldPool**](.md)|  | [optional] 
 
 ### Return type
 
@@ -357,6 +431,92 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**List&lt;InstanceCategory&gt;**](InstanceCategory.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getInstanceCount**
+> InstanceCount getInstanceCount()
+
+Get Instance Count
+
+Returns instance and event counts as of `asOf`.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getInstancesApi();
+
+try {
+    final response = api.getInstanceCount();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling InstancesApi->getInstanceCount: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**InstanceCount**](InstanceCount.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getInstanceOptions**
+> InstanceOptions getInstanceOptions()
+
+Get Instance Options
+
+Returns the categories an instance can be listed under and the vibes it can be tagged with, in one response.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getInstancesApi();
+
+try {
+    final response = api.getInstanceOptions();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling InstancesApi->getInstanceOptions: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**InstanceOptions**](InstanceOptions.md)
 
 ### Authorization
 

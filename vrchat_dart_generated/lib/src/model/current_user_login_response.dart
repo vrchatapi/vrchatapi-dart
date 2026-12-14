@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:vrchat_dart_generated/src/model/platform_history_item.dart';
 import 'package:vrchat_dart_generated/src/model/developer_type.dart';
 import 'package:vrchat_dart_generated/src/model/banner_type.dart';
 import 'package:vrchat_dart_generated/src/model/user_status.dart';
@@ -11,7 +12,6 @@ import 'package:vrchat_dart_generated/src/model/current_user_presence.dart';
 import 'package:vrchat_dart_generated/src/model/discord_details.dart';
 import 'package:vrchat_dart_generated/src/model/account_deletion_log.dart';
 import 'package:vrchat_dart_generated/src/model/age_verification_status.dart';
-import 'package:vrchat_dart_generated/src/model/platform_history_entry.dart';
 import 'package:vrchat_dart_generated/src/model/two_factor_auth_type.dart';
 import 'package:vrchat_dart_generated/src/model/user_state.dart';
 
@@ -286,7 +286,7 @@ class CurrentUserLoginResponse {
   @JsonKey(name: r'authToken', required: false, includeIfNull: false)
   final String? authToken;
 
-  /// Six hexadecimal digits, without a leading `#`. May be empty.
+  /// A `Color`, or an empty string.
   @JsonKey(name: r'bannerColor', required: false, includeIfNull: false)
   final String? bannerColor;
 
@@ -498,7 +498,7 @@ class CurrentUserLoginResponse {
   final String? platform;
 
   @JsonKey(name: r'platform_history', required: false, includeIfNull: false)
-  final List<PlatformHistoryEntry>? platformHistory;
+  final List<PlatformHistoryItem>? platformHistory;
 
   @JsonKey(name: r'presence', required: false, includeIfNull: false)
   final CurrentUserPresence? presence;

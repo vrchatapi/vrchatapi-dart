@@ -1,3 +1,6 @@
+## 1.24.0
+- Updated to match spec
+
 ## 1.23.0
 - Updated to match spec
 

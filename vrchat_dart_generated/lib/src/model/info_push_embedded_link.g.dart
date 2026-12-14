@@ -16,7 +16,10 @@ InfoPushEmbeddedLink _$InfoPushEmbeddedLinkFromJson(
       'parameters',
       (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
     ),
-    command: $checkedConvert('command', (v) => v as String?),
+    command: $checkedConvert(
+      'command',
+      (v) => $enumDecodeNullable(_$InfoPushCommandEnumMap, v),
+    ),
     id: $checkedConvert('id', (v) => v as String?),
     name: $checkedConvert('name', (v) => v as String?),
   );
@@ -27,7 +30,23 @@ Map<String, dynamic> _$InfoPushEmbeddedLinkToJson(
   InfoPushEmbeddedLink instance,
 ) => <String, dynamic>{
   'parameters': ?instance.parameters,
-  'command': ?instance.command,
+  'command': ?_$InfoPushCommandEnumMap[instance.command],
   'id': ?instance.id,
   'name': ?instance.name,
+};
+
+const _$InfoPushCommandEnumMap = {
+  InfoPushCommand.cannedWorldSearch: 'CannedWorldSearch',
+  InfoPushCommand.openAccountUpgrade: 'OpenAccountUpgrade',
+  InfoPushCommand.openAvatarsMenu: 'OpenAvatarsMenu',
+  InfoPushCommand.openHelpArticle: 'OpenHelpArticle',
+  InfoPushCommand.openListingDetails: 'OpenListingDetails',
+  InfoPushCommand.openSafetyMenu: 'OpenSafetyMenu',
+  InfoPushCommand.openURL: 'OpenURL',
+  InfoPushCommand.openVRCPlusMenu: 'OpenVRCPlusMenu',
+  InfoPushCommand.openVRChatStore: 'OpenVRChatStore',
+  InfoPushCommand.openWorldDetails: 'OpenWorldDetails',
+  InfoPushCommand.openWorldsMenu: 'OpenWorldsMenu',
+  InfoPushCommand.event: 'event',
+  InfoPushCommand.scrollToShelf: 'scrollToShelf',
 };

@@ -11,13 +11,16 @@ part of 'update_instance_request.dart';
 UpdateInstanceRequest _$UpdateInstanceRequestFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('UpdateInstanceRequest', json, ($checkedConvert) {
-  $checkKeys(json, requiredKeys: const ['calendarEntryId']);
   final val = UpdateInstanceRequest(
-    calendarEntryId: $checkedConvert('calendarEntryId', (v) => v as String),
+    calendarEntryId: $checkedConvert('calendarEntryId', (v) => v as String?),
+    displayName: $checkedConvert('displayName', (v) => v as String?),
   );
   return val;
 });
 
 Map<String, dynamic> _$UpdateInstanceRequestToJson(
   UpdateInstanceRequest instance,
-) => <String, dynamic>{'calendarEntryId': instance.calendarEntryId};
+) => <String, dynamic>{
+  'calendarEntryId': ?instance.calendarEntryId,
+  'displayName': ?instance.displayName,
+};

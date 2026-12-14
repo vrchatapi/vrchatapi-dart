@@ -8,11 +8,11 @@ import 'package:vrchat_dart_generated/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**android** | **String** |  | [optional] 
+**android** | [**PerformanceRatings**](PerformanceRatings.md) |  | [optional] 
 **androidSort** | **int** |  | [optional] 
-**ios** | **String** |  | [optional] 
+**ios** | [**PerformanceRatings**](PerformanceRatings.md) |  | [optional] 
 **iosSort** | **int** |  | [optional] 
-**standalonewindows** | **String** |  | [optional] 
+**standalonewindows** | [**PerformanceRatings**](PerformanceRatings.md) |  | [optional] 
 **standalonewindowsSort** | **int** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

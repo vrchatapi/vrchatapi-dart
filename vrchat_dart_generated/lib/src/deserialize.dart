@@ -6,10 +6,8 @@ import 'package:vrchat_dart_generated/src/model/api_config_avatar_perf_limiter.d
 import 'package:vrchat_dart_generated/src/model/api_config_constants.dart';
 import 'package:vrchat_dart_generated/src/model/api_config_constants_groups.dart';
 import 'package:vrchat_dart_generated/src/model/api_config_constants_instance.dart';
-import 'package:vrchat_dart_generated/src/model/api_config_constants_instancepopulationbrackets.dart';
-import 'package:vrchat_dart_generated/src/model/api_config_constants_instancepopulationbracketscrowded.dart';
-import 'package:vrchat_dart_generated/src/model/api_config_constants_instancepopulationbracketsfew.dart';
-import 'package:vrchat_dart_generated/src/model/api_config_constants_instancepopulationbracketsmany.dart';
+import 'package:vrchat_dart_generated/src/model/api_config_constants_instance_population_bracket.dart';
+import 'package:vrchat_dart_generated/src/model/api_config_constants_instance_population_brackets.dart';
 import 'package:vrchat_dart_generated/src/model/api_config_constants_language.dart';
 import 'package:vrchat_dart_generated/src/model/api_config_download_url_list.dart';
 import 'package:vrchat_dart_generated/src/model/api_config_event_shelf_campaign.dart';
@@ -32,10 +30,11 @@ import 'package:vrchat_dart_generated/src/model/agreement.dart';
 import 'package:vrchat_dart_generated/src/model/agreement_request.dart';
 import 'package:vrchat_dart_generated/src/model/agreement_status.dart';
 import 'package:vrchat_dart_generated/src/model/avatar.dart';
+import 'package:vrchat_dart_generated/src/model/avatar_list.dart';
 import 'package:vrchat_dart_generated/src/model/avatar_moderation.dart';
 import 'package:vrchat_dart_generated/src/model/avatar_moderation_created.dart';
 import 'package:vrchat_dart_generated/src/model/avatar_performance.dart';
-import 'package:vrchat_dart_generated/src/model/avatar_published_listings_inner.dart';
+import 'package:vrchat_dart_generated/src/model/avatar_published_listing.dart';
 import 'package:vrchat_dart_generated/src/model/avatar_style.dart';
 import 'package:vrchat_dart_generated/src/model/avatar_styles.dart';
 import 'package:vrchat_dart_generated/src/model/avatar_unity_package_url_object.dart';
@@ -54,6 +53,7 @@ import 'package:vrchat_dart_generated/src/model/calendar_event_recurrence_end.da
 import 'package:vrchat_dart_generated/src/model/calendar_event_user_interest.dart';
 import 'package:vrchat_dart_generated/src/model/change_user_tags_request.dart';
 import 'package:vrchat_dart_generated/src/model/change_world_tags_request.dart';
+import 'package:vrchat_dart_generated/src/model/check_device_code_request.dart';
 import 'package:vrchat_dart_generated/src/model/create_avatar_moderation_request.dart';
 import 'package:vrchat_dart_generated/src/model/create_avatar_request.dart';
 import 'package:vrchat_dart_generated/src/model/create_calendar_event_request.dart';
@@ -65,19 +65,36 @@ import 'package:vrchat_dart_generated/src/model/create_group_invite_request.dart
 import 'package:vrchat_dart_generated/src/model/create_group_post_request.dart';
 import 'package:vrchat_dart_generated/src/model/create_group_request.dart';
 import 'package:vrchat_dart_generated/src/model/create_group_role_request.dart';
+import 'package:vrchat_dart_generated/src/model/create_instance_announcement_request.dart';
 import 'package:vrchat_dart_generated/src/model/create_instance_request.dart';
 import 'package:vrchat_dart_generated/src/model/create_jam_submission_request.dart';
 import 'package:vrchat_dart_generated/src/model/create_listing_request.dart';
 import 'package:vrchat_dart_generated/src/model/create_product_request.dart';
+import 'package:vrchat_dart_generated/src/model/create_profile_theme_request.dart';
 import 'package:vrchat_dart_generated/src/model/create_prop_request.dart';
+import 'package:vrchat_dart_generated/src/model/create_user_moderation_request.dart';
+import 'package:vrchat_dart_generated/src/model/create_user_moderation_response.dart';
 import 'package:vrchat_dart_generated/src/model/create_world_request.dart';
 import 'package:vrchat_dart_generated/src/model/current_user.dart';
 import 'package:vrchat_dart_generated/src/model/current_user_login_response.dart';
 import 'package:vrchat_dart_generated/src/model/current_user_presence.dart';
 import 'package:vrchat_dart_generated/src/model/decline_group_invite_request.dart';
+import 'package:vrchat_dart_generated/src/model/device_auth_approve_request.dart';
+import 'package:vrchat_dart_generated/src/model/device_auth_approve_response.dart';
+import 'package:vrchat_dart_generated/src/model/device_auth_info.dart';
+import 'package:vrchat_dart_generated/src/model/device_auth_info_geolocation.dart';
+import 'package:vrchat_dart_generated/src/model/device_code.dart';
+import 'package:vrchat_dart_generated/src/model/device_code_approved.dart';
+import 'package:vrchat_dart_generated/src/model/device_code_pending.dart';
+import 'package:vrchat_dart_generated/src/model/device_code_status.dart';
 import 'package:vrchat_dart_generated/src/model/disable2_fa_result.dart';
 import 'package:vrchat_dart_generated/src/model/discord_details.dart';
 import 'package:vrchat_dart_generated/src/model/dynamic_content_row.dart';
+import 'package:vrchat_dart_generated/src/model/dynamic_content_row_avatars.dart';
+import 'package:vrchat_dart_generated/src/model/dynamic_content_row_base.dart';
+import 'package:vrchat_dart_generated/src/model/dynamic_content_row_events.dart';
+import 'package:vrchat_dart_generated/src/model/dynamic_content_row_instances.dart';
+import 'package:vrchat_dart_generated/src/model/dynamic_content_row_worlds.dart';
 import 'package:vrchat_dart_generated/src/model/earnings_metrics.dart';
 import 'package:vrchat_dart_generated/src/model/earnings_metrics_totals.dart';
 import 'package:vrchat_dart_generated/src/model/economy_account.dart';
@@ -93,11 +110,17 @@ import 'package:vrchat_dart_generated/src/model/error.dart';
 import 'package:vrchat_dart_generated/src/model/favorite.dart';
 import 'package:vrchat_dart_generated/src/model/favorite_group.dart';
 import 'package:vrchat_dart_generated/src/model/favorite_group_contents.dart';
-import 'package:vrchat_dart_generated/src/model/favorite_group_contents_entry.dart';
-import 'package:vrchat_dart_generated/src/model/favorite_group_contents_entry_world.dart';
+import 'package:vrchat_dart_generated/src/model/favorite_group_contents_item.dart';
+import 'package:vrchat_dart_generated/src/model/favorite_group_contents_item_avatar.dart';
+import 'package:vrchat_dart_generated/src/model/favorite_group_contents_item_base.dart';
+import 'package:vrchat_dart_generated/src/model/favorite_group_contents_item_friend.dart';
+import 'package:vrchat_dart_generated/src/model/favorite_group_contents_item_unknown.dart';
+import 'package:vrchat_dart_generated/src/model/favorite_group_contents_item_vrc_plus_world.dart';
+import 'package:vrchat_dart_generated/src/model/favorite_group_contents_item_world.dart';
 import 'package:vrchat_dart_generated/src/model/favorite_group_limits.dart';
 import 'package:vrchat_dart_generated/src/model/favorite_group_list.dart';
 import 'package:vrchat_dart_generated/src/model/favorite_group_summary.dart';
+import 'package:vrchat_dart_generated/src/model/favorite_group_world.dart';
 import 'package:vrchat_dart_generated/src/model/favorite_limits.dart';
 import 'package:vrchat_dart_generated/src/model/favorited_world.dart';
 import 'package:vrchat_dart_generated/src/model/feedback.dart';
@@ -111,76 +134,82 @@ import 'package:vrchat_dart_generated/src/model/file_version_upload_status.dart'
 import 'package:vrchat_dart_generated/src/model/finish_file_data_upload_request.dart';
 import 'package:vrchat_dart_generated/src/model/follow_calendar_event_request.dart';
 import 'package:vrchat_dart_generated/src/model/friend_status.dart';
+import 'package:vrchat_dart_generated/src/model/global_inventory_item.dart';
+import 'package:vrchat_dart_generated/src/model/global_inventory_item_attribution.dart';
+import 'package:vrchat_dart_generated/src/model/global_inventory_item_attribution_creator.dart';
 import 'package:vrchat_dart_generated/src/model/group.dart';
 import 'package:vrchat_dart_generated/src/model/group_announcement.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_base.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_boolean_change.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_announcement.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_calendar_event_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_calendar_event_delete.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_create_discoverability.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_create_gallery.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_gallery_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_gallery_delete.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_gallery_update.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_instance_announcement.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_instance_close.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_instance_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_instance_moderation.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_member_role.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_member_user_update.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_post.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_post_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_post_delete.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_post_update.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_role.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_role_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_role_delete.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_role_update.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_data_group_update.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_file_id_change.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_announcement.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_calendar_event_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_calendar_event_delete.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_gallery_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_gallery_delete.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_gallery_update.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_instance_announcement.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_instance_close.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_instance_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_instance_kick.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_instance_warn.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_invite_cancel.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_invite_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_member_join.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_member_leave.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_member_remove.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_member_role_assign.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_member_role_unassign.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_member_user_update.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_post_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_post_delete.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_post_update.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_request_block.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_request_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_request_reject.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_request_withdraw.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_role_create.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_role_delete.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_role_update.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_update.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_user_ban.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_group_user_unban.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_integer_change.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_join_state_change.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_string_change.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_string_list_change.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_unknown.dart';
-import 'package:vrchat_dart_generated/src/model/group_audit_log_entry_user_id_change.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_base.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_boolean_change.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_announcement.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_calendar_event_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_calendar_event_delete.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_create_discoverability.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_create_gallery.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_gallery_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_gallery_delete.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_gallery_update.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_instance_announcement.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_instance_close.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_instance_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_instance_moderation.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_member_role.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_member_user_update.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_post.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_post_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_post_delete.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_post_update.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_role.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_role_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_role_delete.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_role_update.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_data_group_update.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_file_id_change.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_announcement.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_calendar_event_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_calendar_event_delete.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_gallery_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_gallery_delete.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_gallery_update.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_instance_announcement.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_instance_close.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_instance_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_instance_kick.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_instance_warn.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_invite_cancel.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_invite_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_member_join.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_member_leave.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_member_remove.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_member_role_assign.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_member_role_unassign.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_member_user_update.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_post_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_post_delete.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_post_update.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_request_block.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_request_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_request_reject.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_request_withdraw.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_role_create.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_role_delete.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_role_update.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_update.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_user_ban.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_group_user_unban.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_integer_change.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_join_state_change.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_nameplate_anchor_change.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_nullable_file_id_change.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_nullable_integer_change.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_string_change.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_string_list_change.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_unknown.dart';
+import 'package:vrchat_dart_generated/src/model/group_audit_log_user_id_change.dart';
 import 'package:vrchat_dart_generated/src/model/group_gallery.dart';
 import 'package:vrchat_dart_generated/src/model/group_gallery_file_order.dart';
 import 'package:vrchat_dart_generated/src/model/group_gallery_file_order_request.dart';
@@ -191,6 +220,7 @@ import 'package:vrchat_dart_generated/src/model/group_member.dart';
 import 'package:vrchat_dart_generated/src/model/group_member_limited_user.dart';
 import 'package:vrchat_dart_generated/src/model/group_member_search_response.dart';
 import 'package:vrchat_dart_generated/src/model/group_my_member.dart';
+import 'package:vrchat_dart_generated/src/model/group_nameplate.dart';
 import 'package:vrchat_dart_generated/src/model/group_permission.dart';
 import 'package:vrchat_dart_generated/src/model/group_post.dart';
 import 'package:vrchat_dart_generated/src/model/group_posts_response.dart';
@@ -199,30 +229,70 @@ import 'package:vrchat_dart_generated/src/model/group_role_template_role.dart';
 import 'package:vrchat_dart_generated/src/model/group_role_template_values.dart';
 import 'package:vrchat_dart_generated/src/model/group_transferable.dart';
 import 'package:vrchat_dart_generated/src/model/group_transferable_requirements.dart';
+import 'package:vrchat_dart_generated/src/model/hype_train.dart';
+import 'package:vrchat_dart_generated/src/model/hype_train_level.dart';
 import 'package:vrchat_dart_generated/src/model/info_push.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_accessories_category_data.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_avatar_category_data.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_banner_data.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_base.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_content.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_content_calendar_entries.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_content_instances.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_content_shelf.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_content_shelf_data.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_content_unknown.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_article.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_article_content.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_call_to_action.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_category.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_data_category_articles.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_data_category_base.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_data_category_groups.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_data_category_unknown.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_data_category_worlds.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_clickable.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_content_source.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_data_content_source_base.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_data_content_source_calendar_discover.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_data_content_source_calendar_discover_params.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_data_content_source_instance_discover.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_data_content_source_instance_discover_params.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_content_source_pagination.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_data_content_source_params.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_data_content_source_unknown.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_control.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_control_option.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_delivery_behavior.dart';
-import 'package:vrchat_dart_generated/src/model/info_push_data_domain_list_inner.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_data_domain.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_presentation.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_promotion.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_promotion_notification.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_data_search.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_discovery_category_data.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_embedded_link.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_experiment.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_help_article_data.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_help_topic_data.dart';
 import 'package:vrchat_dart_generated/src/model/info_push_ips_query.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_loading_screen_banner_data.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_marketplace_page_data.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_onboarding_avatar_data.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_other_data.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_search_data.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_tile_data.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_untyped.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_url_consent_screen_data.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_version_data.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_world_category_data.dart';
 import 'package:vrchat_dart_generated/src/model/instance.dart';
 import 'package:vrchat_dart_generated/src/model/instance_category.dart';
 import 'package:vrchat_dart_generated/src/model/instance_content_settings.dart';
+import 'package:vrchat_dart_generated/src/model/instance_count.dart';
 import 'package:vrchat_dart_generated/src/model/instance_discovery.dart';
+import 'package:vrchat_dart_generated/src/model/instance_hype_train.dart';
+import 'package:vrchat_dart_generated/src/model/instance_options.dart';
 import 'package:vrchat_dart_generated/src/model/instance_platforms.dart';
 import 'package:vrchat_dart_generated/src/model/instance_short_name_response.dart';
 import 'package:vrchat_dart_generated/src/model/instance_vibe.dart';
@@ -278,21 +348,26 @@ import 'package:vrchat_dart_generated/src/model/notification_request_invite.dart
 import 'package:vrchat_dart_generated/src/model/notification_request_invite_response.dart';
 import 'package:vrchat_dart_generated/src/model/notification_unknown.dart';
 import 'package:vrchat_dart_generated/src/model/notification_v2.dart';
+import 'package:vrchat_dart_generated/src/model/notification_v2_base.dart';
 import 'package:vrchat_dart_generated/src/model/notification_v2_data.dart';
 import 'package:vrchat_dart_generated/src/model/notification_v2_data_badge_earned.dart';
 import 'package:vrchat_dart_generated/src/model/notification_v2_data_boop.dart';
 import 'package:vrchat_dart_generated/src/model/notification_v2_data_event_announcement.dart';
 import 'package:vrchat_dart_generated/src/model/notification_v2_data_group_announcement.dart';
 import 'package:vrchat_dart_generated/src/model/notification_v2_data_group_informative.dart';
+import 'package:vrchat_dart_generated/src/model/notification_v2_data_group_invite.dart';
 import 'package:vrchat_dart_generated/src/model/notification_v2_data_group_transfer.dart';
 import 'package:vrchat_dart_generated/src/model/notification_v2_details_boop.dart';
+import 'package:vrchat_dart_generated/src/model/notification_v2_group_announcement.dart';
+import 'package:vrchat_dart_generated/src/model/notification_v2_group_invite.dart';
 import 'package:vrchat_dart_generated/src/model/notification_v2_response.dart';
+import 'package:vrchat_dart_generated/src/model/notification_v2_unknown.dart';
 import 'package:vrchat_dart_generated/src/model/notification_vote_to_kick.dart';
 import 'package:vrchat_dart_generated/src/model/o_auth_redirect_code.dart';
 import 'package:vrchat_dart_generated/src/model/ok_status.dart';
 import 'package:vrchat_dart_generated/src/model/ok_status2.dart';
 import 'package:vrchat_dart_generated/src/model/paginated_calendar_event_list.dart';
-import 'package:vrchat_dart_generated/src/model/paginated_group_audit_log_entry_list.dart';
+import 'package:vrchat_dart_generated/src/model/paginated_group_audit_log_list.dart';
 import 'package:vrchat_dart_generated/src/model/paginated_moderation_report_list.dart';
 import 'package:vrchat_dart_generated/src/model/past_display_name.dart';
 import 'package:vrchat_dart_generated/src/model/pending2_fa_result.dart';
@@ -300,7 +375,7 @@ import 'package:vrchat_dart_generated/src/model/performance_limiter_info.dart';
 import 'package:vrchat_dart_generated/src/model/permission.dart';
 import 'package:vrchat_dart_generated/src/model/permission_data.dart';
 import 'package:vrchat_dart_generated/src/model/platform_build_info.dart';
-import 'package:vrchat_dart_generated/src/model/platform_history_entry.dart';
+import 'package:vrchat_dart_generated/src/model/platform_history_item.dart';
 import 'package:vrchat_dart_generated/src/model/player_moderation.dart';
 import 'package:vrchat_dart_generated/src/model/print.dart';
 import 'package:vrchat_dart_generated/src/model/print_files.dart';
@@ -312,9 +387,9 @@ import 'package:vrchat_dart_generated/src/model/product_listing_attribution.dart
 import 'package:vrchat_dart_generated/src/model/product_listing_attribution_creator.dart';
 import 'package:vrchat_dart_generated/src/model/product_listing_variant.dart';
 import 'package:vrchat_dart_generated/src/model/product_purchase.dart';
+import 'package:vrchat_dart_generated/src/model/product_purchase_context.dart';
 import 'package:vrchat_dart_generated/src/model/product_purchase_history.dart';
 import 'package:vrchat_dart_generated/src/model/product_purchase_product.dart';
-import 'package:vrchat_dart_generated/src/model/product_purchase_purchase_context.dart';
 import 'package:vrchat_dart_generated/src/model/product_purchase_record.dart';
 import 'package:vrchat_dart_generated/src/model/profile_group.dart';
 import 'package:vrchat_dart_generated/src/model/profile_groups.dart';
@@ -332,6 +407,7 @@ import 'package:vrchat_dart_generated/src/model/report_reason.dart';
 import 'package:vrchat_dart_generated/src/model/represented_group.dart';
 import 'package:vrchat_dart_generated/src/model/request_invite_request.dart';
 import 'package:vrchat_dart_generated/src/model/requires_two_factor_auth.dart';
+import 'package:vrchat_dart_generated/src/model/reset_password_request.dart';
 import 'package:vrchat_dart_generated/src/model/respond_group_join_request.dart';
 import 'package:vrchat_dart_generated/src/model/respond_notification_v2_request.dart';
 import 'package:vrchat_dart_generated/src/model/response.dart';
@@ -343,9 +419,19 @@ import 'package:vrchat_dart_generated/src/model/reward_redemption_result.dart';
 import 'package:vrchat_dart_generated/src/model/route_not_implemented.dart';
 import 'package:vrchat_dart_generated/src/model/seller_eligibility.dart';
 import 'package:vrchat_dart_generated/src/model/sent_notification.dart';
-import 'package:vrchat_dart_generated/src/model/sent_notification_details.dart';
+import 'package:vrchat_dart_generated/src/model/sent_notification_base.dart';
+import 'package:vrchat_dart_generated/src/model/sent_notification_boop.dart';
+import 'package:vrchat_dart_generated/src/model/sent_notification_friend_request.dart';
+import 'package:vrchat_dart_generated/src/model/sent_notification_invite.dart';
+import 'package:vrchat_dart_generated/src/model/sent_notification_invite_response.dart';
+import 'package:vrchat_dart_generated/src/model/sent_notification_message.dart';
+import 'package:vrchat_dart_generated/src/model/sent_notification_request_invite.dart';
+import 'package:vrchat_dart_generated/src/model/sent_notification_request_invite_response.dart';
+import 'package:vrchat_dart_generated/src/model/sent_notification_unknown.dart';
+import 'package:vrchat_dart_generated/src/model/sent_notification_vote_to_kick.dart';
 import 'package:vrchat_dart_generated/src/model/service_queue_stats.dart';
 import 'package:vrchat_dart_generated/src/model/service_status.dart';
+import 'package:vrchat_dart_generated/src/model/set_world_rating_request.dart';
 import 'package:vrchat_dart_generated/src/model/share_inventory_item_direct_request.dart';
 import 'package:vrchat_dart_generated/src/model/sso_token.dart';
 import 'package:vrchat_dart_generated/src/model/store.dart';
@@ -368,8 +454,8 @@ import 'package:vrchat_dart_generated/src/model/transfer_group_request.dart';
 import 'package:vrchat_dart_generated/src/model/tutorial_status.dart';
 import 'package:vrchat_dart_generated/src/model/two_factor_auth_code.dart';
 import 'package:vrchat_dart_generated/src/model/two_factor_email_code.dart';
+import 'package:vrchat_dart_generated/src/model/two_factor_recovery_code.dart';
 import 'package:vrchat_dart_generated/src/model/two_factor_recovery_codes.dart';
-import 'package:vrchat_dart_generated/src/model/two_factor_recovery_codes_otp_inner.dart';
 import 'package:vrchat_dart_generated/src/model/unavailable_world.dart';
 import 'package:vrchat_dart_generated/src/model/unity_package.dart';
 import 'package:vrchat_dart_generated/src/model/update_asset_review_notes_request.dart';
@@ -387,6 +473,7 @@ import 'package:vrchat_dart_generated/src/model/update_invite_message_request.da
 import 'package:vrchat_dart_generated/src/model/update_listing_request.dart';
 import 'package:vrchat_dart_generated/src/model/update_product_request.dart';
 import 'package:vrchat_dart_generated/src/model/update_profile_request.dart';
+import 'package:vrchat_dart_generated/src/model/update_profile_theme_request.dart';
 import 'package:vrchat_dart_generated/src/model/update_prop_request.dart';
 import 'package:vrchat_dart_generated/src/model/update_tilia_tos_request.dart';
 import 'package:vrchat_dart_generated/src/model/update_user_badge_request.dart';
@@ -411,6 +498,8 @@ import 'package:vrchat_dart_generated/src/model/verify_auth_token_result.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_clear_notification.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_content_refresh.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_content_refresh_encoded.dart';
+import 'package:vrchat_dart_generated/src/model/websocket_economy_update.dart';
+import 'package:vrchat_dart_generated/src/model/websocket_economy_update_encoded.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_friend_active.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_friend_active_encoded.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_friend_add.dart';
@@ -434,12 +523,18 @@ import 'package:vrchat_dart_generated/src/model/websocket_group_member_updated_e
 import 'package:vrchat_dart_generated/src/model/websocket_group_role_updated.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_group_role_updated_encoded.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_hide_notification.dart';
+import 'package:vrchat_dart_generated/src/model/websocket_instance_closed.dart';
+import 'package:vrchat_dart_generated/src/model/websocket_instance_closed_encoded.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_instance_queue_joined.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_instance_queue_joined_encoded.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_instance_queue_ready.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_instance_queue_ready_encoded.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_message.dart';
+import 'package:vrchat_dart_generated/src/model/websocket_message_error.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_message_unknown.dart';
+import 'package:vrchat_dart_generated/src/model/websocket_message_untyped.dart';
+import 'package:vrchat_dart_generated/src/model/websocket_modified_image_update.dart';
+import 'package:vrchat_dart_generated/src/model/websocket_modified_image_update_encoded.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_notification.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_notification_detail_boop.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_notification_detail_invite.dart';
@@ -465,10 +560,13 @@ import 'package:vrchat_dart_generated/src/model/websocket_user_location.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_user_location_encoded.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_user_update.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_user_update_encoded.dart';
+import 'package:vrchat_dart_generated/src/model/websocket_user_update_user.dart';
 import 'package:vrchat_dart_generated/src/model/world.dart';
 import 'package:vrchat_dart_generated/src/model/world_favorite_list.dart';
 import 'package:vrchat_dart_generated/src/model/world_metadata.dart';
 import 'package:vrchat_dart_generated/src/model/world_publish_status.dart';
+import 'package:vrchat_dart_generated/src/model/world_rating.dart';
+import 'package:vrchat_dart_generated/src/model/world_slim_instance.dart';
 
 final _regList = RegExp(r'^List<(.*)>$');
 final _regSet = RegExp(r'^Set<(.*)>$');
@@ -494,8 +592,8 @@ ReturnType deserialize<ReturnType, BaseType>(
       return (value is double ? value : double.parse('$value')) as ReturnType;
     case 'APIConfig':
       return APIConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
-    case 'APIConfigAccessLogsUrls':
-      return APIConfigAccessLogsUrls.fromJson(value as Map<String, dynamic>)
+    case 'APIConfigAccessLogsURLs':
+      return APIConfigAccessLogsURLs.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'APIConfigAnnouncement':
       return APIConfigAnnouncement.fromJson(value as Map<String, dynamic>)
@@ -509,34 +607,24 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'APIConfigConstants':
       return APIConfigConstants.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'APIConfigConstantsGROUPS':
-      return APIConfigConstantsGROUPS.fromJson(value as Map<String, dynamic>)
+    case 'APIConfigConstantsGroups':
+      return APIConfigConstantsGroups.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'APIConfigConstantsINSTANCE':
-      return APIConfigConstantsINSTANCE.fromJson(value as Map<String, dynamic>)
+    case 'APIConfigConstantsInstance':
+      return APIConfigConstantsInstance.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'APIConfigConstantsINSTANCEPOPULATIONBRACKETS':
-      return APIConfigConstantsINSTANCEPOPULATIONBRACKETS.fromJson(
+    case 'APIConfigConstantsInstancePopulationBracket':
+      return APIConfigConstantsInstancePopulationBracket.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'APIConfigConstantsINSTANCEPOPULATIONBRACKETSCROWDED':
-      return APIConfigConstantsINSTANCEPOPULATIONBRACKETSCROWDED.fromJson(
+    case 'APIConfigConstantsInstancePopulationBrackets':
+      return APIConfigConstantsInstancePopulationBrackets.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'APIConfigConstantsINSTANCEPOPULATIONBRACKETSFEW':
-      return APIConfigConstantsINSTANCEPOPULATIONBRACKETSFEW.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'APIConfigConstantsINSTANCEPOPULATIONBRACKETSMANY':
-      return APIConfigConstantsINSTANCEPOPULATIONBRACKETSMANY.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'APIConfigConstantsLANGUAGE':
-      return APIConfigConstantsLANGUAGE.fromJson(value as Map<String, dynamic>)
+    case 'APIConfigConstantsLanguage':
+      return APIConfigConstantsLanguage.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'APIConfigDownloadURLList':
       return APIConfigDownloadURLList.fromJson(value as Map<String, dynamic>)
@@ -547,8 +635,8 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'APIConfigEvents':
       return APIConfigEvents.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'APIConfigIosVersion':
-      return APIConfigIosVersion.fromJson(value as Map<String, dynamic>)
+    case 'APIConfigIOSVersion':
+      return APIConfigIOSVersion.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'APIConfigLoadingScreenWeights':
       return APIConfigLoadingScreenWeights.fromJson(
@@ -606,6 +694,8 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'Avatar':
       return Avatar.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'AvatarList':
+      return AvatarList.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'AvatarModeration':
       return AvatarModeration.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -616,17 +706,15 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'AvatarPerformance':
       return AvatarPerformance.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'AvatarPublishedListingsInner':
-      return AvatarPublishedListingsInner.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'AvatarPublishedListing':
+      return AvatarPublishedListing.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'AvatarStyle':
       return AvatarStyle.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'AvatarStyles':
       return AvatarStyles.fromJson(value as Map<String, dynamic>) as ReturnType;
-    case 'AvatarUnityPackageUrlObject':
-      return AvatarUnityPackageUrlObject.fromJson(value as Map<String, dynamic>)
+    case 'AvatarUnityPackageURLObject':
+      return AvatarUnityPackageURLObject.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'Badge':
       return Badge.fromJson(value as Map<String, dynamic>) as ReturnType;
@@ -661,6 +749,7 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'CalendarEventDiscoveryInclusion':
     case 'CalendarEventDiscoveryScope':
+    case 'CalendarEventDiscoverySort':
     case 'CalendarEventFrequency':
     case 'CalendarEventOccurrenceKind':
     case 'CalendarEventPlatform':
@@ -680,7 +769,11 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'ChangeWorldTagsRequest':
       return ChangeWorldTagsRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'CheckDeviceCodeRequest':
+      return CheckDeviceCodeRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'ContentFilter':
+    case 'CosmeticItemType':
     case 'CreateAvatarModerationRequest':
       return CreateAvatarModerationRequest.fromJson(
             value as Map<String, dynamic>,
@@ -720,9 +813,15 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'CreateGroupRoleRequest':
       return CreateGroupRoleRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'CreateInstanceAnnouncementRequest':
+      return CreateInstanceAnnouncementRequest.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'CreateInstanceRequest':
       return CreateInstanceRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'CreateInstanceRequestMinimumAvatarPerformance':
     case 'CreateInstanceRequestRegion':
     case 'CreateJamSubmissionRequest':
       return CreateJamSubmissionRequest.fromJson(value as Map<String, dynamic>)
@@ -734,8 +833,20 @@ ReturnType deserialize<ReturnType, BaseType>(
       return CreateProductRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'CreateProductRequestType':
+    case 'CreateProfileThemeRequest':
+      return CreateProfileThemeRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'CreatePropRequest':
       return CreatePropRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CreateUserModerationRequest':
+      return CreateUserModerationRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CreateUserModerationRequestType':
+    case 'CreateUserModerationResponse':
+      return CreateUserModerationResponse.fromJson(
+            value as Map<String, dynamic>,
+          )
           as ReturnType;
     case 'CreateWorldRequest':
       return CreateWorldRequest.fromJson(value as Map<String, dynamic>)
@@ -753,6 +864,29 @@ ReturnType deserialize<ReturnType, BaseType>(
       return DeclineGroupInviteRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'DeveloperType':
+    case 'DeviceAuthApproveRequest':
+      return DeviceAuthApproveRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DeviceAuthApproveResponse':
+      return DeviceAuthApproveResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DeviceAuthInfo':
+      return DeviceAuthInfo.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DeviceAuthInfoGeolocation':
+      return DeviceAuthInfoGeolocation.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DeviceCode':
+      return DeviceCode.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'DeviceCodeApproved':
+      return DeviceCodeApproved.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DeviceCodePending':
+      return DeviceCodePending.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DeviceCodeStatus':
+      return DeviceCodeStatus.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'Disable2FAResult':
       return Disable2FAResult.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -761,6 +895,21 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'DynamicContentRow':
       return DynamicContentRow.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DynamicContentRowAvatars':
+      return DynamicContentRowAvatars.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DynamicContentRowBase':
+      return DynamicContentRowBase.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DynamicContentRowEvents':
+      return DynamicContentRowEvents.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DynamicContentRowInstances':
+      return DynamicContentRowInstances.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DynamicContentRowWorlds':
+      return DynamicContentRowWorlds.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'EarningsMetrics':
       return EarningsMetrics.fromJson(value as Map<String, dynamic>)
@@ -805,11 +954,36 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'FavoriteGroupContents':
       return FavoriteGroupContents.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'FavoriteGroupContentsEntry':
-      return FavoriteGroupContentsEntry.fromJson(value as Map<String, dynamic>)
+    case 'FavoriteGroupContentsItem':
+      return FavoriteGroupContentsItem.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'FavoriteGroupContentsEntryWorld':
-      return FavoriteGroupContentsEntryWorld.fromJson(
+    case 'FavoriteGroupContentsItemAvatar':
+      return FavoriteGroupContentsItemAvatar.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'FavoriteGroupContentsItemBase':
+      return FavoriteGroupContentsItemBase.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'FavoriteGroupContentsItemFriend':
+      return FavoriteGroupContentsItemFriend.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'FavoriteGroupContentsItemUnknown':
+      return FavoriteGroupContentsItemUnknown.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'FavoriteGroupContentsItemVRCPlusWorld':
+      return FavoriteGroupContentsItemVRCPlusWorld.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'FavoriteGroupContentsItemWorld':
+      return FavoriteGroupContentsItemWorld.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
@@ -823,6 +997,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return FavoriteGroupSummary.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'FavoriteGroupVisibility':
+    case 'FavoriteGroupWorld':
+      return FavoriteGroupWorld.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'FavoriteLimits':
       return FavoriteLimits.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -841,6 +1018,8 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'FileData':
       return FileData.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'FileDataCategory':
+    case 'FileDataType':
     case 'FileStatus':
     case 'FileUploadURL':
       return FileUploadURL.fromJson(value as Map<String, dynamic>)
@@ -858,343 +1037,350 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'FriendStatus':
       return FriendStatus.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'FrontendVariant':
+    case 'GlobalInventoryItem':
+      return GlobalInventoryItem.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'GlobalInventoryItemAttribution':
+      return GlobalInventoryItemAttribution.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'GlobalInventoryItemAttributionCreator':
+      return GlobalInventoryItemAttributionCreator.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'Group':
       return Group.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'GroupAccessType':
     case 'GroupAnnouncement':
       return GroupAnnouncement.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GroupAuditLogEntry':
-      return GroupAuditLogEntry.fromJson(value as Map<String, dynamic>)
+    case 'GroupAuditLog':
+      return GroupAuditLog.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GroupAuditLogEntryBase':
-      return GroupAuditLogEntryBase.fromJson(value as Map<String, dynamic>)
+    case 'GroupAuditLogBase':
+      return GroupAuditLogBase.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GroupAuditLogEntryBooleanChange':
-      return GroupAuditLogEntryBooleanChange.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'GroupAuditLogBooleanChange':
+      return GroupAuditLogBooleanChange.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GroupAuditLogEntryData':
-      return GroupAuditLogEntryData.fromJson(value as Map<String, dynamic>)
+    case 'GroupAuditLogData':
+      return GroupAuditLogData.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupAnnouncement':
-      return GroupAuditLogEntryDataGroupAnnouncement.fromJson(
+    case 'GroupAuditLogDataGroupAnnouncement':
+      return GroupAuditLogDataGroupAnnouncement.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupCalendarEventCreate':
-      return GroupAuditLogEntryDataGroupCalendarEventCreate.fromJson(
+    case 'GroupAuditLogDataGroupCalendarEventCreate':
+      return GroupAuditLogDataGroupCalendarEventCreate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupCalendarEventDelete':
-      return GroupAuditLogEntryDataGroupCalendarEventDelete.fromJson(
+    case 'GroupAuditLogDataGroupCalendarEventDelete':
+      return GroupAuditLogDataGroupCalendarEventDelete.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupCreate':
-      return GroupAuditLogEntryDataGroupCreate.fromJson(
+    case 'GroupAuditLogDataGroupCreate':
+      return GroupAuditLogDataGroupCreate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupCreateDiscoverability':
-      return GroupAuditLogEntryDataGroupCreateDiscoverability.fromJson(
+    case 'GroupAuditLogDataGroupCreateDiscoverability':
+      return GroupAuditLogDataGroupCreateDiscoverability.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupCreateGallery':
-      return GroupAuditLogEntryDataGroupCreateGallery.fromJson(
+    case 'GroupAuditLogDataGroupCreateGallery':
+      return GroupAuditLogDataGroupCreateGallery.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupGalleryCreate':
-      return GroupAuditLogEntryDataGroupGalleryCreate.fromJson(
+    case 'GroupAuditLogDataGroupGalleryCreate':
+      return GroupAuditLogDataGroupGalleryCreate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupGalleryDelete':
-      return GroupAuditLogEntryDataGroupGalleryDelete.fromJson(
+    case 'GroupAuditLogDataGroupGalleryDelete':
+      return GroupAuditLogDataGroupGalleryDelete.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupGalleryUpdate':
-      return GroupAuditLogEntryDataGroupGalleryUpdate.fromJson(
+    case 'GroupAuditLogDataGroupGalleryUpdate':
+      return GroupAuditLogDataGroupGalleryUpdate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupInstanceAnnouncement':
-      return GroupAuditLogEntryDataGroupInstanceAnnouncement.fromJson(
+    case 'GroupAuditLogDataGroupInstanceAnnouncement':
+      return GroupAuditLogDataGroupInstanceAnnouncement.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupInstanceClose':
-      return GroupAuditLogEntryDataGroupInstanceClose.fromJson(
+    case 'GroupAuditLogDataGroupInstanceClose':
+      return GroupAuditLogDataGroupInstanceClose.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupInstanceCreate':
-      return GroupAuditLogEntryDataGroupInstanceCreate.fromJson(
+    case 'GroupAuditLogDataGroupInstanceCreate':
+      return GroupAuditLogDataGroupInstanceCreate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupInstanceModeration':
-      return GroupAuditLogEntryDataGroupInstanceModeration.fromJson(
+    case 'GroupAuditLogDataGroupInstanceModeration':
+      return GroupAuditLogDataGroupInstanceModeration.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupMemberRole':
-      return GroupAuditLogEntryDataGroupMemberRole.fromJson(
+    case 'GroupAuditLogDataGroupMemberRole':
+      return GroupAuditLogDataGroupMemberRole.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupMemberUserUpdate':
-      return GroupAuditLogEntryDataGroupMemberUserUpdate.fromJson(
+    case 'GroupAuditLogDataGroupMemberUserUpdate':
+      return GroupAuditLogDataGroupMemberUserUpdate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupPost':
-      return GroupAuditLogEntryDataGroupPost.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'GroupAuditLogDataGroupPost':
+      return GroupAuditLogDataGroupPost.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupPostCreate':
-      return GroupAuditLogEntryDataGroupPostCreate.fromJson(
+    case 'GroupAuditLogDataGroupPostCreate':
+      return GroupAuditLogDataGroupPostCreate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupPostDelete':
-      return GroupAuditLogEntryDataGroupPostDelete.fromJson(
+    case 'GroupAuditLogDataGroupPostDelete':
+      return GroupAuditLogDataGroupPostDelete.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupPostUpdate':
-      return GroupAuditLogEntryDataGroupPostUpdate.fromJson(
+    case 'GroupAuditLogDataGroupPostUpdate':
+      return GroupAuditLogDataGroupPostUpdate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupRole':
-      return GroupAuditLogEntryDataGroupRole.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'GroupAuditLogDataGroupRole':
+      return GroupAuditLogDataGroupRole.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupRoleCreate':
-      return GroupAuditLogEntryDataGroupRoleCreate.fromJson(
+    case 'GroupAuditLogDataGroupRoleCreate':
+      return GroupAuditLogDataGroupRoleCreate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupRoleDelete':
-      return GroupAuditLogEntryDataGroupRoleDelete.fromJson(
+    case 'GroupAuditLogDataGroupRoleDelete':
+      return GroupAuditLogDataGroupRoleDelete.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupRoleUpdate':
-      return GroupAuditLogEntryDataGroupRoleUpdate.fromJson(
+    case 'GroupAuditLogDataGroupRoleUpdate':
+      return GroupAuditLogDataGroupRoleUpdate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryDataGroupUpdate':
-      return GroupAuditLogEntryDataGroupUpdate.fromJson(
+    case 'GroupAuditLogDataGroupUpdate':
+      return GroupAuditLogDataGroupUpdate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryFileIDChange':
-      return GroupAuditLogEntryFileIDChange.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'GroupAuditLogFileIDChange':
+      return GroupAuditLogFileIDChange.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GroupAuditLogEntryGroupAnnouncement':
-      return GroupAuditLogEntryGroupAnnouncement.fromJson(
+    case 'GroupAuditLogGroupAnnouncement':
+      return GroupAuditLogGroupAnnouncement.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupCalendarEventCreate':
-      return GroupAuditLogEntryGroupCalendarEventCreate.fromJson(
+    case 'GroupAuditLogGroupCalendarEventCreate':
+      return GroupAuditLogGroupCalendarEventCreate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupCalendarEventDelete':
-      return GroupAuditLogEntryGroupCalendarEventDelete.fromJson(
+    case 'GroupAuditLogGroupCalendarEventDelete':
+      return GroupAuditLogGroupCalendarEventDelete.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupCreate':
-      return GroupAuditLogEntryGroupCreate.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'GroupAuditLogGroupCreate':
+      return GroupAuditLogGroupCreate.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GroupAuditLogEntryGroupGalleryCreate':
-      return GroupAuditLogEntryGroupGalleryCreate.fromJson(
+    case 'GroupAuditLogGroupGalleryCreate':
+      return GroupAuditLogGroupGalleryCreate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupGalleryDelete':
-      return GroupAuditLogEntryGroupGalleryDelete.fromJson(
+    case 'GroupAuditLogGroupGalleryDelete':
+      return GroupAuditLogGroupGalleryDelete.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupGalleryUpdate':
-      return GroupAuditLogEntryGroupGalleryUpdate.fromJson(
+    case 'GroupAuditLogGroupGalleryUpdate':
+      return GroupAuditLogGroupGalleryUpdate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupInstanceAnnouncement':
-      return GroupAuditLogEntryGroupInstanceAnnouncement.fromJson(
+    case 'GroupAuditLogGroupInstanceAnnouncement':
+      return GroupAuditLogGroupInstanceAnnouncement.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupInstanceClose':
-      return GroupAuditLogEntryGroupInstanceClose.fromJson(
+    case 'GroupAuditLogGroupInstanceClose':
+      return GroupAuditLogGroupInstanceClose.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupInstanceCreate':
-      return GroupAuditLogEntryGroupInstanceCreate.fromJson(
+    case 'GroupAuditLogGroupInstanceCreate':
+      return GroupAuditLogGroupInstanceCreate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupInstanceKick':
-      return GroupAuditLogEntryGroupInstanceKick.fromJson(
+    case 'GroupAuditLogGroupInstanceKick':
+      return GroupAuditLogGroupInstanceKick.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupInstanceWarn':
-      return GroupAuditLogEntryGroupInstanceWarn.fromJson(
+    case 'GroupAuditLogGroupInstanceWarn':
+      return GroupAuditLogGroupInstanceWarn.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupInviteCancel':
-      return GroupAuditLogEntryGroupInviteCancel.fromJson(
+    case 'GroupAuditLogGroupInviteCancel':
+      return GroupAuditLogGroupInviteCancel.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupInviteCreate':
-      return GroupAuditLogEntryGroupInviteCreate.fromJson(
+    case 'GroupAuditLogGroupInviteCreate':
+      return GroupAuditLogGroupInviteCreate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupMemberJoin':
-      return GroupAuditLogEntryGroupMemberJoin.fromJson(
+    case 'GroupAuditLogGroupMemberJoin':
+      return GroupAuditLogGroupMemberJoin.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupMemberLeave':
-      return GroupAuditLogEntryGroupMemberLeave.fromJson(
+    case 'GroupAuditLogGroupMemberLeave':
+      return GroupAuditLogGroupMemberLeave.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupMemberRemove':
-      return GroupAuditLogEntryGroupMemberRemove.fromJson(
+    case 'GroupAuditLogGroupMemberRemove':
+      return GroupAuditLogGroupMemberRemove.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupMemberRoleAssign':
-      return GroupAuditLogEntryGroupMemberRoleAssign.fromJson(
+    case 'GroupAuditLogGroupMemberRoleAssign':
+      return GroupAuditLogGroupMemberRoleAssign.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupMemberRoleUnassign':
-      return GroupAuditLogEntryGroupMemberRoleUnassign.fromJson(
+    case 'GroupAuditLogGroupMemberRoleUnassign':
+      return GroupAuditLogGroupMemberRoleUnassign.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupMemberUserUpdate':
-      return GroupAuditLogEntryGroupMemberUserUpdate.fromJson(
+    case 'GroupAuditLogGroupMemberUserUpdate':
+      return GroupAuditLogGroupMemberUserUpdate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupPostCreate':
-      return GroupAuditLogEntryGroupPostCreate.fromJson(
+    case 'GroupAuditLogGroupPostCreate':
+      return GroupAuditLogGroupPostCreate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupPostDelete':
-      return GroupAuditLogEntryGroupPostDelete.fromJson(
+    case 'GroupAuditLogGroupPostDelete':
+      return GroupAuditLogGroupPostDelete.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupPostUpdate':
-      return GroupAuditLogEntryGroupPostUpdate.fromJson(
+    case 'GroupAuditLogGroupPostUpdate':
+      return GroupAuditLogGroupPostUpdate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupRequestBlock':
-      return GroupAuditLogEntryGroupRequestBlock.fromJson(
+    case 'GroupAuditLogGroupRequestBlock':
+      return GroupAuditLogGroupRequestBlock.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupRequestCreate':
-      return GroupAuditLogEntryGroupRequestCreate.fromJson(
+    case 'GroupAuditLogGroupRequestCreate':
+      return GroupAuditLogGroupRequestCreate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupRequestReject':
-      return GroupAuditLogEntryGroupRequestReject.fromJson(
+    case 'GroupAuditLogGroupRequestReject':
+      return GroupAuditLogGroupRequestReject.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupRequestWithdraw':
-      return GroupAuditLogEntryGroupRequestWithdraw.fromJson(
+    case 'GroupAuditLogGroupRequestWithdraw':
+      return GroupAuditLogGroupRequestWithdraw.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupRoleCreate':
-      return GroupAuditLogEntryGroupRoleCreate.fromJson(
+    case 'GroupAuditLogGroupRoleCreate':
+      return GroupAuditLogGroupRoleCreate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupRoleDelete':
-      return GroupAuditLogEntryGroupRoleDelete.fromJson(
+    case 'GroupAuditLogGroupRoleDelete':
+      return GroupAuditLogGroupRoleDelete.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupRoleUpdate':
-      return GroupAuditLogEntryGroupRoleUpdate.fromJson(
+    case 'GroupAuditLogGroupRoleUpdate':
+      return GroupAuditLogGroupRoleUpdate.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryGroupUpdate':
-      return GroupAuditLogEntryGroupUpdate.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'GroupAuditLogGroupUpdate':
+      return GroupAuditLogGroupUpdate.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GroupAuditLogEntryGroupUserBan':
-      return GroupAuditLogEntryGroupUserBan.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'GroupAuditLogGroupUserBan':
+      return GroupAuditLogGroupUserBan.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GroupAuditLogEntryGroupUserUnban':
-      return GroupAuditLogEntryGroupUserUnban.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'GroupAuditLogGroupUserUnban':
+      return GroupAuditLogGroupUserUnban.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GroupAuditLogEntryIntegerChange':
-      return GroupAuditLogEntryIntegerChange.fromJson(
+    case 'GroupAuditLogIntegerChange':
+      return GroupAuditLogIntegerChange.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'GroupAuditLogJoinStateChange':
+      return GroupAuditLogJoinStateChange.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryJoinStateChange':
-      return GroupAuditLogEntryJoinStateChange.fromJson(
+    case 'GroupAuditLogNameplateAnchorChange':
+      return GroupAuditLogNameplateAnchorChange.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryStringChange':
-      return GroupAuditLogEntryStringChange.fromJson(
+    case 'GroupAuditLogNullableFileIDChange':
+      return GroupAuditLogNullableFileIDChange.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryStringListChange':
-      return GroupAuditLogEntryStringListChange.fromJson(
+    case 'GroupAuditLogNullableIntegerChange':
+      return GroupAuditLogNullableIntegerChange.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'GroupAuditLogEntryUnknown':
-      return GroupAuditLogEntryUnknown.fromJson(value as Map<String, dynamic>)
+    case 'GroupAuditLogStringChange':
+      return GroupAuditLogStringChange.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'GroupAuditLogEntryUserIdChange':
-      return GroupAuditLogEntryUserIdChange.fromJson(
+    case 'GroupAuditLogStringListChange':
+      return GroupAuditLogStringListChange.fromJson(
             value as Map<String, dynamic>,
           )
+          as ReturnType;
+    case 'GroupAuditLogUnknown':
+      return GroupAuditLogUnknown.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'GroupAuditLogUserIdChange':
+      return GroupAuditLogUserIdChange.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'GroupGallery':
       return GroupGallery.fromJson(value as Map<String, dynamic>) as ReturnType;
@@ -1229,6 +1415,10 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'GroupMyMember':
       return GroupMyMember.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'GroupNameplate':
+      return GroupNameplate.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'GroupNameplateAnchor':
     case 'GroupPermission':
       return GroupPermission.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -1259,12 +1449,51 @@ ReturnType deserialize<ReturnType, BaseType>(
           )
           as ReturnType;
     case 'GroupUserVisibility':
+    case 'HypeTrain':
+      return HypeTrain.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'HypeTrainLevel':
+      return HypeTrainLevel.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'ImageAnimationStyle':
     case 'ImageLoopStyle':
     case 'ImageMask':
     case 'ImagePurpose':
     case 'InfoPush':
       return InfoPush.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'InfoPushAccessoriesCategoryData':
+      return InfoPushAccessoriesCategoryData.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'InfoPushAvatarCategoryData':
+      return InfoPushAvatarCategoryData.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushBannerData':
+      return InfoPushBannerData.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushBase':
+      return InfoPushBase.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'InfoPushCommand':
+    case 'InfoPushContent':
+      return InfoPushContent.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushContentCalendarEntries':
+      return InfoPushContentCalendarEntries.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'InfoPushContentInstances':
+      return InfoPushContentInstances.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushContentShelf':
+      return InfoPushContentShelf.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushContentShelfData':
+      return InfoPushContentShelfData.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushContentUnknown':
+      return InfoPushContentUnknown.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'InfoPushData':
       return InfoPushData.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'InfoPushDataArticle':
@@ -1279,14 +1508,66 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'InfoPushDataCategory':
       return InfoPushDataCategory.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'InfoPushDataCategoryArticles':
+      return InfoPushDataCategoryArticles.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'InfoPushDataCategoryBase':
+      return InfoPushDataCategoryBase.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushDataCategoryGroups':
+      return InfoPushDataCategoryGroups.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushDataCategoryUnknown':
+      return InfoPushDataCategoryUnknown.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushDataCategoryWorlds':
+      return InfoPushDataCategoryWorlds.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'InfoPushDataClickable':
       return InfoPushDataClickable.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'InfoPushDataContentSource':
       return InfoPushDataContentSource.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'InfoPushDataContentSourceBase':
+      return InfoPushDataContentSourceBase.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'InfoPushDataContentSourceCalendarDiscover':
+      return InfoPushDataContentSourceCalendarDiscover.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'InfoPushDataContentSourceCalendarDiscoverParams':
+      return InfoPushDataContentSourceCalendarDiscoverParams.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'InfoPushDataContentSourceInstanceDiscover':
+      return InfoPushDataContentSourceInstanceDiscover.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'InfoPushDataContentSourceInstanceDiscoverParams':
+      return InfoPushDataContentSourceInstanceDiscoverParams.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'InfoPushDataContentSourcePagination':
       return InfoPushDataContentSourcePagination.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'InfoPushDataContentSourceParams':
+      return InfoPushDataContentSourceParams.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'InfoPushDataContentSourceUnknown':
+      return InfoPushDataContentSourceUnknown.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
@@ -1301,8 +1582,8 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'InfoPushDataDomainListInner':
-      return InfoPushDataDomainListInner.fromJson(value as Map<String, dynamic>)
+    case 'InfoPushDataDomain':
+      return InfoPushDataDomain.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'InfoPushDataPresentation':
       return InfoPushDataPresentation.fromJson(value as Map<String, dynamic>)
@@ -1318,14 +1599,61 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'InfoPushDataSearch':
       return InfoPushDataSearch.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'InfoPushDiscoveryCategoryData':
+      return InfoPushDiscoveryCategoryData.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'InfoPushEmbeddedLink':
       return InfoPushEmbeddedLink.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'InfoPushExperiment':
       return InfoPushExperiment.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'InfoPushHelpArticleData':
+      return InfoPushHelpArticleData.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushHelpTopicData':
+      return InfoPushHelpTopicData.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'InfoPushIpsQuery':
       return InfoPushIpsQuery.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushLoadingScreenBannerData':
+      return InfoPushLoadingScreenBannerData.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'InfoPushMarketplacePageData':
+      return InfoPushMarketplacePageData.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushOnboardingAvatarData':
+      return InfoPushOnboardingAvatarData.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'InfoPushOtherData':
+      return InfoPushOtherData.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushSearchData':
+      return InfoPushSearchData.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushTileData':
+      return InfoPushTileData.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushUntyped':
+      return InfoPushUntyped.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushUrlConsentScreenData':
+      return InfoPushUrlConsentScreenData.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'InfoPushVersionData':
+      return InfoPushVersionData.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InfoPushWorldCategoryData':
+      return InfoPushWorldCategoryData.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'Instance':
       return Instance.fromJson(value as Map<String, dynamic>) as ReturnType;
@@ -1335,10 +1663,23 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'InstanceContentSettings':
       return InstanceContentSettings.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'InstanceCount':
+      return InstanceCount.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'InstanceDiscovery':
       return InstanceDiscovery.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'InstanceDiscoveryBoost':
+    case 'InstanceDiscoveryCapacityLimit':
+    case 'InstanceDiscoveryMode':
     case 'InstanceDiscoveryPlatform':
+    case 'InstanceDiscoveryWorldPool':
+    case 'InstanceHypeTrain':
+      return InstanceHypeTrain.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InstanceOptions':
+      return InstanceOptions.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'InstancePlatforms':
       return InstancePlatforms.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -1373,12 +1714,10 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'InventoryDrop':
       return InventoryDrop.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'InventoryEquipSlot':
     case 'InventoryFlag':
     case 'InventoryItem':
       return InventoryItem.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'InventoryItemType':
     case 'InventoryMetadata':
       return InventoryMetadata.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -1514,12 +1853,14 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'NotificationType':
     case 'NotificationUnknown':
       return NotificationUnknown.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'NotificationV2':
       return NotificationV2.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'NotificationV2Base':
+      return NotificationV2Base.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'NotificationV2Data':
       return NotificationV2Data.fromJson(value as Map<String, dynamic>)
@@ -1547,6 +1888,11 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
+    case 'NotificationV2DataGroupInvite':
+      return NotificationV2DataGroupInvite.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'NotificationV2DataGroupTransfer':
       return NotificationV2DataGroupTransfer.fromJson(
             value as Map<String, dynamic>,
@@ -1555,10 +1901,20 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'NotificationV2DetailsBoop':
       return NotificationV2DetailsBoop.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'NotificationV2GroupAnnouncement':
+      return NotificationV2GroupAnnouncement.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'NotificationV2GroupInvite':
+      return NotificationV2GroupInvite.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'NotificationV2Response':
       return NotificationV2Response.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'NotificationV2Type':
+    case 'NotificationV2Unknown':
+      return NotificationV2Unknown.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'NotificationVoteToKick':
       return NotificationVoteToKick.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -1574,10 +1930,8 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'PaginatedCalendarEventList':
       return PaginatedCalendarEventList.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'PaginatedGroupAuditLogEntryList':
-      return PaginatedGroupAuditLogEntryList.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'PaginatedGroupAuditLogList':
+      return PaginatedGroupAuditLogList.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'PaginatedModerationReportList':
       return PaginatedModerationReportList.fromJson(
@@ -1602,8 +1956,8 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'PlatformBuildInfo':
       return PlatformBuildInfo.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'PlatformHistoryEntry':
-      return PlatformHistoryEntry.fromJson(value as Map<String, dynamic>)
+    case 'PlatformHistoryItem':
+      return PlatformHistoryItem.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'PlayerModeration':
       return PlayerModeration.fromJson(value as Map<String, dynamic>)
@@ -1639,6 +1993,9 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'ProductPurchase':
       return ProductPurchase.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'ProductPurchaseContext':
+      return ProductPurchaseContext.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'ProductPurchaseHistory':
       return ProductPurchaseHistory.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -1646,15 +2003,11 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'ProductPurchaseProduct':
       return ProductPurchaseProduct.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'ProductPurchasePurchaseContext':
-      return ProductPurchasePurchaseContext.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
     case 'ProductPurchaseRecord':
       return ProductPurchaseRecord.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'ProductType':
+    case 'ProfileBackgroundType':
     case 'ProfileGroup':
       return ProfileGroup.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ProfileGroups':
@@ -1703,6 +2056,9 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'RequiresTwoFactorAuth':
       return RequiresTwoFactorAuth.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'ResetPasswordRequest':
+      return ResetPasswordRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'RespondGroupJoinRequest':
       return RespondGroupJoinRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -1730,20 +2086,60 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'RouteNotImplemented':
       return RouteNotImplemented.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'SearchAvatarsMarketplace':
+    case 'SearchWorldsUser':
     case 'SellerEligibility':
       return SellerEligibility.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'SentNotification':
       return SentNotification.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'SentNotificationDetails':
-      return SentNotificationDetails.fromJson(value as Map<String, dynamic>)
+    case 'SentNotificationBase':
+      return SentNotificationBase.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SentNotificationBoop':
+      return SentNotificationBoop.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SentNotificationFriendRequest':
+      return SentNotificationFriendRequest.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'SentNotificationInvite':
+      return SentNotificationInvite.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SentNotificationInviteResponse':
+      return SentNotificationInviteResponse.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'SentNotificationMessage':
+      return SentNotificationMessage.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SentNotificationRequestInvite':
+      return SentNotificationRequestInvite.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'SentNotificationRequestInviteResponse':
+      return SentNotificationRequestInviteResponse.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'SentNotificationUnknown':
+      return SentNotificationUnknown.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SentNotificationVoteToKick':
+      return SentNotificationVoteToKick.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'ServiceQueueStats':
       return ServiceQueueStats.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'ServiceStatus':
       return ServiceStatus.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SetWorldRatingRequest':
+      return SetWorldRatingRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'ShareInventoryItemDirectRequest':
       return ShareInventoryItemDirectRequest.fromJson(
@@ -1814,13 +2210,11 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'TwoFactorEmailCode':
       return TwoFactorEmailCode.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'TwoFactorRecoveryCode':
+      return TwoFactorRecoveryCode.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'TwoFactorRecoveryCodes':
       return TwoFactorRecoveryCodes.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'TwoFactorRecoveryCodesOtpInner':
-      return TwoFactorRecoveryCodesOtpInner.fromJson(
-            value as Map<String, dynamic>,
-          )
           as ReturnType;
     case 'UnavailableWorld':
       return UnavailableWorld.fromJson(value as Map<String, dynamic>)
@@ -1876,6 +2270,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'UpdateProfileRequest':
       return UpdateProfileRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'UpdateProfileThemeRequest':
+      return UpdateProfileThemeRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'UpdatePropRequest':
       return UpdatePropRequest.fromJson(value as Map<String, dynamic>)
@@ -1951,6 +2348,14 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'WebsocketContentRefreshActionType':
     case 'WebsocketContentRefreshEncoded':
       return WebsocketContentRefreshEncoded.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'WebsocketEconomyUpdate':
+      return WebsocketEconomyUpdate.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WebsocketEconomyUpdateEncoded':
+      return WebsocketEconomyUpdateEncoded.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
@@ -2039,6 +2444,14 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'WebsocketHideNotification':
       return WebsocketHideNotification.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'WebsocketInstanceClosed':
+      return WebsocketInstanceClosed.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WebsocketInstanceClosedEncoded':
+      return WebsocketInstanceClosedEncoded.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'WebsocketInstanceQueueJoined':
       return WebsocketInstanceQueueJoined.fromJson(
             value as Map<String, dynamic>,
@@ -2060,8 +2473,24 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'WebsocketMessage':
       return WebsocketMessage.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'WebsocketMessageError':
+      return WebsocketMessageError.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'WebsocketMessageUnknown':
       return WebsocketMessageUnknown.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WebsocketMessageUntyped':
+      return WebsocketMessageUntyped.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WebsocketModifiedImageUpdate':
+      return WebsocketModifiedImageUpdate.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'WebsocketModifiedImageUpdateEncoded':
+      return WebsocketModifiedImageUpdateEncoded.fromJson(
+            value as Map<String, dynamic>,
+          )
           as ReturnType;
     case 'WebsocketNotification':
       return WebsocketNotification.fromJson(value as Map<String, dynamic>)
@@ -2176,6 +2605,9 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'WebsocketUserUpdateEncoded':
       return WebsocketUserUpdateEncoded.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'WebsocketUserUpdateUser':
+      return WebsocketUserUpdateUser.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'World':
       return World.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'WorldFavoriteList':
@@ -2186,6 +2618,12 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'WorldPublishStatus':
       return WorldPublishStatus.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WorldRating':
+      return WorldRating.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'WorldRatingValue':
+    case 'WorldSlimInstance':
+      return WorldSlimInstance.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     default:
       RegExpMatch? match;

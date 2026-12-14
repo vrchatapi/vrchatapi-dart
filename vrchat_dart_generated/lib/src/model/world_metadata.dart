@@ -22,8 +22,8 @@ class WorldMetadata {
   @JsonKey(name: r'id', required: true, includeIfNull: false)
   final String id;
 
-  @JsonKey(name: r'metadata', required: true, includeIfNull: false)
-  final Object metadata;
+  @JsonKey(name: r'metadata', required: true, includeIfNull: true)
+  final Object? metadata;
 
   @override
   bool operator ==(Object other) =>
@@ -31,7 +31,7 @@ class WorldMetadata {
       other is WorldMetadata && other.id == id && other.metadata == metadata;
 
   @override
-  int get hashCode => id.hashCode + metadata.hashCode;
+  int get hashCode => id.hashCode + (metadata == null ? 0 : metadata.hashCode);
 
   factory WorldMetadata.fromJson(Map<String, dynamic> json) =>
       _$WorldMetadataFromJson(json);

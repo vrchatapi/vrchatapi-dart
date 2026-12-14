@@ -15,13 +15,13 @@ InfoPushDataPromotionNotification _$InfoPushDataPromotionNotificationFromJson(
 ) {
   $checkKeys(
     json,
-    requiredKeys: const ['body', 'command', 'imageUrl', 'parameter', 'title'],
+    requiredKeys: const ['body', 'command', 'imageUrl', 'title'],
   );
   final val = InfoPushDataPromotionNotification(
     body: $checkedConvert('body', (v) => v as String),
     command: $checkedConvert('command', (v) => v as String),
     imageUrl: $checkedConvert('imageUrl', (v) => v as String),
-    parameter: $checkedConvert('parameter', (v) => v as String),
+    parameter: $checkedConvert('parameter', (v) => v as String?),
     title: $checkedConvert('title', (v) => v as String),
   );
   return val;
@@ -33,6 +33,6 @@ Map<String, dynamic> _$InfoPushDataPromotionNotificationToJson(
   'body': instance.body,
   'command': instance.command,
   'imageUrl': instance.imageUrl,
-  'parameter': instance.parameter,
+  'parameter': ?instance.parameter,
   'title': instance.title,
 };

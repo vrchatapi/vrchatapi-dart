@@ -12,7 +12,9 @@ import 'package:dio/dio.dart';
 import 'package:vrchat_dart_generated/src/model/api_config.dart';
 import 'package:vrchat_dart_generated/src/model/api_health.dart';
 import 'package:vrchat_dart_generated/src/model/beta.dart';
+import 'package:vrchat_dart_generated/src/model/frontend_variant.dart';
 import 'package:vrchat_dart_generated/src/model/info_push.dart';
+import 'package:vrchat_dart_generated/src/model/info_push_content.dart';
 import 'package:vrchat_dart_generated/src/model/permission.dart';
 
 class MiscellaneousApi {
@@ -246,7 +248,7 @@ class MiscellaneousApi {
   /// Returns a [Future] containing a [Response] with a [String] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<String>> getCSS({
-    String? variant = 'public',
+    FrontendVariant? variant,
     String? branch = 'main',
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -594,11 +596,12 @@ class MiscellaneousApi {
   }
 
   /// Show Information Notices
-  /// IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.  &#x60;include&#x60; is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an \&quot;any of\&quot; search.  &#x60;require&#x60; is used to limit what Information Pushes should be included in the response. This is usually used in combination with &#x60;include&#x60;, and is an \&quot;all of\&quot; search.
+  /// IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
   ///
   /// Parameters:
-  /// * [require] - Tags to include (comma-separated). All of the tags needs to be present.
-  /// * [include] - Tags to include (comma-separated). Any of the tags needs to be present.
+  /// * [require] - Filter by tags. An entry needs all of them.
+  /// * [include] - Filter by tags. An entry needs at least one of them.
+  /// * [discover]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -609,8 +612,9 @@ class MiscellaneousApi {
   /// Returns a [Future] containing a [Response] with a [List<InfoPush>] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<List<InfoPush>>> getInfoPush({
-    String? require,
-    String? include,
+    required List<String> require,
+    required List<String> include,
+    bool? discover,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -637,8 +641,9 @@ class MiscellaneousApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      if (require != null) r'require': require,
-      if (include != null) r'include': include,
+      r'require': require,
+      r'include': include,
+      if (discover != null) r'discover': discover,
     };
 
     final _response = await _dio.request<Object>(
@@ -683,6 +688,103 @@ class MiscellaneousApi {
     );
   }
 
+  /// Get Content Shelf Results
+  /// Runs the &#x60;contentSource&#x60; of a &#x60;ContentShelf&#x60; entry and returns its results. It runs the source&#39;s own &#x60;params&#x60;, including filters the account may not pass to the source&#39;s endpoint directly.
+  ///
+  /// Parameters:
+  /// * [entryId] - The ID of a `ContentShelf` entry.
+  /// * [n] - The number of results to return. Only a content source with `pagination` pages.
+  /// * [nextCursor] - The `nextCursor` of the previous page. Only a content source with `pagination` pages.
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [InfoPushContent] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<InfoPushContent>> getInfoPushContent({
+    required String entryId,
+    int? n,
+    String? nextCursor,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/infoPush/{entryId}/content'.replaceAll(
+      '{'
+      r'entryId'
+      '}',
+      entryId.toString(),
+    );
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'authCookie',
+            'keyName': 'auth',
+            'where': '',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (n != null) r'n': n,
+      if (nextCursor != null) r'nextCursor': nextCursor,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    InfoPushContent? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<InfoPushContent, InfoPushContent>(
+              rawData,
+              'InfoPushContent',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<InfoPushContent>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Download JavaScript
   /// Fetches the JavaScript code to the frontend React website.
   ///
@@ -699,7 +801,7 @@ class MiscellaneousApi {
   /// Returns a [Future] containing a [Response] with a [String] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<String>> getJavaScript({
-    String? variant = 'public',
+    FrontendVariant? variant,
     String? branch = 'main',
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,

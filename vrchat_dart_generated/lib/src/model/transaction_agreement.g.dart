@@ -51,7 +51,10 @@ TransactionAgreement _$TransactionAgreementFromJson(
     lastPayment: $checkedConvert('lastPayment', (v) => v as String),
     nextPayment: $checkedConvert('nextPayment', (v) => v as String),
     outstanding: $checkedConvert('outstanding', (v) => (v as num).toInt()),
-    period: $checkedConvert('period', (v) => v as String),
+    period: $checkedConvert(
+      'period',
+      (v) => $enumDecode(_$SubscriptionPeriodEnumMap, v),
+    ),
     recurringAmt: $checkedConvert('recurringAmt', (v) => v as num),
     startDate: $checkedConvert('startDate', (v) => v as String),
     status: $checkedConvert('status', (v) => v as String),
@@ -76,9 +79,17 @@ Map<String, dynamic> _$TransactionAgreementToJson(
   'lastPayment': instance.lastPayment,
   'nextPayment': instance.nextPayment,
   'outstanding': instance.outstanding,
-  'period': instance.period,
+  'period': _$SubscriptionPeriodEnumMap[instance.period]!,
   'recurringAmt': instance.recurringAmt,
   'startDate': instance.startDate,
   'status': instance.status,
   'timeCreated': instance.timeCreated,
+};
+
+const _$SubscriptionPeriodEnumMap = {
+  SubscriptionPeriod.day: 'day',
+  SubscriptionPeriod.hour: 'hour',
+  SubscriptionPeriod.month: 'month',
+  SubscriptionPeriod.week: 'week',
+  SubscriptionPeriod.year: 'year',
 };

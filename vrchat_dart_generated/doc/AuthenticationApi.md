@@ -9,9 +9,12 @@ All URIs are relative to *https://api.vrchat.cloud/api/1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**approveDeviceAuth**](AuthenticationApi.md#approvedeviceauth) | **POST** /auth/device/approve | Approve Device Code
 [**cancelPending2FA**](AuthenticationApi.md#cancelpending2fa) | **DELETE** /auth/twofactorauth/totp/pending | Cancel pending enabling of time-based 2FA codes
+[**checkDeviceCode**](AuthenticationApi.md#checkdevicecode) | **POST** /auth/device/status | Check Device Code
 [**checkUserExists**](AuthenticationApi.md#checkuserexists) | **GET** /auth/exists | Check User Exists
 [**confirmEmail**](AuthenticationApi.md#confirmemail) | **GET** /auth/confirmEmail | Confirm Email
+[**createDeviceCode**](AuthenticationApi.md#createdevicecode) | **POST** /auth/device/code | Create Device Code
 [**createGlobalAvatarModeration**](AuthenticationApi.md#createglobalavatarmoderation) | **POST** /auth/user/avatarmoderations | Create Global Avatar Moderation
 [**deleteGlobalAvatarModeration**](AuthenticationApi.md#deleteglobalavatarmoderation) | **DELETE** /auth/user/avatarmoderations | Delete Global Avatar Moderation
 [**deleteModerationReport**](AuthenticationApi.md#deletemoderationreport) | **DELETE** /moderationReports/{moderationReportId} | Delete Moderation Report
@@ -20,6 +23,7 @@ Method | HTTP request | Description
 [**enable2FA**](AuthenticationApi.md#enable2fa) | **POST** /auth/twofactorauth/totp/pending | Enable time-based 2FA codes
 [**getAccountStanding**](AuthenticationApi.md#getaccountstanding) | **GET** /auth/user/accountStanding | Get Account Standing
 [**getCurrentUser**](AuthenticationApi.md#getcurrentuser) | **GET** /auth/user | Login and/or Get Current User Info
+[**getDeviceAuthInfo**](AuthenticationApi.md#getdeviceauthinfo) | **GET** /auth/device/info | Get Device Code Info
 [**getGlobalAvatarModerations**](AuthenticationApi.md#getglobalavatarmoderations) | **GET** /auth/user/avatarmoderations | Get Global Avatar Moderations
 [**getInterestsAndPreferences**](AuthenticationApi.md#getinterestsandpreferences) | **GET** /auth/user/interestsAndPreferences | Get Interests and Preferences
 [**getModerationReports**](AuthenticationApi.md#getmoderationreports) | **GET** /moderationReports | Get Moderation Reports
@@ -29,6 +33,7 @@ Method | HTTP request | Description
 [**logout**](AuthenticationApi.md#logout) | **PUT** /logout | Logout
 [**registerUserAccount**](AuthenticationApi.md#registeruseraccount) | **POST** /auth/register | Register User Account
 [**resendEmailConfirmation**](AuthenticationApi.md#resendemailconfirmation) | **POST** /auth/user/resendEmail | Resend Email Confirmation
+[**resetPassword**](AuthenticationApi.md#resetpassword) | **PUT** /auth/password | Reset Password
 [**submitModerationReport**](AuthenticationApi.md#submitmoderationreport) | **POST** /moderationReports | Submit Moderation Report
 [**updateInterestsAndPreferences**](AuthenticationApi.md#updateinterestsandpreferences) | **PUT** /auth/user/interestsAndPreferences | Update Interests and Preferences
 [**verify2FA**](AuthenticationApi.md#verify2fa) | **POST** /auth/twofactorauth/totp/verify | Verify 2FA code
@@ -38,6 +43,53 @@ Method | HTTP request | Description
 [**verifyPending2FA**](AuthenticationApi.md#verifypending2fa) | **POST** /auth/twofactorauth/totp/pending/verify | Verify Pending 2FA code
 [**verifyRecoveryCode**](AuthenticationApi.md#verifyrecoverycode) | **POST** /auth/twofactorauth/otp/verify | Verify 2FA code with Recovery code
 
+
+# **approveDeviceAuth**
+> DeviceAuthApproveResponse approveDeviceAuth(deviceAuthApproveRequest)
+
+Approve Device Code
+
+Approves a device code from `createDeviceCode`, logging the device that created it in as the current user.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getAuthenticationApi();
+final DeviceAuthApproveRequest deviceAuthApproveRequest = ; // DeviceAuthApproveRequest | 
+
+try {
+    final response = api.approveDeviceAuth(deviceAuthApproveRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AuthenticationApi->approveDeviceAuth: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **deviceAuthApproveRequest** | [**DeviceAuthApproveRequest**](DeviceAuthApproveRequest.md)|  | 
+
+### Return type
+
+[**DeviceAuthApproveResponse**](DeviceAuthApproveResponse.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **cancelPending2FA**
 > Disable2FAResult cancelPending2FA()
@@ -78,6 +130,49 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **checkDeviceCode**
+> DeviceCodeStatus checkDeviceCode(checkDeviceCodeRequest)
+
+Check Device Code
+
+Returns whether a device code from `createDeviceCode` has been approved. Once it is, the response logs this device in as the user who approved it.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+
+final api = VrchatDartGenerated().getAuthenticationApi();
+final CheckDeviceCodeRequest checkDeviceCodeRequest = ; // CheckDeviceCodeRequest | 
+
+try {
+    final response = api.checkDeviceCode(checkDeviceCodeRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AuthenticationApi->checkDeviceCode: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **checkDeviceCodeRequest** | [**CheckDeviceCodeRequest**](CheckDeviceCodeRequest.md)|  | 
+
+### Return type
+
+[**DeviceCodeStatus**](DeviceCodeStatus.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -175,7 +270,50 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **createDeviceCode**
+> DeviceCode createDeviceCode()
+
+Create Device Code
+
+Creates a code that logs this device in once a logged-in user approves it with `approveDeviceAuth`. `checkDeviceCode` returns the user and sets the `auth` cookie once it is approved.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getAuthenticationApi();
+
+try {
+    final response = api.createDeviceCode();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AuthenticationApi->createDeviceCode: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**DeviceCode**](DeviceCode.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -540,6 +678,53 @@ This endpoint does not need any parameter.
 ### Authorization
 
 [authHeader](../README.md#authHeader), [twoFactorAuthCookie](../README.md#twoFactorAuthCookie), [authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getDeviceAuthInfo**
+> DeviceAuthInfo getDeviceAuthInfo(userCode)
+
+Get Device Code Info
+
+Returns where a device code was created, for the person about to approve it with `approveDeviceAuth`.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getAuthenticationApi();
+final String userCode = userCode_example; // String | The `userCode` of a device code.
+
+try {
+    final response = api.getDeviceAuthInfo(userCode);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AuthenticationApi->getDeviceAuthInfo: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **userCode** | **String**| The `userCode` of a device code. | 
+
+### Return type
+
+[**DeviceAuthInfo**](DeviceAuthInfo.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
 
 ### HTTP request headers
 
@@ -951,6 +1136,49 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **resetPassword**
+> Success resetPassword(resetPasswordRequest)
+
+Reset Password
+
+Sends a password recovery email.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+
+final api = VrchatDartGenerated().getAuthenticationApi();
+final ResetPasswordRequest resetPasswordRequest = ; // ResetPasswordRequest | 
+
+try {
+    final response = api.resetPassword(resetPasswordRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AuthenticationApi->resetPassword: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **resetPasswordRequest** | [**ResetPasswordRequest**](ResetPasswordRequest.md)|  | 
+
+### Return type
+
+[**Success**](Success.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **submitModerationReport**
 > ModerationReport submitModerationReport(submitModerationReportRequest)
 
@@ -1222,7 +1450,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

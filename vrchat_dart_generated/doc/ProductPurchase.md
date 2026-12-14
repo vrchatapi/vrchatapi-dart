@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 **listingType** | [**ProductListingType**](ProductListingType.md) |  | 
 **products** | [**List&lt;ProductPurchaseProduct&gt;**](ProductPurchaseProduct.md) |  | 
 **purchaseActive** | **bool** |  | 
-**purchaseContext** | [**ProductPurchasePurchaseContext**](ProductPurchasePurchaseContext.md) |  | 
+**purchaseContext** | [**ProductPurchaseContext**](ProductPurchaseContext.md) |  | 
 **purchaseCurrentStatus** | **String** |  | 
 **purchaseDate** | [**DateTime**](DateTime.md) |  | 
 **purchaseDuration** | **int** |  | [optional] 

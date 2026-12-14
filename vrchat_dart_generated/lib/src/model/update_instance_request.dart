@@ -16,19 +16,24 @@ part 'update_instance_request.g.dart';
 )
 class UpdateInstanceRequest {
   /// Returns a new [UpdateInstanceRequest] instance.
-  UpdateInstanceRequest({required this.calendarEntryId});
+  UpdateInstanceRequest({this.calendarEntryId, this.displayName});
 
-  @JsonKey(name: r'calendarEntryId', required: true, includeIfNull: false)
-  final String calendarEntryId;
+  @JsonKey(name: r'calendarEntryId', required: false, includeIfNull: false)
+  final String? calendarEntryId;
+
+  /// The name shown for the instance. `null` is refused; an empty string sets it to `\"\"`.
+  @JsonKey(name: r'displayName', required: false, includeIfNull: false)
+  final String? displayName;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is UpdateInstanceRequest &&
-          other.calendarEntryId == calendarEntryId;
+          other.calendarEntryId == calendarEntryId &&
+          other.displayName == displayName;
 
   @override
-  int get hashCode => calendarEntryId.hashCode;
+  int get hashCode => calendarEntryId.hashCode + displayName.hashCode;
 
   factory UpdateInstanceRequest.fromJson(Map<String, dynamic> json) =>
       _$UpdateInstanceRequestFromJson(json);

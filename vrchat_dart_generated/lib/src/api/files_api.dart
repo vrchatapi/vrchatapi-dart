@@ -19,6 +19,7 @@ import 'package:vrchat_dart_generated/src/model/create_file_request.dart';
 import 'package:vrchat_dart_generated/src/model/create_file_version_request.dart';
 import 'package:vrchat_dart_generated/src/model/file.dart';
 import 'package:vrchat_dart_generated/src/model/file_analysis.dart';
+import 'package:vrchat_dart_generated/src/model/file_data_type.dart';
 import 'package:vrchat_dart_generated/src/model/file_upload_url.dart';
 import 'package:vrchat_dart_generated/src/model/file_version_upload_status.dart';
 import 'package:vrchat_dart_generated/src/model/finish_file_data_upload_request.dart';
@@ -514,7 +515,7 @@ class FilesApi {
   Future<Response<File>> finishFileDataUpload({
     required String fileId,
     required int versionId,
-    required String fileType,
+    required FileDataType fileType,
     FinishFileDataUploadRequest? finishFileDataUploadRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1181,7 +1182,7 @@ class FilesApi {
   Future<Response<FileVersionUploadStatus>> getFileDataUploadStatus({
     required String fileId,
     required int versionId,
-    required String fileType,
+    required FileDataType fileType,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1479,7 +1480,7 @@ class FilesApi {
   Future<Response<FileUploadURL>> startFileDataUpload({
     required String fileId,
     required int versionId,
-    required String fileType,
+    required FileDataType fileType,
     @Deprecated('partNumber is deprecated') int? partNumber,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,

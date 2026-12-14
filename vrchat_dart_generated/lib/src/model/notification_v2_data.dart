@@ -17,6 +17,14 @@ part 'notification_v2_data.g.dart';
 class NotificationV2Data {
   /// Returns a new [NotificationV2Data] instance.
   NotificationV2Data({
+    this.announcementTitle,
+
+    this.groupId,
+
+    this.groupName,
+
+    this.managerUserDisplayName,
+
     this.badgeDescription,
 
     this.badgeId,
@@ -31,16 +39,26 @@ class NotificationV2Data {
 
     this.title,
 
-    this.announcementTitle,
-
-    this.groupId,
-
-    this.groupName,
-
     this.transferTargetDisplayName,
 
     this.ownerUserDisplayName,
   });
+
+  @JsonKey(name: r'announcementTitle', required: false, includeIfNull: false)
+  final String? announcementTitle;
+
+  @JsonKey(name: r'groupId', required: false, includeIfNull: false)
+  final String? groupId;
+
+  @JsonKey(name: r'groupName', required: false, includeIfNull: false)
+  final String? groupName;
+
+  @JsonKey(
+    name: r'managerUserDisplayName',
+    required: false,
+    includeIfNull: false,
+  )
+  final String? managerUserDisplayName;
 
   @JsonKey(name: r'badgeDescription', required: false, includeIfNull: false)
   final String? badgeDescription;
@@ -67,15 +85,6 @@ class NotificationV2Data {
   @JsonKey(name: r'title', required: false, includeIfNull: false)
   final String? title;
 
-  @JsonKey(name: r'announcementTitle', required: false, includeIfNull: false)
-  final String? announcementTitle;
-
-  @JsonKey(name: r'groupId', required: false, includeIfNull: false)
-  final String? groupId;
-
-  @JsonKey(name: r'groupName', required: false, includeIfNull: false)
-  final String? groupName;
-
   @JsonKey(
     name: r'transferTargetDisplayName',
     required: false,
@@ -90,6 +99,10 @@ class NotificationV2Data {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is NotificationV2Data &&
+          other.announcementTitle == announcementTitle &&
+          other.groupId == groupId &&
+          other.groupName == groupName &&
+          other.managerUserDisplayName == managerUserDisplayName &&
           other.badgeDescription == badgeDescription &&
           other.badgeId == badgeId &&
           other.badgeName == badgeName &&
@@ -97,14 +110,15 @@ class NotificationV2Data {
           other.ownerId == ownerId &&
           other.ownerName == ownerName &&
           other.title == title &&
-          other.announcementTitle == announcementTitle &&
-          other.groupId == groupId &&
-          other.groupName == groupName &&
           other.transferTargetDisplayName == transferTargetDisplayName &&
           other.ownerUserDisplayName == ownerUserDisplayName;
 
   @override
   int get hashCode =>
+      announcementTitle.hashCode +
+      groupId.hashCode +
+      groupName.hashCode +
+      managerUserDisplayName.hashCode +
       badgeDescription.hashCode +
       badgeId.hashCode +
       badgeName.hashCode +
@@ -112,9 +126,6 @@ class NotificationV2Data {
       ownerId.hashCode +
       ownerName.hashCode +
       title.hashCode +
-      announcementTitle.hashCode +
-      groupId.hashCode +
-      groupName.hashCode +
       transferTargetDisplayName.hashCode +
       ownerUserDisplayName.hashCode;
 

@@ -20,6 +20,8 @@ class WebsocketNotificationDetailRequestInvite {
   WebsocketNotificationDetailRequestInvite({
     required this.createdAt,
 
+    required this.displayCategory,
+
     required this.id,
 
     required this.message,
@@ -39,6 +41,9 @@ class WebsocketNotificationDetailRequestInvite {
 
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
   final DateTime createdAt;
+
+  @JsonKey(name: r'displayCategory', required: true, includeIfNull: false)
+  final String displayCategory;
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
   final String id;
@@ -73,6 +78,7 @@ class WebsocketNotificationDetailRequestInvite {
       identical(this, other) ||
       other is WebsocketNotificationDetailRequestInvite &&
           other.createdAt == createdAt &&
+          other.displayCategory == displayCategory &&
           other.id == id &&
           other.message == message &&
           other.receiverUserId == receiverUserId &&
@@ -85,6 +91,7 @@ class WebsocketNotificationDetailRequestInvite {
   @override
   int get hashCode =>
       createdAt.hashCode +
+      displayCategory.hashCode +
       id.hashCode +
       message.hashCode +
       receiverUserId.hashCode +

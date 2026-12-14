@@ -29,10 +29,7 @@ WebsocketContentRefresh _$WebsocketContentRefreshFromJson(
     contentType: $checkedConvert('contentType', (v) => v as String),
     fileId: $checkedConvert('fileId', (v) => v as String),
     itemId: $checkedConvert('itemId', (v) => v as String),
-    itemType: $checkedConvert(
-      'itemType',
-      (v) => $enumDecode(_$InventoryItemTypeEnumMap, v),
-    ),
+    itemType: $checkedConvert('itemType', (v) => v as String? ?? 'bundle'),
   );
   return val;
 });
@@ -45,7 +42,7 @@ Map<String, dynamic> _$WebsocketContentRefreshToJson(
   'contentType': instance.contentType,
   'fileId': instance.fileId,
   'itemId': instance.itemId,
-  'itemType': _$InventoryItemTypeEnumMap[instance.itemType]!,
+  'itemType': instance.itemType,
 };
 
 const _$WebsocketContentRefreshActionTypeEnumMap = {
@@ -53,17 +50,4 @@ const _$WebsocketContentRefreshActionTypeEnumMap = {
   WebsocketContentRefreshActionType.created: 'created',
   WebsocketContentRefreshActionType.delete: 'delete',
   WebsocketContentRefreshActionType.deleted: 'deleted',
-};
-
-const _$InventoryItemTypeEnumMap = {
-  InventoryItemType.bundle: 'bundle',
-  InventoryItemType.droneskin: 'droneskin',
-  InventoryItemType.emoji: 'emoji',
-  InventoryItemType.iconFrame: 'iconFrame',
-  InventoryItemType.nameplateEffect: 'nameplateEffect',
-  InventoryItemType.portalskin: 'portalskin',
-  InventoryItemType.profileEffect: 'profileEffect',
-  InventoryItemType.prop: 'prop',
-  InventoryItemType.sticker: 'sticker',
-  InventoryItemType.warpeffect: 'warpeffect',
 };

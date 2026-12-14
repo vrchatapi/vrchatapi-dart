@@ -14,11 +14,13 @@ Response _$ResponseFromJson(Map<String, dynamic> json) =>
       final val = Response(
         message: $checkedConvert('message', (v) => v as String?),
         statusCode: $checkedConvert('status_code', (v) => (v as num).toInt()),
+        wafCode: $checkedConvert('waf_code', (v) => (v as num?)?.toInt()),
       );
       return val;
-    }, fieldKeyMap: const {'statusCode': 'status_code'});
+    }, fieldKeyMap: const {'statusCode': 'status_code', 'wafCode': 'waf_code'});
 
 Map<String, dynamic> _$ResponseToJson(Response instance) => <String, dynamic>{
   'message': ?instance.message,
   'status_code': instance.statusCode,
+  'waf_code': ?instance.wafCode,
 };

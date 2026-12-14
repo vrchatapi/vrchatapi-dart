@@ -9,12 +9,19 @@ import 'dart:convert';
 import 'package:vrchat_dart_generated/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:vrchat_dart_generated/src/model/create_instance_announcement_request.dart';
 import 'package:vrchat_dart_generated/src/model/create_instance_request.dart';
 import 'package:vrchat_dart_generated/src/model/create_instance_request_region.dart';
 import 'package:vrchat_dart_generated/src/model/instance.dart';
 import 'package:vrchat_dart_generated/src/model/instance_category.dart';
+import 'package:vrchat_dart_generated/src/model/instance_count.dart';
 import 'package:vrchat_dart_generated/src/model/instance_discovery.dart';
+import 'package:vrchat_dart_generated/src/model/instance_discovery_boost.dart';
+import 'package:vrchat_dart_generated/src/model/instance_discovery_capacity_limit.dart';
+import 'package:vrchat_dart_generated/src/model/instance_discovery_mode.dart';
 import 'package:vrchat_dart_generated/src/model/instance_discovery_platform.dart';
+import 'package:vrchat_dart_generated/src/model/instance_discovery_world_pool.dart';
+import 'package:vrchat_dart_generated/src/model/instance_options.dart';
 import 'package:vrchat_dart_generated/src/model/instance_short_name_response.dart';
 import 'package:vrchat_dart_generated/src/model/instance_vibe.dart';
 import 'package:vrchat_dart_generated/src/model/update_instance_request.dart';
@@ -227,6 +234,116 @@ class InstancesApi {
     );
   }
 
+  /// Create Instance Announcement
+  /// Sends an announcement to a group instance. The caller must be present in the instance.
+  ///
+  /// Parameters:
+  /// * [worldId] - Must be a valid world ID.
+  /// * [instanceId] - Must be a valid instance ID.
+  /// * [createInstanceAnnouncementRequest]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> createInstanceAnnouncement({
+    required String worldId,
+    required String instanceId,
+    required CreateInstanceAnnouncementRequest
+    createInstanceAnnouncementRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/instances/{worldId}:{instanceId}/announce'
+        .replaceAll(
+          '{'
+          r'worldId'
+          '}',
+          worldId.toString(),
+        )
+        .replaceAll(
+          '{'
+          r'instanceId'
+          '}',
+          instanceId.toString(),
+        );
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'authCookie',
+            'keyName': 'auth',
+            'where': '',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(createInstanceAnnouncementRequest);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(_dio.options, _path),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Discover Instances
   /// Returns instances to discover, in an order that changes between requests.
   ///
@@ -238,6 +355,16 @@ class InstancesApi {
   /// * [groupId] - Return only instances of these groups.
   /// * [vibe]
   /// * [category]
+  /// * [anyWorldTag] - Not every account may use it; the others are answered 403.
+  /// * [boost] - Only `GET /infoPush/{entryId}/content` accepts it; this route answers 400 to any value.
+  /// * [capacityLimit] - Not every account may use it; the others are answered 403.
+  /// * [groupHosted]
+  /// * [maxOccupants]
+  /// * [minOccupants]
+  /// * [minSpotsLeft] - Not every account may use it; the others are answered 403.
+  /// * [mode]
+  /// * [notWorldTag] - Not every account may use it; the others are answered 403.
+  /// * [worldPool]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -255,6 +382,16 @@ class InstancesApi {
     List<String>? groupId,
     List<String>? vibe,
     String? category,
+    List<String>? anyWorldTag,
+    List<InstanceDiscoveryBoost>? boost,
+    InstanceDiscoveryCapacityLimit? capacityLimit,
+    bool? groupHosted,
+    int? maxOccupants,
+    int? minOccupants,
+    int? minSpotsLeft,
+    InstanceDiscoveryMode? mode,
+    List<String>? notWorldTag,
+    InstanceDiscoveryWorldPool? worldPool,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -288,6 +425,16 @@ class InstancesApi {
       if (groupId != null) r'groupId': groupId,
       if (vibe != null) r'vibe': vibe,
       if (category != null) r'category': category,
+      if (anyWorldTag != null) r'anyWorldTag': anyWorldTag,
+      if (boost != null) r'boost': boost,
+      if (capacityLimit != null) r'capacityLimit': capacityLimit,
+      if (groupHosted != null) r'groupHosted': groupHosted,
+      if (maxOccupants != null) r'maxOccupants': maxOccupants,
+      if (minOccupants != null) r'minOccupants': minOccupants,
+      if (minSpotsLeft != null) r'minSpotsLeft': minSpotsLeft,
+      if (mode != null) r'mode': mode,
+      if (notWorldTag != null) r'notWorldTag': notWorldTag,
+      if (worldPool != null) r'worldPool': worldPool,
     };
 
     final _response = await _dio.request<Object>(
@@ -674,6 +821,166 @@ class InstancesApi {
     }
 
     return Response<List<InstanceCategory>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Get Instance Count
+  /// Returns instance and event counts as of &#x60;asOf&#x60;.
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [InstanceCount] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<InstanceCount>> getInstanceCount({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/instances/count';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'authCookie',
+            'keyName': 'auth',
+            'where': '',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    InstanceCount? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<InstanceCount, InstanceCount>(
+              rawData,
+              'InstanceCount',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<InstanceCount>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Get Instance Options
+  /// Returns the categories an instance can be listed under and the vibes it can be tagged with, in one response.
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [InstanceOptions] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<InstanceOptions>> getInstanceOptions({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/instanceOptions';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'authCookie',
+            'keyName': 'auth',
+            'where': '',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    InstanceOptions? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<InstanceOptions, InstanceOptions>(
+              rawData,
+              'InstanceOptions',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<InstanceOptions>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

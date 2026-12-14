@@ -8,13 +8,13 @@ part of 'api_config_access_logs_urls.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-APIConfigAccessLogsUrls _$APIConfigAccessLogsUrlsFromJson(
+APIConfigAccessLogsURLs _$APIConfigAccessLogsURLsFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate(
-  'APIConfigAccessLogsUrls',
+  'APIConfigAccessLogsURLs',
   json,
   ($checkedConvert) {
-    final val = APIConfigAccessLogsUrls(
+    final val = APIConfigAccessLogsURLs(
       default_: $checkedConvert('Default', (v) => v as String?),
       pico: $checkedConvert('Pico', (v) => v as String?),
       quest: $checkedConvert('Quest', (v) => v as String?),
@@ -30,8 +30,8 @@ APIConfigAccessLogsUrls _$APIConfigAccessLogsUrlsFromJson(
   },
 );
 
-Map<String, dynamic> _$APIConfigAccessLogsUrlsToJson(
-  APIConfigAccessLogsUrls instance,
+Map<String, dynamic> _$APIConfigAccessLogsURLsToJson(
+  APIConfigAccessLogsURLs instance,
 ) => <String, dynamic>{
   'Default': ?instance.default_,
   'Pico': ?instance.pico,

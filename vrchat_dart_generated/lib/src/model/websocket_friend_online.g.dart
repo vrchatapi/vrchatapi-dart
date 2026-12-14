@@ -13,12 +13,22 @@ WebsocketFriendOnline _$WebsocketFriendOnlineFromJson(
 ) => $checkedCreate('WebsocketFriendOnline', json, ($checkedConvert) {
   $checkKeys(
     json,
-    requiredKeys: const ['canRequestInvite', 'location', 'platform', 'userId'],
+    requiredKeys: const [
+      'canRequestInvite',
+      'location',
+      'platform',
+      'user',
+      'userId',
+    ],
   );
   final val = WebsocketFriendOnline(
     canRequestInvite: $checkedConvert('canRequestInvite', (v) => v as bool),
     location: $checkedConvert('location', (v) => v as String),
     platform: $checkedConvert('platform', (v) => v as String),
+    user: $checkedConvert(
+      'user',
+      (v) => User.fromJson(v as Map<String, dynamic>),
+    ),
     userId: $checkedConvert('userId', (v) => v as String),
   );
   return val;
@@ -30,5 +40,6 @@ Map<String, dynamic> _$WebsocketFriendOnlineToJson(
   'canRequestInvite': instance.canRequestInvite,
   'location': instance.location,
   'platform': instance.platform,
+  'user': instance.user.toJson(),
   'userId': instance.userId,
 };

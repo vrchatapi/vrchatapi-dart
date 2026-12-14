@@ -24,7 +24,7 @@ class NotificationV2DetailsBoop {
     required this.inventoryItemId,
   });
 
-  /// Either a FileID or a string constant for default emojis
+  /// A default emoji, or the FileID of an uploaded one.
   @JsonKey(name: r'emojiId', required: true, includeIfNull: false)
   final String emojiId;
 

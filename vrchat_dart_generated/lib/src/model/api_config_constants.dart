@@ -28,13 +28,13 @@ class APIConfigConstants {
   });
 
   @JsonKey(name: r'GROUPS', required: true, includeIfNull: false)
-  final APIConfigConstantsGROUPS groups;
+  final APIConfigConstantsGroups groups;
 
   @JsonKey(name: r'INSTANCE', required: true, includeIfNull: false)
-  final APIConfigConstantsINSTANCE instance;
+  final APIConfigConstantsInstance instance;
 
   @JsonKey(name: r'LANGUAGE', required: true, includeIfNull: false)
-  final APIConfigConstantsLANGUAGE language;
+  final APIConfigConstantsLanguage language;
 
   @override
   bool operator ==(Object other) =>

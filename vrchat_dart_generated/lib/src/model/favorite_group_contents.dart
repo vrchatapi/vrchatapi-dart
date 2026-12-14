@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:vrchat_dart_generated/src/model/favorite_group_contents_entry.dart';
+import 'package:vrchat_dart_generated/src/model/favorite_group_contents_item.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -20,7 +20,7 @@ class FavoriteGroupContents {
   FavoriteGroupContents({required this.favorites, required this.totalCount});
 
   @JsonKey(name: r'favorites', required: true, includeIfNull: false)
-  final List<FavoriteGroupContentsEntry> favorites;
+  final List<FavoriteGroupContentsItem> favorites;
 
   @JsonKey(name: r'totalCount', required: true, includeIfNull: false)
   final int totalCount;

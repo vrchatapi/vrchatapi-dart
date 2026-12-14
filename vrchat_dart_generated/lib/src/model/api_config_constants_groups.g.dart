@@ -8,13 +8,13 @@ part of 'api_config_constants_groups.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-APIConfigConstantsGROUPS _$APIConfigConstantsGROUPSFromJson(
+APIConfigConstantsGroups _$APIConfigConstantsGroupsFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate(
-  'APIConfigConstantsGROUPS',
+  'APIConfigConstantsGroups',
   json,
   ($checkedConvert) {
-    final val = APIConfigConstantsGROUPS(
+    final val = APIConfigConstantsGroups(
       capacity: $checkedConvert(
         'CAPACITY',
         (v) => (v as num?)?.toInt() ?? 100000,
@@ -63,8 +63,8 @@ APIConfigConstantsGROUPS _$APIConfigConstantsGROUPSFromJson(
   },
 );
 
-Map<String, dynamic> _$APIConfigConstantsGROUPSToJson(
-  APIConfigConstantsGROUPS instance,
+Map<String, dynamic> _$APIConfigConstantsGroupsToJson(
+  APIConfigConstantsGroups instance,
 ) => <String, dynamic>{
   'CAPACITY': ?instance.capacity,
   'GROUP_TRANSFER_REQUIREMENTS': ?instance.groupTransferRequirements,

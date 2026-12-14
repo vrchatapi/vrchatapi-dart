@@ -10,6 +10,7 @@ import 'package:vrchat_dart_generated/src/model/limited_user_instance.dart';
 import 'package:vrchat_dart_generated/src/model/instance_region.dart';
 import 'package:vrchat_dart_generated/src/model/group_access_type.dart';
 import 'package:vrchat_dart_generated/src/model/world.dart';
+import 'package:vrchat_dart_generated/src/model/instance_hype_train.dart';
 import 'package:vrchat_dart_generated/src/model/region.dart';
 
 import 'package:json_annotation/json_annotation.dart';
@@ -25,6 +26,8 @@ part 'instance.g.dart';
 class Instance {
   /// Returns a new [Instance] instance.
   Instance({
+    required this.accessType,
+
     this.active = true,
 
     this.ageGate,
@@ -70,6 +73,8 @@ class Instance {
     this.hasCapacityForYou,
 
     this.hidden,
+
+    this.hypeTrain,
 
     required this.id,
 
@@ -138,6 +143,10 @@ class Instance {
     required this.worldId,
   });
 
+  /// `type`, `groupAccessType` and `canRequestInvite` folded into one value.  | `type` | `groupAccessType` | `canRequestInvite` | `accessType` | | --- | --- | --- | --- | | `public` | | | `public` | | `friends` | | | `friends` | | `hidden` | | | `friendsPlus` | | `private` | | `false` | `invite` | | `private` | | `true` | `invitePlus` | | `group` | `public` | | `groupPublic` | | `group` | `plus` | | `groupPlus` | | `group` | `members` | | `group` |
+  @JsonKey(name: r'accessType', required: true, includeIfNull: false)
+  final String accessType;
+
   @JsonKey(name: r'active', required: false, includeIfNull: false)
   final bool? active;
 
@@ -168,8 +177,9 @@ class Instance {
   @JsonKey(name: r'contentSettings', required: false, includeIfNull: false)
   final InstanceContentSettings? contentSettings;
 
+  /// The `languages` the instance was created with.
   @JsonKey(name: r'creationLanguages', required: false, includeIfNull: false)
-  final List<Object>? creationLanguages;
+  final List<String>? creationLanguages;
 
   /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
   @JsonKey(name: r'creatorId', required: false, includeIfNull: false)
@@ -183,7 +193,7 @@ class Instance {
     required: false,
     includeIfNull: false,
   )
-  final List<Object>? disabledPropAbilities;
+  final List<String>? disabledPropAbilities;
 
   @JsonKey(name: r'displayName', required: false, includeIfNull: false)
   final String? displayName;
@@ -191,6 +201,7 @@ class Instance {
   @JsonKey(name: r'displayVibeId', required: false, includeIfNull: false)
   final String? displayVibeId;
 
+  /// A BCP-47 language tag.
   @JsonKey(name: r'dominantLanguage', required: false, includeIfNull: false)
   final String? dominantLanguage;
 
@@ -216,6 +227,9 @@ class Instance {
   /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
   @JsonKey(name: r'hidden', required: false, includeIfNull: false)
   final String? hidden;
+
+  @JsonKey(name: r'hypeTrain', required: false, includeIfNull: false)
+  final InstanceHypeTrain? hypeTrain;
 
   /// InstanceID can be \"offline\" on User profiles if you are not friends with that user and \"private\" if you are friends and user is in private instance.
   @JsonKey(name: r'id', required: true, includeIfNull: false)
@@ -345,6 +359,7 @@ class Instance {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is Instance &&
+          other.accessType == accessType &&
           other.active == active &&
           other.ageGate == ageGate &&
           other.calendarEntryId == calendarEntryId &&
@@ -368,6 +383,7 @@ class Instance {
           other.hardClose == hardClose &&
           other.hasCapacityForYou == hasCapacityForYou &&
           other.hidden == hidden &&
+          other.hypeTrain == hypeTrain &&
           other.id == id &&
           other.instanceId == instanceId &&
           other.instancePersistenceEnabled == instancePersistenceEnabled &&
@@ -404,6 +420,7 @@ class Instance {
 
   @override
   int get hashCode =>
+      accessType.hashCode +
       active.hashCode +
       (ageGate == null ? 0 : ageGate.hashCode) +
       (calendarEntryId == null ? 0 : calendarEntryId.hashCode) +
@@ -427,6 +444,7 @@ class Instance {
       (hardClose == null ? 0 : hardClose.hashCode) +
       hasCapacityForYou.hashCode +
       hidden.hashCode +
+      hypeTrain.hashCode +
       id.hashCode +
       instanceId.hashCode +
       (instancePersistenceEnabled == null

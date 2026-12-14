@@ -17,7 +17,7 @@ NotificationV2 _$NotificationV2FromJson(
       'canDelete',
       'category',
       'createdAt',
-      'data',
+      'displayCategory',
       'expiresAt',
       'expiryAfterSeen',
       'id',
@@ -37,25 +37,23 @@ NotificationV2 _$NotificationV2FromJson(
       'senderUsername',
       'title',
       'titleKey',
-      'type',
       'updatedAt',
       'version',
+      'data',
+      'type',
     ],
   );
   final val = NotificationV2(
     canDelete: $checkedConvert('canDelete', (v) => v as bool),
     category: $checkedConvert('category', (v) => v as String),
     createdAt: $checkedConvert('createdAt', (v) => DateTime.parse(v as String)),
-    data: $checkedConvert(
-      'data',
-      (v) => NotificationV2Data.fromJson(v as Map<String, dynamic>),
-    ),
     details: $checkedConvert(
       'details',
       (v) => v == null
           ? null
           : NotificationV2DetailsBoop.fromJson(v as Map<String, dynamic>),
     ),
+    displayCategory: $checkedConvert('displayCategory', (v) => v as String),
     displayData: $checkedConvert('displayData', (v) => v),
     expiresAt: $checkedConvert('expiresAt', (v) => DateTime.parse(v as String)),
     expiryAfterSeen: $checkedConvert(
@@ -90,12 +88,13 @@ NotificationV2 _$NotificationV2FromJson(
     senderUsername: $checkedConvert('senderUsername', (v) => v as String?),
     title: $checkedConvert('title', (v) => v as String),
     titleKey: $checkedConvert('titleKey', (v) => v as String?),
-    type: $checkedConvert(
-      'type',
-      (v) => $enumDecode(_$NotificationV2TypeEnumMap, v),
-    ),
     updatedAt: $checkedConvert('updatedAt', (v) => DateTime.parse(v as String)),
     version: $checkedConvert('version', (v) => (v as num?)?.toInt() ?? 2),
+    data: $checkedConvert(
+      'data',
+      (v) => NotificationV2Data.fromJson(v as Map<String, dynamic>),
+    ),
+    type: $checkedConvert('type', (v) => v as String),
   );
   return val;
 });
@@ -105,8 +104,8 @@ Map<String, dynamic> _$NotificationV2ToJson(NotificationV2 instance) =>
       'canDelete': instance.canDelete,
       'category': instance.category,
       'createdAt': instance.createdAt.toIso8601String(),
-      'data': instance.data.toJson(),
       'details': ?instance.details?.toJson(),
+      'displayCategory': instance.displayCategory,
       'displayData': ?instance.displayData,
       'expiresAt': instance.expiresAt.toIso8601String(),
       'expiryAfterSeen': instance.expiryAfterSeen,
@@ -128,37 +127,8 @@ Map<String, dynamic> _$NotificationV2ToJson(NotificationV2 instance) =>
       'senderUsername': instance.senderUsername,
       'title': instance.title,
       'titleKey': instance.titleKey,
-      'type': _$NotificationV2TypeEnumMap[instance.type]!,
       'updatedAt': instance.updatedAt.toIso8601String(),
       'version': instance.version,
+      'data': instance.data.toJson(),
+      'type': instance.type,
     };
-
-const _$NotificationV2TypeEnumMap = {
-  NotificationV2Type.avatarreviewPeriodFailure: 'avatarreview.failure',
-  NotificationV2Type.avatarreviewPeriodSuccess: 'avatarreview.success',
-  NotificationV2Type.badgePeriodEarned: 'badge.earned',
-  NotificationV2Type.boop: 'boop',
-  NotificationV2Type.economyPeriodAlert: 'economy.alert',
-  NotificationV2Type.economyPeriodReceivedPeriodGift: 'economy.received.gift',
-  NotificationV2Type.eventPeriodAnnouncement: 'event.announcement',
-  NotificationV2Type.groupPeriodAnnouncement: 'group.announcement',
-  NotificationV2Type.groupPeriodEventPeriodCreated: 'group.event.created',
-  NotificationV2Type.groupPeriodEventPeriodStarting: 'group.event.starting',
-  NotificationV2Type.groupPeriodInformative: 'group.informative',
-  NotificationV2Type.groupPeriodInvite: 'group.invite',
-  NotificationV2Type.groupPeriodJoinRequest: 'group.joinRequest',
-  NotificationV2Type.groupPeriodPost: 'group.post',
-  NotificationV2Type.groupPeriodTransfer: 'group.transfer',
-  NotificationV2Type.invitePeriodInstancePeriodContentGated:
-      'invite.instance.contentGated',
-  NotificationV2Type.moderationPeriodContentrestriction:
-      'moderation.contentrestriction',
-  NotificationV2Type.moderationPeriodNotice: 'moderation.notice',
-  NotificationV2Type.moderationPeriodReportPeriodClosed:
-      'moderation.report.closed',
-  NotificationV2Type.moderationPeriodWarningPeriodGroup:
-      'moderation.warning.group',
-  NotificationV2Type.promoPeriodRedeem: 'promo.redeem',
-  NotificationV2Type.textPeriodAdventure: 'text.adventure',
-  NotificationV2Type.vrcplusPeriodGift: 'vrcplus.gift',
-};

@@ -26,10 +26,7 @@ UpdateProfileRequest _$UpdateProfileRequestFromJson(
     ),
     backgroundType: $checkedConvert(
       'backgroundType',
-      (v) => $enumDecodeNullable(
-        _$UpdateProfileRequestBackgroundTypeEnumEnumMap,
-        v,
-      ),
+      (v) => $enumDecodeNullable(_$ProfileBackgroundTypeEnumMap, v),
     ),
     bannerColor: $checkedConvert('bannerColor', (v) => v as String?),
     bannerCustomUrl: $checkedConvert('bannerCustomUrl', (v) => v as String?),
@@ -61,8 +58,7 @@ Map<String, dynamic> _$UpdateProfileRequestToJson(
   'backgroundGradientBottom': ?instance.backgroundGradientBottom,
   'backgroundGradientTop': ?instance.backgroundGradientTop,
   'backgroundTextureId': ?instance.backgroundTextureId,
-  'backgroundType':
-      ?_$UpdateProfileRequestBackgroundTypeEnumEnumMap[instance.backgroundType],
+  'backgroundType': ?_$ProfileBackgroundTypeEnumMap[instance.backgroundType],
   'bannerColor': ?instance.bannerColor,
   'bannerCustomUrl': ?instance.bannerCustomUrl,
   'bannerType': ?_$BannerTypeEnumMap[instance.bannerType],
@@ -76,11 +72,11 @@ Map<String, dynamic> _$UpdateProfileRequestToJson(
   'userIcon': ?instance.userIcon,
 };
 
-const _$UpdateProfileRequestBackgroundTypeEnumEnumMap = {
-  UpdateProfileRequestBackgroundTypeEnum.default_: 'default',
-  UpdateProfileRequestBackgroundTypeEnum.gradient: 'gradient',
-  UpdateProfileRequestBackgroundTypeEnum.inventory: 'inventory',
-  UpdateProfileRequestBackgroundTypeEnum.texture: 'texture',
+const _$ProfileBackgroundTypeEnumMap = {
+  ProfileBackgroundType.default_: 'default',
+  ProfileBackgroundType.gradient: 'gradient',
+  ProfileBackgroundType.inventory: 'inventory',
+  ProfileBackgroundType.texture: 'texture',
 };
 
 const _$BannerTypeEnumMap = {

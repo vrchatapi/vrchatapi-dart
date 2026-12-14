@@ -33,7 +33,10 @@ PublicProfile _$PublicProfileFromJson(
       'backgroundTextureId',
       (v) => v as String?,
     ),
-    backgroundType: $checkedConvert('backgroundType', (v) => v as String?),
+    backgroundType: $checkedConvert(
+      'backgroundType',
+      (v) => $enumDecodeNullable(_$ProfileBackgroundTypeEnumMap, v),
+    ),
     badges: $checkedConvert(
       'badges',
       (v) => (v as List<dynamic>?)
@@ -154,7 +157,7 @@ Map<String, dynamic> _$PublicProfileToJson(
   'backgroundGradientTop': ?instance.backgroundGradientTop,
   'backgroundTemplateId': ?instance.backgroundTemplateId,
   'backgroundTextureId': ?instance.backgroundTextureId,
-  'backgroundType': ?instance.backgroundType,
+  'backgroundType': ?_$ProfileBackgroundTypeEnumMap[instance.backgroundType],
   'badges': ?instance.badges?.map((e) => e.toJson()).toList(),
   'bannerColor': ?instance.bannerColor,
   'bannerCustomUrl': ?instance.bannerCustomUrl,
@@ -200,7 +203,13 @@ Map<String, dynamic> _$PublicProfileToJson(
 const _$AgeVerificationStatusEnumMap = {
   AgeVerificationStatus.plus18: '18+',
   AgeVerificationStatus.hidden: 'hidden',
-  AgeVerificationStatus.verified: 'verified',
+};
+
+const _$ProfileBackgroundTypeEnumMap = {
+  ProfileBackgroundType.default_: 'default',
+  ProfileBackgroundType.gradient: 'gradient',
+  ProfileBackgroundType.inventory: 'inventory',
+  ProfileBackgroundType.texture: 'texture',
 };
 
 const _$BannerTypeEnumMap = {

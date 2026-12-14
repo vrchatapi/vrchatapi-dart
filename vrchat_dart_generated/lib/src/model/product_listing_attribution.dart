@@ -44,7 +44,9 @@ class ProductListingAttribution {
 
   @override
   int get hashCode =>
-      collaborationId.hashCode + creator.hashCode + publisher.hashCode;
+      (collaborationId == null ? 0 : collaborationId.hashCode) +
+      creator.hashCode +
+      publisher.hashCode;
 
   factory ProductListingAttribution.fromJson(Map<String, dynamic> json) =>
       _$ProductListingAttributionFromJson(json);

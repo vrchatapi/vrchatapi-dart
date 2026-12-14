@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**deleteOwnInventoryItem**](InventoryApi.md#deleteowninventoryitem) | **DELETE** /inventory/{inventoryItemId} | Delete Own Inventory Item
 [**equipOwnInventoryItem**](InventoryApi.md#equipowninventoryitem) | **PUT** /inventory/{inventoryItemId}/equip | Equip Own Inventory Item
 [**getCosmetics**](InventoryApi.md#getcosmetics) | **GET** /cosmetics/index/{itemType} | List Cosmetics
+[**getGlobalInventory**](InventoryApi.md#getglobalinventory) | **GET** /inventory/global | Get Global Inventory
 [**getInventory**](InventoryApi.md#getinventory) | **GET** /inventory | Get Inventory
 [**getInventoryCollections**](InventoryApi.md#getinventorycollections) | **GET** /inventory/collections | List Inventory Collections
 [**getInventoryDrops**](InventoryApi.md#getinventorydrops) | **GET** /inventory/drops | List Inventory Drops
@@ -187,7 +188,7 @@ import 'package:vrchat_dart_generated/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
 
 final api = VrchatDartGenerated().getInventoryApi();
-final String itemType = itemType_example; // String | The kind of cosmetic to list.
+final CosmeticItemType itemType = ; // CosmeticItemType | The kind of cosmetic to list.
 
 try {
     final response = api.getCosmetics(itemType);
@@ -201,11 +202,54 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **itemType** | **String**| The kind of cosmetic to list. | 
+ **itemType** | [**CosmeticItemType**](.md)| The kind of cosmetic to list. | 
 
 ### Return type
 
 [**List&lt;InventoryTemplate&gt;**](InventoryTemplate.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getGlobalInventory**
+> List<GlobalInventoryItem> getGlobalInventory()
+
+Get Global Inventory
+
+Returns the inventory items flagged `global`.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getInventoryApi();
+
+try {
+    final response = api.getGlobalInventory();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling InventoryApi->getGlobalInventory: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**List&lt;GlobalInventoryItem&gt;**](GlobalInventoryItem.md)
 
 ### Authorization
 
@@ -237,12 +281,12 @@ final api = VrchatDartGenerated().getInventoryApi();
 final int n = 56; // int | The number of objects to return.
 final int offset = 56; // int | A zero-based offset from the default object sorting from where search results start.
 final String holderId = holderId_example; // String | The UserID of the owner of the inventory; defaults to the currently authenticated user.
-final InventoryEquipSlot equipSlot = ; // InventoryEquipSlot | Filter for inventory retrieval.
+final String equipSlot = equipSlot_example; // String | Filter for inventory retrieval.
 final InventorySortOrder order = ; // InventorySortOrder | Sort order for inventory retrieval.
 final String tags = tags_example; // String | Filter tags for inventory retrieval (comma-separated).
-final InventoryItemType types = ; // InventoryItemType | Filter for inventory retrieval.
+final String types = types_example; // String | Filter for inventory retrieval.
 final InventoryFlag flags = ; // InventoryFlag | Filter flags for inventory retrieval (comma-separated).
-final InventoryItemType notTypes = ; // InventoryItemType | Filter out types for inventory retrieval (comma-separated).
+final String notTypes = notTypes_example; // String | Filter out types for inventory retrieval (comma-separated).
 final InventoryFlag notFlags = ; // InventoryFlag | Filter out flags for inventory retrieval (comma-separated).
 final bool archived = true; // bool | Filter archived status for inventory retrieval.
 final bool seen = true; // bool | 
@@ -263,12 +307,12 @@ Name | Type | Description  | Notes
  **n** | **int**| The number of objects to return. | [optional] [default to 60]
  **offset** | **int**| A zero-based offset from the default object sorting from where search results start. | [optional] 
  **holderId** | **String**| The UserID of the owner of the inventory; defaults to the currently authenticated user. | [optional] 
- **equipSlot** | [**InventoryEquipSlot**](.md)| Filter for inventory retrieval. | [optional] 
+ **equipSlot** | **String**| Filter for inventory retrieval. | [optional] [default to '']
  **order** | [**InventorySortOrder**](.md)| Sort order for inventory retrieval. | [optional] 
  **tags** | **String**| Filter tags for inventory retrieval (comma-separated). | [optional] 
- **types** | [**InventoryItemType**](.md)| Filter for inventory retrieval. | [optional] 
+ **types** | **String**| Filter for inventory retrieval. | [optional] [default to 'bundle']
  **flags** | [**InventoryFlag**](.md)| Filter flags for inventory retrieval (comma-separated). | [optional] 
- **notTypes** | [**InventoryItemType**](.md)| Filter out types for inventory retrieval (comma-separated). | [optional] 
+ **notTypes** | **String**| Filter out types for inventory retrieval (comma-separated). | [optional] [default to 'bundle']
  **notFlags** | [**InventoryFlag**](.md)| Filter out flags for inventory retrieval (comma-separated). | [optional] 
  **archived** | **bool**| Filter archived status for inventory retrieval. | [optional] 
  **seen** | **bool**|  | [optional] 
@@ -779,7 +823,7 @@ import 'package:vrchat_dart_generated/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
 
 final api = VrchatDartGenerated().getInventoryApi();
-final InventoryEquipSlot inventoryItemId = ; // InventoryEquipSlot | Selector for inventory slot management.
+final String inventoryItemId = inventoryItemId_example; // String | Selector for inventory slot management.
 
 try {
     final response = api.unequipOwnInventorySlot(inventoryItemId);
@@ -793,7 +837,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **inventoryItemId** | [**InventoryEquipSlot**](.md)| Selector for inventory slot management. | 
+ **inventoryItemId** | **String**| Selector for inventory slot management. | [default to '']
 
 ### Return type
 

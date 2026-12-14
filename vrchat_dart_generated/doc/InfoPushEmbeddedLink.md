@@ -9,7 +9,7 @@ import 'package:vrchat_dart_generated/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **parameters** | **List&lt;String&gt;** |  | [optional] 
-**command** | **String** |  | [optional] 
+**command** | [**InfoPushCommand**](InfoPushCommand.md) |  | [optional] 
 **id** | **String** |  | [optional] 
 **name** | **String** |  | [optional] 
 

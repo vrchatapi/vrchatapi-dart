@@ -9,14 +9,14 @@ import 'dart:convert';
 import 'package:vrchat_dart_generated/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:vrchat_dart_generated/src/model/cosmetic_item_type.dart';
 import 'package:vrchat_dart_generated/src/model/equip_inventory_item_request.dart';
+import 'package:vrchat_dart_generated/src/model/global_inventory_item.dart';
 import 'package:vrchat_dart_generated/src/model/inventory.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_consumption_results.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_drop.dart';
-import 'package:vrchat_dart_generated/src/model/inventory_equip_slot.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_flag.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_item.dart';
-import 'package:vrchat_dart_generated/src/model/inventory_item_type.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_sort_order.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_spawn.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_template.dart';
@@ -325,7 +325,7 @@ class InventoryApi {
   /// Returns a [Future] containing a [Response] with a [List<InventoryTemplate>] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<List<InventoryTemplate>>> getCosmetics({
-    required String itemType,
+    required CosmeticItemType itemType,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -397,6 +397,86 @@ class InventoryApi {
     );
   }
 
+  /// Get Global Inventory
+  /// Returns the inventory items flagged &#x60;global&#x60;.
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [List<GlobalInventoryItem>] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<List<GlobalInventoryItem>>> getGlobalInventory({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/inventory/global';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'authCookie',
+            'keyName': 'auth',
+            'where': '',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    List<GlobalInventoryItem>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<GlobalInventoryItem>, GlobalInventoryItem>(
+              rawData,
+              'List<GlobalInventoryItem>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<GlobalInventoryItem>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Get Inventory
   /// Returns an Inventory object.
   ///
@@ -427,12 +507,12 @@ class InventoryApi {
     int? n = 60,
     int? offset,
     String? holderId,
-    InventoryEquipSlot? equipSlot,
+    String? equipSlot = '',
     InventorySortOrder? order,
     String? tags,
-    InventoryItemType? types,
+    String? types = 'bundle',
     InventoryFlag? flags,
-    InventoryItemType? notTypes,
+    String? notTypes = 'bundle',
     InventoryFlag? notFlags,
     bool? archived,
     bool? seen,
@@ -1442,7 +1522,7 @@ class InventoryApi {
   /// Returns a [Future] containing a [Response] with a [String] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<String>> unequipOwnInventorySlot({
-    required InventoryEquipSlot inventoryItemId,
+    required String inventoryItemId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,

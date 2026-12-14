@@ -51,6 +51,15 @@ LimitedUser _$LimitedUserFromJson(Map<String, dynamic> json) => $checkedCreate(
         'bioLinks',
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
       ),
+      ageVerificationStatus: $checkedConvert(
+        'ageVerificationStatus',
+        (v) => $enumDecodeNullable(_$AgeVerificationStatusEnumMap, v),
+      ),
+      ageVerified: $checkedConvert('ageVerified', (v) => v as bool?),
+      allowAvatarCopying: $checkedConvert(
+        'allowAvatarCopying',
+        (v) => v as bool?,
+      ),
       currentAvatarImageUrl: $checkedConvert(
         'currentAvatarImageUrl',
         (v) => v as String?,
@@ -62,20 +71,6 @@ LimitedUser _$LimitedUserFromJson(Map<String, dynamic> json) => $checkedCreate(
       currentAvatarTags: $checkedConvert(
         'currentAvatarTags',
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
-      ),
-      profilePicOverride: $checkedConvert(
-        'profilePicOverride',
-        (v) => v as String?,
-      ),
-      userIcon: $checkedConvert('userIcon', (v) => v as String?),
-      ageVerificationStatus: $checkedConvert(
-        'ageVerificationStatus',
-        (v) => $enumDecodeNullable(_$AgeVerificationStatusEnumMap, v),
-      ),
-      ageVerified: $checkedConvert('ageVerified', (v) => v as bool?),
-      allowAvatarCopying: $checkedConvert(
-        'allowAvatarCopying',
-        (v) => v as bool?,
       ),
       dateJoined: $checkedConvert(
         'date_joined',
@@ -98,10 +93,15 @@ LimitedUser _$LimitedUserFromJson(Map<String, dynamic> json) => $checkedCreate(
         (v) => v == null ? null : DateTime.parse(v as String),
       ),
       platform: $checkedConvert('platform', (v) => v as String?),
+      profilePicOverride: $checkedConvert(
+        'profilePicOverride',
+        (v) => v as String?,
+      ),
       profilePicOverrideThumbnail: $checkedConvert(
         'profilePicOverrideThumbnail',
         (v) => v as String?,
       ),
+      userIcon: $checkedConvert('userIcon', (v) => v as String?),
       pronouns: $checkedConvert('pronouns', (v) => v as String?),
       state: $checkedConvert(
         'state',
@@ -156,28 +156,27 @@ Map<String, dynamic> _$LimitedUserToJson(
 };
 
 const _$DeveloperTypeEnumMap = {
-  DeveloperType.none: 'none',
-  DeveloperType.trusted: 'trusted',
   DeveloperType.internal: 'internal',
   DeveloperType.moderator: 'moderator',
+  DeveloperType.none: 'none',
+  DeveloperType.trusted: 'trusted',
 };
 
 const _$UserStatusEnumMap = {
   UserStatus.active: 'active',
-  UserStatus.joinMe: 'join me',
   UserStatus.askMe: 'ask me',
   UserStatus.busy: 'busy',
+  UserStatus.joinMe: 'join me',
   UserStatus.offline: 'offline',
 };
 
 const _$AgeVerificationStatusEnumMap = {
-  AgeVerificationStatus.hidden: 'hidden',
-  AgeVerificationStatus.verified: 'verified',
   AgeVerificationStatus.plus18: '18+',
+  AgeVerificationStatus.hidden: 'hidden',
 };
 
 const _$UserStateEnumMap = {
-  UserState.offline: 'offline',
   UserState.active: 'active',
+  UserState.offline: 'offline',
   UserState.online: 'online',
 };

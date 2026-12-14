@@ -3,8 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:vrchat_dart_generated/src/model/notification_type.dart';
-import 'package:vrchat_dart_generated/src/model/sent_notification_details.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -21,7 +19,7 @@ class SentNotification {
   SentNotification({
     required this.createdAt,
 
-    required this.details,
+    required this.displayCategory,
 
     required this.id,
 
@@ -33,14 +31,16 @@ class SentNotification {
 
     this.senderUsername,
 
+    required this.details,
+
     required this.type,
   });
 
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
   final DateTime createdAt;
 
-  @JsonKey(name: r'details', required: true, includeIfNull: false)
-  final SentNotificationDetails details;
+  @JsonKey(name: r'displayCategory', required: true, includeIfNull: false)
+  final String displayCategory;
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
   final String id;
@@ -60,31 +60,36 @@ class SentNotification {
   @JsonKey(name: r'senderUsername', required: false, includeIfNull: false)
   final String? senderUsername;
 
+  @JsonKey(name: r'details', required: true, includeIfNull: true)
+  final Object? details;
+
   @JsonKey(name: r'type', required: true, includeIfNull: false)
-  final NotificationType type;
+  final String type;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is SentNotification &&
           other.createdAt == createdAt &&
-          other.details == details &&
+          other.displayCategory == displayCategory &&
           other.id == id &&
           other.message == message &&
           other.receiverUserId == receiverUserId &&
           other.senderUserId == senderUserId &&
           other.senderUsername == senderUsername &&
+          other.details == details &&
           other.type == type;
 
   @override
   int get hashCode =>
       createdAt.hashCode +
-      details.hashCode +
+      displayCategory.hashCode +
       id.hashCode +
       message.hashCode +
       receiverUserId.hashCode +
       senderUserId.hashCode +
       senderUsername.hashCode +
+      (details == null ? 0 : details.hashCode) +
       type.hashCode;
 
   factory SentNotification.fromJson(Map<String, dynamic> json) =>

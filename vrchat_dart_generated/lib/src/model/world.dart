@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:vrchat_dart_generated/src/model/instance_content_settings.dart';
+import 'package:vrchat_dart_generated/src/model/world_slim_instance.dart';
 import 'package:vrchat_dart_generated/src/model/release_status.dart';
 import 'package:vrchat_dart_generated/src/model/unity_package.dart';
 
@@ -20,6 +21,10 @@ part 'world.g.dart';
 class World {
   /// Returns a new [World] instance.
   World({
+    required this.aiDisclosure,
+
+    this.authorIconUrl,
+
     required this.authorId,
 
     required this.authorName,
@@ -50,6 +55,8 @@ class World {
 
     required this.labsPublicationDate,
 
+    required this.majorUpdatedAt,
+
     required this.name,
 
     this.namespace,
@@ -76,6 +83,8 @@ class World {
 
     this.storeId,
 
+    required this.supportedPlatforms,
+
     required this.tags,
 
     required this.thumbnailImageUrl,
@@ -92,6 +101,13 @@ class World {
 
     this.visits = 0,
   });
+
+  /// The author's account of how AI was used in the world. Empty when the author gave none.
+  @JsonKey(name: r'aiDisclosure', required: true, includeIfNull: false)
+  final String aiDisclosure;
+
+  @JsonKey(name: r'authorIconUrl', required: false, includeIfNull: false)
+  final String? authorIconUrl;
 
   /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
   @JsonKey(name: r'authorId', required: true, includeIfNull: false)
@@ -121,7 +137,7 @@ class World {
     required: false,
     includeIfNull: false,
   )
-  final List<Object>? disabledPropAbilities;
+  final List<String>? disabledPropAbilities;
 
   // minimum: 0
   @JsonKey(name: r'favorites', required: false, includeIfNull: false)
@@ -150,6 +166,9 @@ class World {
 
   @JsonKey(name: r'labsPublicationDate', required: true, includeIfNull: false)
   final String labsPublicationDate;
+
+  @JsonKey(name: r'major_updated_at', required: true, includeIfNull: false)
+  final DateTime majorUpdatedAt;
 
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final String name;
@@ -192,10 +211,13 @@ class World {
   final ReleaseStatus releaseStatus;
 
   @JsonKey(name: r'slimInstances', required: false, includeIfNull: false)
-  final List<Object>? slimInstances;
+  final List<WorldSlimInstance>? slimInstances;
 
   @JsonKey(name: r'storeId', required: false, includeIfNull: false)
   final String? storeId;
+
+  @JsonKey(name: r'supportedPlatforms', required: true, includeIfNull: false)
+  final List<String> supportedPlatforms;
 
   @JsonKey(name: r'tags', required: true, includeIfNull: false)
   final List<String> tags;
@@ -228,6 +250,8 @@ class World {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is World &&
+          other.aiDisclosure == aiDisclosure &&
+          other.authorIconUrl == authorIconUrl &&
           other.authorId == authorId &&
           other.authorName == authorName &&
           other.capacity == capacity &&
@@ -243,6 +267,7 @@ class World {
           other.instances == instances &&
           other.isHypeTrainEligible == isHypeTrainEligible &&
           other.labsPublicationDate == labsPublicationDate &&
+          other.majorUpdatedAt == majorUpdatedAt &&
           other.name == name &&
           other.namespace == namespace &&
           other.occupants == occupants &&
@@ -256,6 +281,7 @@ class World {
           other.releaseStatus == releaseStatus &&
           other.slimInstances == slimInstances &&
           other.storeId == storeId &&
+          other.supportedPlatforms == supportedPlatforms &&
           other.tags == tags &&
           other.thumbnailImageUrl == thumbnailImageUrl &&
           other.udonProducts == udonProducts &&
@@ -267,6 +293,8 @@ class World {
 
   @override
   int get hashCode =>
+      aiDisclosure.hashCode +
+      authorIconUrl.hashCode +
       authorId.hashCode +
       authorName.hashCode +
       capacity.hashCode +
@@ -282,6 +310,7 @@ class World {
       instances.hashCode +
       isHypeTrainEligible.hashCode +
       labsPublicationDate.hashCode +
+      majorUpdatedAt.hashCode +
       name.hashCode +
       namespace.hashCode +
       occupants.hashCode +
@@ -295,6 +324,7 @@ class World {
       releaseStatus.hashCode +
       slimInstances.hashCode +
       storeId.hashCode +
+      supportedPlatforms.hashCode +
       tags.hashCode +
       thumbnailImageUrl.hashCode +
       udonProducts.hashCode +

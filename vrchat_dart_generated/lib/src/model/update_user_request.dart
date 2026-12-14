@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:vrchat_dart_generated/src/model/content_filter.dart';
 import 'package:vrchat_dart_generated/src/model/user_status.dart';
+import 'package:vrchat_dart_generated/src/model/age_verification_status.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -20,6 +21,8 @@ class UpdateUserRequest {
   /// Returns a new [UpdateUserRequest] instance.
   UpdateUserRequest({
     this.acceptedTOSVersion,
+
+    this.ageVerificationStatus,
 
     this.allowAvatarCopying,
 
@@ -60,6 +63,13 @@ class UpdateUserRequest {
 
   @JsonKey(name: r'acceptedTOSVersion', required: false, includeIfNull: false)
   final int? acceptedTOSVersion;
+
+  @JsonKey(
+    name: r'ageVerificationStatus',
+    required: false,
+    includeIfNull: false,
+  )
+  final AgeVerificationStatus? ageVerificationStatus;
 
   @JsonKey(name: r'allowAvatarCopying', required: false, includeIfNull: false)
   final bool? allowAvatarCopying;
@@ -140,6 +150,7 @@ class UpdateUserRequest {
       identical(this, other) ||
       other is UpdateUserRequest &&
           other.acceptedTOSVersion == acceptedTOSVersion &&
+          other.ageVerificationStatus == ageVerificationStatus &&
           other.allowAvatarCopying == allowAvatarCopying &&
           other.allowWorldsToCountFriendsInInstance ==
               allowWorldsToCountFriendsInInstance &&
@@ -163,6 +174,7 @@ class UpdateUserRequest {
   @override
   int get hashCode =>
       acceptedTOSVersion.hashCode +
+      ageVerificationStatus.hashCode +
       allowAvatarCopying.hashCode +
       allowWorldsToCountFriendsInInstance.hashCode +
       birthday.hashCode +

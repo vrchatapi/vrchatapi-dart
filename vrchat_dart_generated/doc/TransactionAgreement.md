@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **lastPayment** | **String** |  | 
 **nextPayment** | **String** |  | 
 **outstanding** | **int** |  | 
-**period** | **String** |  | 
+**period** | [**SubscriptionPeriod**](SubscriptionPeriod.md) |  | 
 **recurringAmt** | **num** |  | 
 **startDate** | **String** |  | 
 **status** | **String** | This is NOT TransactionStatus, but whatever Steam return. | 

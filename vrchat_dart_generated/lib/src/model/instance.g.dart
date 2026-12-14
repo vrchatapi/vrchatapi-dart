@@ -14,6 +14,7 @@ Instance _$InstanceFromJson(
   $checkKeys(
     json,
     requiredKeys: const [
+      'accessType',
       'clientNumber',
       'full',
       'id',
@@ -38,6 +39,7 @@ Instance _$InstanceFromJson(
     ],
   );
   final val = Instance(
+    accessType: $checkedConvert('accessType', (v) => v as String),
     active: $checkedConvert('active', (v) => v as bool? ?? true),
     ageGate: $checkedConvert('ageGate', (v) => v as bool?),
     calendarEntryId: $checkedConvert('calendarEntryId', (v) => v as String?),
@@ -60,13 +62,13 @@ Instance _$InstanceFromJson(
     ),
     creationLanguages: $checkedConvert(
       'creationLanguages',
-      (v) => (v as List<dynamic>?)?.map((e) => e as Object).toList(),
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
     ),
     creatorId: $checkedConvert('creatorId', (v) => v as String?),
     description: $checkedConvert('description', (v) => v as String?),
     disabledPropAbilities: $checkedConvert(
       'disabledPropAbilities',
-      (v) => (v as List<dynamic>?)?.map((e) => e as Object).toList(),
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
     ),
     displayName: $checkedConvert('displayName', (v) => v as String?),
     displayVibeId: $checkedConvert('displayVibeId', (v) => v as String?),
@@ -84,6 +86,12 @@ Instance _$InstanceFromJson(
     hardClose: $checkedConvert('hardClose', (v) => v as bool?),
     hasCapacityForYou: $checkedConvert('hasCapacityForYou', (v) => v as bool?),
     hidden: $checkedConvert('hidden', (v) => v as String?),
+    hypeTrain: $checkedConvert(
+      'hypeTrain',
+      (v) => v == null
+          ? null
+          : InstanceHypeTrain.fromJson(v as Map<String, dynamic>),
+    ),
     id: $checkedConvert('id', (v) => v as String),
     instanceId: $checkedConvert('instanceId', (v) => v as String),
     instancePersistenceEnabled: $checkedConvert(
@@ -170,6 +178,7 @@ Instance _$InstanceFromJson(
 }, fieldKeyMap: const {'nUsers': 'n_users'});
 
 Map<String, dynamic> _$InstanceToJson(Instance instance) => <String, dynamic>{
+  'accessType': instance.accessType,
   'active': ?instance.active,
   'ageGate': ?instance.ageGate,
   'calendarEntryId': ?instance.calendarEntryId,
@@ -193,6 +202,7 @@ Map<String, dynamic> _$InstanceToJson(Instance instance) => <String, dynamic>{
   'hardClose': ?instance.hardClose,
   'hasCapacityForYou': ?instance.hasCapacityForYou,
   'hidden': ?instance.hidden,
+  'hypeTrain': ?instance.hypeTrain?.toJson(),
   'id': instance.id,
   'instanceId': instance.instanceId,
   'instancePersistenceEnabled': ?instance.instancePersistenceEnabled,

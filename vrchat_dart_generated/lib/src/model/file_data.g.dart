@@ -24,9 +24,7 @@ FileData _$FileDataFromJson(Map<String, dynamic> json) =>
       final val = FileData(
         category: $checkedConvert(
           'category',
-          (v) =>
-              $enumDecodeNullable(_$FileDataCategoryEnumEnumMap, v) ??
-              FileDataCategoryEnum.queued,
+          (v) => $enumDecode(_$FileDataCategoryEnumMap, v),
         ),
         fileName: $checkedConvert('fileName', (v) => v as String),
         md5: $checkedConvert('md5', (v) => v as String?),
@@ -42,7 +40,7 @@ FileData _$FileDataFromJson(Map<String, dynamic> json) =>
     });
 
 Map<String, dynamic> _$FileDataToJson(FileData instance) => <String, dynamic>{
-  'category': _$FileDataCategoryEnumEnumMap[instance.category]!,
+  'category': _$FileDataCategoryEnumMap[instance.category]!,
   'fileName': instance.fileName,
   'md5': ?instance.md5,
   'sizeInBytes': instance.sizeInBytes,
@@ -51,10 +49,10 @@ Map<String, dynamic> _$FileDataToJson(FileData instance) => <String, dynamic>{
   'url': instance.url,
 };
 
-const _$FileDataCategoryEnumEnumMap = {
-  FileDataCategoryEnum.multipart: 'multipart',
-  FileDataCategoryEnum.queued: 'queued',
-  FileDataCategoryEnum.simple: 'simple',
+const _$FileDataCategoryEnumMap = {
+  FileDataCategory.multipart: 'multipart',
+  FileDataCategory.queued: 'queued',
+  FileDataCategory.simple: 'simple',
 };
 
 const _$FileStatusEnumMap = {

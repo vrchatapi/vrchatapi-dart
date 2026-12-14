@@ -15,7 +15,6 @@ InfoPush _$InfoPushFromJson(
     json,
     requiredKeys: const [
       'createdAt',
-      'data',
       'hash',
       'id',
       'isEnabled',
@@ -23,15 +22,12 @@ InfoPush _$InfoPushFromJson(
       'releaseStatus',
       'tags',
       'updatedAt',
+      'data',
     ],
   );
   final val = InfoPush(
     clientMinVersion: $checkedConvert('clientMinVersion', (v) => v),
     createdAt: $checkedConvert('createdAt', (v) => DateTime.parse(v as String)),
-    data: $checkedConvert(
-      'data',
-      (v) => InfoPushData.fromJson(v as Map<String, dynamic>),
-    ),
     endDate: $checkedConvert(
       'endDate',
       (v) => v == null ? null : DateTime.parse(v as String),
@@ -66,8 +62,12 @@ InfoPush _$InfoPushFromJson(
       'tags',
       (v) => (v as List<dynamic>).map((e) => e as String).toList(),
     ),
-    type: $checkedConvert('type', (v) => v as String?),
     updatedAt: $checkedConvert('updatedAt', (v) => DateTime.parse(v as String)),
+    data: $checkedConvert(
+      'data',
+      (v) => InfoPushData.fromJson(v as Map<String, dynamic>),
+    ),
+    type: $checkedConvert('type', (v) => v as String?),
   );
   return val;
 });
@@ -75,7 +75,6 @@ InfoPush _$InfoPushFromJson(
 Map<String, dynamic> _$InfoPushToJson(InfoPush instance) => <String, dynamic>{
   'clientMinVersion': ?instance.clientMinVersion,
   'createdAt': instance.createdAt.toIso8601String(),
-  'data': instance.data.toJson(),
   'endDate': ?instance.endDate?.toIso8601String(),
   'experiment': ?instance.experiment?.toJson(),
   'hash': instance.hash,
@@ -87,8 +86,9 @@ Map<String, dynamic> _$InfoPushToJson(InfoPush instance) => <String, dynamic>{
   'requireClientTags': ?instance.requireClientTags,
   'startDate': ?instance.startDate?.toIso8601String(),
   'tags': instance.tags,
-  'type': ?instance.type,
   'updatedAt': instance.updatedAt.toIso8601String(),
+  'data': instance.data.toJson(),
+  'type': ?instance.type,
 };
 
 const _$ReleaseStatusEnumMap = {

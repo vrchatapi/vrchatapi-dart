@@ -3,9 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:vrchat_dart_generated/src/model/inventory_equip_slot.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_metadata.dart';
-import 'package:vrchat_dart_generated/src/model/inventory_item_type.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_default_attributes_value.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_user_attributes.dart';
 
@@ -34,7 +32,7 @@ class InventoryItem {
 
     required this.description,
 
-    this.equipSlot,
+    this.equipSlot = '',
 
     this.equipSlots,
 
@@ -52,7 +50,7 @@ class InventoryItem {
 
     required this.isSeen,
 
-    required this.itemType,
+    this.itemType = 'bundle',
 
     required this.itemTypeLabel,
 
@@ -99,10 +97,10 @@ class InventoryItem {
   final String description;
 
   @JsonKey(name: r'equipSlot', required: false, includeIfNull: false)
-  final InventoryEquipSlot? equipSlot;
+  final String? equipSlot;
 
   @JsonKey(name: r'equipSlots', required: false, includeIfNull: false)
-  final List<InventoryEquipSlot>? equipSlots;
+  final List<String>? equipSlots;
 
   @JsonKey(name: r'expiryDate', required: false, includeIfNull: false)
   final DateTime? expiryDate;
@@ -127,7 +125,7 @@ class InventoryItem {
   final bool isSeen;
 
   @JsonKey(name: r'itemType', required: true, includeIfNull: false)
-  final InventoryItemType itemType;
+  final String itemType;
 
   @JsonKey(name: r'itemTypeLabel', required: true, includeIfNull: false)
   final String itemTypeLabel;
