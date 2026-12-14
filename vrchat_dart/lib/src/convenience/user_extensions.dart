@@ -53,7 +53,7 @@ extension UserResponseExtension on UserResponse {
     return LimitedUser.fromJson({
       ...toJson(),
       'last_login': DateTime.tryParse(lastLogin)?.toIso8601String(),
-      'last_activity': DateTime.tryParse(lastActivity ?? '')?.toIso8601String(),
+      'last_activity': DateTime.tryParse(lastActivity)?.toIso8601String(),
     });
   }
 }
