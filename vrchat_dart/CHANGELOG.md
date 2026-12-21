@@ -1,3 +1,7 @@
+## 5.0.2
+
+- Uses `dart.library.js_interop` for websocket web conditional export so the package is Wasm-ready
+
 ## 5.0.1
 
 - Updates `vrchat_dart_generated` to 1.24.0
