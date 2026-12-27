@@ -33,7 +33,7 @@ RepresentedGroup _$RepresentedGroupFromJson(Map<String, dynamic> json) =>
           (v) => $enumDecodeNullable(_$GroupNameplateAnchorEnumMap, v),
         ),
         nameplateId: $checkedConvert('nameplateId', (v) => v),
-        nameplateUrl: $checkedConvert('nameplateUrl', (v) => v),
+        nameplateUrl: $checkedConvert('nameplateUrl', (v) => v as String?),
         ownerId: $checkedConvert('ownerId', (v) => v as String?),
         privacy: $checkedConvert(
           'privacy',

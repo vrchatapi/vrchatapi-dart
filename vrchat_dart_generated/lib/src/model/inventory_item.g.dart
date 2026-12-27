@@ -43,7 +43,14 @@ InventoryItem _$InventoryItemFromJson(
     );
     final val = InventoryItem(
       acquisition: $checkedConvert('acquisition', (v) => v as String?),
-      attribution: $checkedConvert('attribution', (v) => v),
+      attribution: $checkedConvert(
+        'attribution',
+        (v) => v == null
+            ? null
+            : GlobalInventoryItemAttribution.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
       collections: $checkedConvert(
         'collections',
         (v) => (v as List<dynamic>).map((e) => e as String).toList(),
@@ -88,6 +95,10 @@ InventoryItem _$InventoryItemFromJson(
           (k, e) => MapEntry(k, e as Object),
         ),
       ),
+      lastEquippedAt: $checkedConvert(
+        'last_equipped_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
+      ),
       metadata: $checkedConvert(
         'metadata',
         (v) => InventoryMetadata.fromJson(v as Map<String, dynamic>),
@@ -125,6 +136,7 @@ InventoryItem _$InventoryItemFromJson(
   fieldKeyMap: const {
     'createdAt': 'created_at',
     'lastEquipped': 'last_equipped',
+    'lastEquippedAt': 'last_equipped_at',
     'templateCreatedAt': 'template_created_at',
     'templateUpdatedAt': 'template_updated_at',
     'updatedAt': 'updated_at',
@@ -134,7 +146,7 @@ InventoryItem _$InventoryItemFromJson(
 Map<String, dynamic> _$InventoryItemToJson(InventoryItem instance) =>
     <String, dynamic>{
       'acquisition': ?instance.acquisition,
-      'attribution': ?instance.attribution,
+      'attribution': ?instance.attribution?.toJson(),
       'collections': instance.collections,
       'created_at': instance.createdAt.toIso8601String(),
       'defaultAttributes': instance.defaultAttributes.map(
@@ -153,6 +165,7 @@ Map<String, dynamic> _$InventoryItemToJson(InventoryItem instance) =>
       'itemType': instance.itemType,
       'itemTypeLabel': instance.itemTypeLabel,
       'last_equipped': ?instance.lastEquipped,
+      'last_equipped_at': ?instance.lastEquippedAt?.toIso8601String(),
       'metadata': instance.metadata.toJson(),
       'name': instance.name,
       'quantifiable': instance.quantifiable,

@@ -24,6 +24,8 @@ class ProductPurchaseProduct {
 
     this.imageId,
 
+    this.itemType = 'bundle',
+
     this.licenseId,
 
     required this.productType,
@@ -38,6 +40,9 @@ class ProductPurchaseProduct {
   @JsonKey(name: r'imageId', required: false, includeIfNull: false)
   final String? imageId;
 
+  @JsonKey(name: r'itemType', required: false, includeIfNull: false)
+  final String? itemType;
+
   @JsonKey(name: r'licenseId', required: false, includeIfNull: false)
   final String? licenseId;
 
@@ -51,6 +56,7 @@ class ProductPurchaseProduct {
           other.displayName == displayName &&
           other.id == id &&
           other.imageId == imageId &&
+          other.itemType == itemType &&
           other.licenseId == licenseId &&
           other.productType == productType;
 
@@ -59,7 +65,8 @@ class ProductPurchaseProduct {
       displayName.hashCode +
       id.hashCode +
       imageId.hashCode +
-      (licenseId == null ? 0 : licenseId.hashCode) +
+      itemType.hashCode +
+      licenseId.hashCode +
       productType.hashCode;
 
   factory ProductPurchaseProduct.fromJson(Map<String, dynamic> json) =>

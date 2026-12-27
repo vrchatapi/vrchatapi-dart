@@ -10,13 +10,17 @@ part of 'websocket_message.dart';
 
 WebsocketMessage _$WebsocketMessageFromJson(Map<String, dynamic> json) =>
     $checkedCreate('WebsocketMessage', json, ($checkedConvert) {
-      $checkKeys(json, requiredKeys: const ['type']);
       final val = WebsocketMessage(
-        type: $checkedConvert('type', (v) => v as String),
+        type: $checkedConvert('type', (v) => v as String?),
         content: $checkedConvert('content', (v) => v),
+        err: $checkedConvert('err', (v) => v as String?),
       );
       return val;
     });
 
 Map<String, dynamic> _$WebsocketMessageToJson(WebsocketMessage instance) =>
-    <String, dynamic>{'type': instance.type, 'content': ?instance.content};
+    <String, dynamic>{
+      'type': ?instance.type,
+      'content': ?instance.content,
+      'err': ?instance.err,
+    };

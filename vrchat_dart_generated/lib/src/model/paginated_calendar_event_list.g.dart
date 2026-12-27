@@ -13,6 +13,7 @@ PaginatedCalendarEventList _$PaginatedCalendarEventListFromJson(
 ) => $checkedCreate('PaginatedCalendarEventList', json, ($checkedConvert) {
   final val = PaginatedCalendarEventList(
     hasNext: $checkedConvert('hasNext', (v) => v as bool?),
+    nextCursor: $checkedConvert('nextCursor', (v) => v as String?),
     results: $checkedConvert(
       'results',
       (v) => (v as List<dynamic>?)
@@ -28,6 +29,7 @@ Map<String, dynamic> _$PaginatedCalendarEventListToJson(
   PaginatedCalendarEventList instance,
 ) => <String, dynamic>{
   'hasNext': ?instance.hasNext,
+  'nextCursor': ?instance.nextCursor,
   'results': ?instance.results?.map((e) => e.toJson()).toList(),
   'totalCount': ?instance.totalCount,
 };

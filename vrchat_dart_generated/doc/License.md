@@ -9,7 +9,7 @@ import 'package:vrchat_dart_generated/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **forAction** | [**LicenseAction**](LicenseAction.md) |  | 
-**forId** | **String** | Either a AvatarID, LicenseGroupID, PermissionID or ProductID. This depends on the `forType` field. | 
+**forId** | **String** | The ID of what the license is for, of the type given by `forType`. | 
 **forName** | **String** |  | 
 **forType** | [**LicenseType**](LicenseType.md) |  | 
 

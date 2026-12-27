@@ -16,6 +16,7 @@ ProductPurchaseProduct _$ProductPurchaseProductFromJson(
     displayName: $checkedConvert('displayName', (v) => v as String),
     id: $checkedConvert('id', (v) => v as String),
     imageId: $checkedConvert('imageId', (v) => v as String?),
+    itemType: $checkedConvert('itemType', (v) => v as String? ?? 'bundle'),
     licenseId: $checkedConvert('licenseId', (v) => v as String?),
     productType: $checkedConvert(
       'productType',
@@ -31,6 +32,7 @@ Map<String, dynamic> _$ProductPurchaseProductToJson(
   'displayName': instance.displayName,
   'id': instance.id,
   'imageId': ?instance.imageId,
+  'itemType': ?instance.itemType,
   'licenseId': ?instance.licenseId,
   'productType': _$ProductTypeEnumMap[instance.productType]!,
 };

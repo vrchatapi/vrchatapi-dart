@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **favoriteId** | **String** |  | 
 **id** | **String** |  | 
 **tags** | **List&lt;String&gt;** |  | 
-**avatar** | [**Avatar**](Avatar.md) |  | [optional] 
+**avatar** | [**FavoriteGroupAvatar**](FavoriteGroupAvatar.md) |  | [optional] 
 **type** | **String** |  | 
 **world** | [**FavoriteGroupWorld**](FavoriteGroupWorld.md) |  | [optional] 
 

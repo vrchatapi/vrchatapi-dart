@@ -3,8 +3,8 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:vrchat_dart_generated/src/model/avatar.dart';
 import 'package:vrchat_dart_generated/src/model/favorite_group_world.dart';
+import 'package:vrchat_dart_generated/src/model/favorite_group_avatar.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -42,7 +42,7 @@ class FavoriteGroupContentsItem {
   final List<String> tags;
 
   @JsonKey(name: r'avatar', required: false, includeIfNull: false)
-  final Avatar? avatar;
+  final FavoriteGroupAvatar? avatar;
 
   @JsonKey(name: r'type', required: true, includeIfNull: false)
   final String type;

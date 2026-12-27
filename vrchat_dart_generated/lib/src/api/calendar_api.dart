@@ -236,7 +236,7 @@ class CalendarApi {
   /// * [minimumRemainingMinutes] - Filter for calendar event discovery.
   /// * [upcomingOffsetMinutes] - Filter for calendar event discovery.
   /// * [n] - The number of objects to return.
-  /// * [nextCursor] - Cursor returned from previous calendar discovery queries (see nextCursor property of the schema CalendarEventDiscovery).
+  /// * [nextCursor] - The `nextCursor` from the previous page.
   /// * [requireLinkedInstance]
   /// * [upcomingSort]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -939,6 +939,7 @@ class CalendarApi {
   /// * [offset] - A zero-based offset from the default object sorting from where search results start.
   /// * [limit] - The maximum number of entries to get.
   /// * [after] - Only return events starting after this date.
+  /// * [nextCursor] - The `nextCursor` from the previous page.
   /// * [sort]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -956,6 +957,7 @@ class CalendarApi {
     int? offset,
     int? limit,
     DateTime? after,
+    String? nextCursor,
     String? sort,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -993,6 +995,7 @@ class CalendarApi {
       if (offset != null) r'offset': offset,
       if (limit != null) r'limit': limit,
       if (after != null) r'after': after,
+      if (nextCursor != null) r'nextCursor': nextCursor,
       if (sort != null) r'sort': sort,
     };
 

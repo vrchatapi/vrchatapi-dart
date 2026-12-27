@@ -2705,6 +2705,7 @@ class UsersApi {
   /// * [developerType] - Active user by developer type, none for normal users and internal for moderators
   /// * [sort] - The order to return users in.
   /// * [customFields] - A comma-separated list of field names.
+  /// * [fuzzy]
   /// * [n] - The number of objects to return.
   /// * [offset] - A zero-based offset from the default object sorting from where search results start.
   /// * [isInternalVariant] - Not quite sure what this actually does (exists on the website but doesn't seem to be used)
@@ -2722,6 +2723,7 @@ class UsersApi {
     String? developerType,
     UserSearchSort? sort,
     String? customFields,
+    bool? fuzzy,
     int? n = 60,
     int? offset,
     bool? isInternalVariant,
@@ -2755,6 +2757,7 @@ class UsersApi {
       if (developerType != null) r'developerType': developerType,
       if (sort != null) r'sort': sort,
       if (customFields != null) r'customFields': customFields,
+      if (fuzzy != null) r'fuzzy': fuzzy,
       if (n != null) r'n': n,
       if (offset != null) r'offset': offset,
       if (isInternalVariant != null) r'isInternalVariant': isInternalVariant,

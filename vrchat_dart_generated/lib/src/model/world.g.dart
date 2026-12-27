@@ -67,6 +67,12 @@ World _$WorldFromJson(Map<String, dynamic> json) => $checkedCreate(
       heat: $checkedConvert('heat', (v) => (v as num?)?.toInt() ?? 0),
       id: $checkedConvert('id', (v) => v as String),
       imageUrl: $checkedConvert('imageUrl', (v) => v as String),
+      instanceNames: $checkedConvert(
+        'instanceNames',
+        (v) => (v as Map<String, dynamic>?)?.map(
+          (k, e) => MapEntry(k, e as String),
+        ),
+      ),
       instances: $checkedConvert(
         'instances',
         (v) => (v as List<dynamic>?)
@@ -92,6 +98,7 @@ World _$WorldFromJson(Map<String, dynamic> json) => $checkedCreate(
         'organization',
         (v) => v as String? ?? 'vrchat',
       ),
+      pendingUpload: $checkedConvert('pendingUpload', (v) => v as bool?),
       popularity: $checkedConvert(
         'popularity',
         (v) => (v as num?)?.toInt() ?? 0,
@@ -181,6 +188,7 @@ Map<String, dynamic> _$WorldToJson(World instance) => <String, dynamic>{
   'heat': instance.heat,
   'id': instance.id,
   'imageUrl': instance.imageUrl,
+  'instanceNames': ?instance.instanceNames,
   'instances': ?instance.instances,
   'isHypeTrainEligible': ?instance.isHypeTrainEligible,
   'labsPublicationDate': instance.labsPublicationDate,
@@ -189,6 +197,7 @@ Map<String, dynamic> _$WorldToJson(World instance) => <String, dynamic>{
   'namespace': ?instance.namespace,
   'occupants': ?instance.occupants,
   'organization': instance.organization,
+  'pendingUpload': ?instance.pendingUpload,
   'popularity': instance.popularity,
   'previewYoutubeId': ?instance.previewYoutubeId,
   'privateOccupants': ?instance.privateOccupants,

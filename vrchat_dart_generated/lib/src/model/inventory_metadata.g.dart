@@ -28,7 +28,10 @@ InventoryMetadata _$InventoryMetadataFromJson(Map<String, dynamic> json) =>
           'inventoryItemsToInstantiate',
           (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
         ),
-        maskTag: $checkedConvert('maskTag', (v) => v as String?),
+        maskTag: $checkedConvert(
+          'maskTag',
+          (v) => $enumDecodeNullable(_$ImageMaskEnumMap, v),
+        ),
         propId: $checkedConvert('propId', (v) => v as String?),
         propKind: $checkedConvert('propKind', (v) => (v as num?)?.toInt()),
         viewfinderBundleId: $checkedConvert(
@@ -50,8 +53,17 @@ Map<String, dynamic> _$InventoryMetadataToJson(InventoryMetadata instance) =>
       'gradientStart': ?instance.gradientStart,
       'imageUrl': ?instance.imageUrl,
       'inventoryItemsToInstantiate': ?instance.inventoryItemsToInstantiate,
-      'maskTag': ?instance.maskTag,
+      'maskTag': ?_$ImageMaskEnumMap[instance.maskTag],
       'propId': ?instance.propId,
       'propKind': ?instance.propKind,
       'viewfinderBundleId': ?instance.viewfinderBundleId,
     };
+
+const _$ImageMaskEnumMap = {
+  ImageMask.circle: 'circle',
+  ImageMask.flower: 'flower',
+  ImageMask.heart: 'heart',
+  ImageMask.pow: 'pow',
+  ImageMask.square: 'square',
+  ImageMask.star: 'star',
+};

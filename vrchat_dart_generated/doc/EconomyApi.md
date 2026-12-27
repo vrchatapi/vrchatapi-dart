@@ -26,6 +26,7 @@ Method | HTTP request | Description
 [**getEconomyStatus**](EconomyApi.md#geteconomystatus) | **GET** /economy/status | Get Economy Status
 [**getEconomySubscriptions**](EconomyApi.md#geteconomysubscriptions) | **GET** /economy/subscriptions | List Economy Subscriptions
 [**getLicenseGroup**](EconomyApi.md#getlicensegroup) | **GET** /licenseGroups/{licenseGroupId} | Get License Group
+[**getLicenses**](EconomyApi.md#getlicenses) | **GET** /licenses | Get Licenses
 [**getProductListing**](EconomyApi.md#getproductlisting) | **GET** /listing/{productId} | Get Product Listing
 [**getProductListingAlternate**](EconomyApi.md#getproductlistingalternate) | **GET** /products/{productId} | Get Product Listing (alternate)
 [**getProductListingProducts**](EconomyApi.md#getproductlistingproducts) | **GET** /listing/{productId}/products | Get Product Listing Products
@@ -754,7 +755,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getEconomySubscriptions**
-> List<Object> getEconomySubscriptions(subscriberId, n, offset)
+> List<EconomySubscription> getEconomySubscriptions(subscriberId, n, offset)
 
 List Economy Subscriptions
 
@@ -791,7 +792,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+[**List&lt;EconomySubscription&gt;**](EconomySubscription.md)
 
 ### Authorization
 
@@ -851,8 +852,71 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getLicenses**
+> List<HeldLicense> getLicenses(forAction, forId, forType, isActive, licenseHolder, licenseHolderId, ownerId, n, offset)
+
+Get Licenses
+
+Returns licenses by owner, holder, or what they are for.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getEconomyApi();
+final LicenseAction forAction = ; // LicenseAction | 
+final String forId = forId_example; // String | The ID of what the license is for, of the type given by `forType`.
+final LicenseType forType = ; // LicenseType | 
+final bool isActive = true; // bool | 
+final String licenseHolder = me; // String | Set to `me` to list the current user's licenses.
+final String licenseHolderId = licenseHolderId_example; // String | 
+final String ownerId = ownerId_example; // String | 
+final int n = 56; // int | The number of objects to return.
+final int offset = 56; // int | A zero-based offset from the default object sorting from where search results start.
+
+try {
+    final response = api.getLicenses(forAction, forId, forType, isActive, licenseHolder, licenseHolderId, ownerId, n, offset);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling EconomyApi->getLicenses: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **forAction** | [**LicenseAction**](.md)|  | [optional] 
+ **forId** | **String**| The ID of what the license is for, of the type given by `forType`. | [optional] 
+ **forType** | [**LicenseType**](.md)|  | [optional] 
+ **isActive** | **bool**|  | [optional] 
+ **licenseHolder** | **String**| Set to `me` to list the current user's licenses. | [optional] 
+ **licenseHolderId** | **String**|  | [optional] 
+ **ownerId** | **String**|  | [optional] 
+ **n** | **int**| The number of objects to return. | [optional] [default to 60]
+ **offset** | **int**| A zero-based offset from the default object sorting from where search results start. | [optional] 
+
+### Return type
+
+[**List&lt;HeldLicense&gt;**](HeldLicense.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, text/plain
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getProductListing**
-> ProductListing getProductListing(productId, hydrate)
+> ProductListing getProductListing(productId, hydrate, hydrateProducts, hydrateStores)
 
 Get Product Listing
 
@@ -869,9 +933,11 @@ import 'package:vrchat_dart_generated/api.dart';
 final api = VrchatDartGenerated().getEconomyApi();
 final String productId = productId_example; // String | Must be a valid product ID.
 final bool hydrate = true; // bool | Populates some fields and changes types of others for certain objects.
+final bool hydrateProducts = true; // bool | Include each listing's products in its `hydratedProducts`.
+final bool hydrateStores = true; // bool | 
 
 try {
-    final response = api.getProductListing(productId, hydrate);
+    final response = api.getProductListing(productId, hydrate, hydrateProducts, hydrateStores);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling EconomyApi->getProductListing: $e\n');
@@ -884,6 +950,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **productId** | **String**| Must be a valid product ID. | 
  **hydrate** | **bool**| Populates some fields and changes types of others for certain objects. | [optional] 
+ **hydrateProducts** | **bool**| Include each listing's products in its `hydratedProducts`. | [optional] 
+ **hydrateStores** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -1427,7 +1495,7 @@ final api = VrchatDartGenerated().getEconomyApi();
 final String storeId = storeId_example; // String | 
 final bool hydrateContext = true; // bool | 
 final bool hydrateListings = true; // bool | Listings fields will be populated.
-final bool hydrateProducts = true; // bool | Products fields will be populated.
+final bool hydrateProducts = true; // bool | Include each listing's products in its `hydratedProducts`.
 
 try {
     final response = api.getStore(storeId, hydrateContext, hydrateListings, hydrateProducts);
@@ -1444,7 +1512,7 @@ Name | Type | Description  | Notes
  **storeId** | **String**|  | 
  **hydrateContext** | **bool**|  | [optional] 
  **hydrateListings** | **bool**| Listings fields will be populated. | [optional] 
- **hydrateProducts** | **bool**| Products fields will be populated. | [optional] 
+ **hydrateProducts** | **bool**| Include each listing's products in its `hydratedProducts`. | [optional] 
 
 ### Return type
 

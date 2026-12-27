@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **displayName** | **String** |  | 
 **id** | **String** |  | 
 **imageId** | **String** |  | [optional] 
+**itemType** | **String** |  | [optional] [default to 'bundle']
 **licenseId** | **String** |  | [optional] 
 **productType** | [**ProductType**](ProductType.md) |  | 
 

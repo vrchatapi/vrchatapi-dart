@@ -12,6 +12,9 @@ ProductPurchaseContext _$ProductPurchaseContextFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('ProductPurchaseContext', json, ($checkedConvert) {
   final val = ProductPurchaseContext(
+    groupIcon: $checkedConvert('groupIcon', (v) => v as String?),
+    groupId: $checkedConvert('groupId', (v) => v as String?),
+    groupName: $checkedConvert('groupName', (v) => v as String?),
     locationType: $checkedConvert('locationType', (v) => v as String?),
     worldId: $checkedConvert('worldId', (v) => v as String?),
     worldName: $checkedConvert('worldName', (v) => v as String?),
@@ -22,6 +25,9 @@ ProductPurchaseContext _$ProductPurchaseContextFromJson(
 Map<String, dynamic> _$ProductPurchaseContextToJson(
   ProductPurchaseContext instance,
 ) => <String, dynamic>{
+  'groupIcon': ?instance.groupIcon,
+  'groupId': ?instance.groupId,
+  'groupName': ?instance.groupName,
   'locationType': ?instance.locationType,
   'worldId': ?instance.worldId,
   'worldName': ?instance.worldName,

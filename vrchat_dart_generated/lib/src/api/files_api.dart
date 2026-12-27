@@ -1271,6 +1271,7 @@ class FilesApi {
   /// Returns a list of files
   ///
   /// Parameters:
+  /// * [galleryId] - The avatar whose gallery to list. Required when `tag` is `avatargallery`.
   /// * [tag] - Tag, for example \"icon\" or \"gallery\", not included by default.
   /// * [userId] - UserID, will always generate a 500 permission error.
   /// * [n] - The number of objects to return.
@@ -1285,6 +1286,7 @@ class FilesApi {
   /// Returns a [Future] containing a [Response] with a [List<File>] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<List<File>>> getFiles({
+    String? galleryId,
     String? tag,
     @Deprecated('userId is deprecated') String? userId,
     int? n = 60,
@@ -1315,6 +1317,7 @@ class FilesApi {
     );
 
     final _queryParameters = <String, dynamic>{
+      if (galleryId != null) r'galleryId': galleryId,
       if (tag != null) r'tag': tag,
       if (userId != null) r'userId': userId,
       if (n != null) r'n': n,

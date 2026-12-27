@@ -73,6 +73,18 @@ Instance _$InstanceFromJson(
     displayName: $checkedConvert('displayName', (v) => v as String?),
     displayVibeId: $checkedConvert('displayVibeId', (v) => v as String?),
     dominantLanguage: $checkedConvert('dominantLanguage', (v) => v as String?),
+    friendIcons: $checkedConvert(
+      'friendIcons',
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+    ),
+    friendOccupants: $checkedConvert(
+      'friendOccupants',
+      (v) => (v as List<dynamic>?)
+          ?.map(
+            (e) => InstanceFriendOccupant.fromJson(e as Map<String, dynamic>),
+          )
+          .toList(),
+    ),
     friends: $checkedConvert('friends', (v) => v as String?),
     full: $checkedConvert('full', (v) => v as bool? ?? false),
     gameServerVersion: $checkedConvert(
@@ -195,6 +207,8 @@ Map<String, dynamic> _$InstanceToJson(Instance instance) => <String, dynamic>{
   'displayName': ?instance.displayName,
   'displayVibeId': ?instance.displayVibeId,
   'dominantLanguage': ?instance.dominantLanguage,
+  'friendIcons': ?instance.friendIcons,
+  'friendOccupants': ?instance.friendOccupants?.map((e) => e.toJson()).toList(),
   'friends': ?instance.friends,
   'full': instance.full,
   'gameServerVersion': ?instance.gameServerVersion,

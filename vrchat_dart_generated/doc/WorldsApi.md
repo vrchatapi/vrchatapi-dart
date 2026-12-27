@@ -21,6 +21,7 @@ Method | HTTP request | Description
 [**getFavoritedWorlds**](WorldsApi.md#getfavoritedworlds) | **GET** /worlds/favorites | List Favorited Worlds
 [**getRecentWorlds**](WorldsApi.md#getrecentworlds) | **GET** /worlds/recent | List Recent Worlds
 [**getWorld**](WorldsApi.md#getworld) | **GET** /worlds/{worldId} | Get World by ID
+[**getWorldFeedback**](WorldsApi.md#getworldfeedback) | **GET** /worlds/{worldId}/{versionId}/feedback | Get World Feedback
 [**getWorldInstance**](WorldsApi.md#getworldinstance) | **GET** /worlds/{worldId}/{instanceId} | Get World Instance
 [**getWorldMetadata**](WorldsApi.md#getworldmetadata) | **GET** /worlds/{worldId}/metadata | Get World Metadata
 [**getWorldPublishStatus**](WorldsApi.md#getworldpublishstatus) | **GET** /worlds/{worldId}/publish | Get World Publish Status
@@ -556,7 +557,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getRecentWorlds**
-> List<LimitedWorld> getRecentWorlds(featured, sort, n, order, offset, search, tag, notag, releaseStatus, maxUnityVersion, minUnityVersion, platform, userId)
+> List<World> getRecentWorlds(featured, sort, n, order, offset, search, tag, notag, releaseStatus, maxUnityVersion, minUnityVersion, platform, userId)
 
 List Recent Worlds
 
@@ -613,7 +614,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**List&lt;LimitedWorld&gt;**](LimitedWorld.md)
+[**List&lt;World&gt;**](World.md)
 
 ### Authorization
 
@@ -661,6 +662,55 @@ Name | Type | Description  | Notes
 ### Authorization
 
 No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getWorldFeedback**
+> WorldFeedback getWorldFeedback(worldId, versionId)
+
+Get World Feedback
+
+Returns the report totals for a version of a world the caller owns.
+
+### Example
+```dart
+import 'package:vrchat_dart_generated/api.dart';
+// TODO Configure API key authorization: authCookie
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
+
+final api = VrchatDartGenerated().getWorldsApi();
+final String worldId = worldId_example; // String | Must be a valid world ID.
+final int versionId = 1; // int | Version ID of the asset.
+
+try {
+    final response = api.getWorldFeedback(worldId, versionId);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling WorldsApi->getWorldFeedback: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **worldId** | **String**| Must be a valid world ID. | 
+ **versionId** | **int**| Version ID of the asset. | 
+
+### Return type
+
+[**WorldFeedback**](WorldFeedback.md)
+
+### Authorization
+
+[authCookie](../README.md#authCookie)
 
 ### HTTP request headers
 

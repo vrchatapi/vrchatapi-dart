@@ -19,6 +19,8 @@ class PastDisplayName {
   PastDisplayName({
     required this.displayName,
 
+    required this.overrideCooldown,
+
     required this.reverted,
 
     required this.updatedAt,
@@ -26,6 +28,9 @@ class PastDisplayName {
 
   @JsonKey(name: r'displayName', required: true, includeIfNull: false)
   final String displayName;
+
+  @JsonKey(name: r'overrideCooldown', required: true, includeIfNull: false)
+  final bool overrideCooldown;
 
   @JsonKey(name: r'reverted', required: true, includeIfNull: false)
   final bool reverted;
@@ -38,12 +43,16 @@ class PastDisplayName {
       identical(this, other) ||
       other is PastDisplayName &&
           other.displayName == displayName &&
+          other.overrideCooldown == overrideCooldown &&
           other.reverted == reverted &&
           other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-      displayName.hashCode + reverted.hashCode + updatedAt.hashCode;
+      displayName.hashCode +
+      overrideCooldown.hashCode +
+      reverted.hashCode +
+      updatedAt.hashCode;
 
   factory PastDisplayName.fromJson(Map<String, dynamic> json) =>
       _$PastDisplayNameFromJson(json);

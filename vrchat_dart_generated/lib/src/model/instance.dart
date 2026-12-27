@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:vrchat_dart_generated/src/model/instance_platforms.dart';
+import 'package:vrchat_dart_generated/src/model/instance_friend_occupant.dart';
 import 'package:vrchat_dart_generated/src/model/instance_type.dart';
 import 'package:vrchat_dart_generated/src/model/instance_content_settings.dart';
 import 'package:vrchat_dart_generated/src/model/limited_user_instance.dart';
@@ -59,6 +60,10 @@ class Instance {
     this.displayVibeId,
 
     this.dominantLanguage,
+
+    this.friendIcons,
+
+    this.friendOccupants,
 
     this.friends,
 
@@ -204,6 +209,13 @@ class Instance {
   /// A BCP-47 language tag.
   @JsonKey(name: r'dominantLanguage', required: false, includeIfNull: false)
   final String? dominantLanguage;
+
+  /// The `iconUrl` of each entry in `friendOccupants`, in the same order.
+  @JsonKey(name: r'friendIcons', required: false, includeIfNull: false)
+  final List<String>? friendIcons;
+
+  @JsonKey(name: r'friendOccupants', required: false, includeIfNull: false)
+  final List<InstanceFriendOccupant>? friendOccupants;
 
   /// A users unique ID, usually in the form of `usr_c1644b5b-3ca4-45b4-97c6-a2a0de70d469`. Legacy players can have old IDs in the form of `8JoV9XEdpo`. The ID can never be changed.
   @JsonKey(name: r'friends', required: false, includeIfNull: false)
@@ -376,6 +388,8 @@ class Instance {
           other.displayName == displayName &&
           other.displayVibeId == displayVibeId &&
           other.dominantLanguage == dominantLanguage &&
+          other.friendIcons == friendIcons &&
+          other.friendOccupants == friendOccupants &&
           other.friends == friends &&
           other.full == full &&
           other.gameServerVersion == gameServerVersion &&
@@ -437,6 +451,8 @@ class Instance {
       (displayName == null ? 0 : displayName.hashCode) +
       displayVibeId.hashCode +
       dominantLanguage.hashCode +
+      friendIcons.hashCode +
+      friendOccupants.hashCode +
       friends.hashCode +
       full.hashCode +
       (gameServerVersion == null ? 0 : gameServerVersion.hashCode) +

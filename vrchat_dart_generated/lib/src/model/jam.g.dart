@@ -36,7 +36,7 @@ Jam _$JamFromJson(Map<String, dynamic> json) => $checkedCreate('Jam', json, (
     id: $checkedConvert('id', (v) => v as String),
     isVisible: $checkedConvert('isVisible', (v) => v as bool),
     moreInfo: $checkedConvert('moreInfo', (v) => v as String),
-    state: $checkedConvert('state', (v) => v as String),
+    state: $checkedConvert('state', (v) => $enumDecode(_$JamStateEnumMap, v)),
     stateChangeDates: $checkedConvert(
       'stateChangeDates',
       (v) => JamStateChangeDates.fromJson(v as Map<String, dynamic>),
@@ -65,7 +65,7 @@ Map<String, dynamic> _$JamToJson(Jam instance) => <String, dynamic>{
   'id': instance.id,
   'isVisible': instance.isVisible,
   'moreInfo': instance.moreInfo,
-  'state': instance.state,
+  'state': _$JamStateEnumMap[instance.state]!,
   'stateChangeDates': instance.stateChangeDates.toJson(),
   'submissionContentGateDate': instance.submissionContentGateDate
       ?.toIso8601String(),
@@ -73,4 +73,12 @@ Map<String, dynamic> _$JamToJson(Jam instance) => <String, dynamic>{
   'title': instance.title,
   'type': instance.type,
   'updated_at': instance.updatedAt.toIso8601String(),
+};
+
+const _$JamStateEnumMap = {
+  JamState.announced: 'announced',
+  JamState.closed: 'closed',
+  JamState.submissionsClosed: 'submissions_closed',
+  JamState.submissionsOpen: 'submissions_open',
+  JamState.winnersSelected: 'winners_selected',
 };

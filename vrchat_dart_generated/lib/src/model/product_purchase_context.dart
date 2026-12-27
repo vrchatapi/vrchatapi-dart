@@ -16,7 +16,28 @@ part 'product_purchase_context.g.dart';
 )
 class ProductPurchaseContext {
   /// Returns a new [ProductPurchaseContext] instance.
-  ProductPurchaseContext({this.locationType, this.worldId, this.worldName});
+  ProductPurchaseContext({
+    this.groupIcon,
+
+    this.groupId,
+
+    this.groupName,
+
+    this.locationType,
+
+    this.worldId,
+
+    this.worldName,
+  });
+
+  @JsonKey(name: r'groupIcon', required: false, includeIfNull: false)
+  final String? groupIcon;
+
+  @JsonKey(name: r'groupId', required: false, includeIfNull: false)
+  final String? groupId;
+
+  @JsonKey(name: r'groupName', required: false, includeIfNull: false)
+  final String? groupName;
 
   @JsonKey(name: r'locationType', required: false, includeIfNull: false)
   final String? locationType;
@@ -32,13 +53,21 @@ class ProductPurchaseContext {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is ProductPurchaseContext &&
+          other.groupIcon == groupIcon &&
+          other.groupId == groupId &&
+          other.groupName == groupName &&
           other.locationType == locationType &&
           other.worldId == worldId &&
           other.worldName == worldName;
 
   @override
   int get hashCode =>
-      locationType.hashCode + worldId.hashCode + worldName.hashCode;
+      groupIcon.hashCode +
+      groupId.hashCode +
+      groupName.hashCode +
+      locationType.hashCode +
+      worldId.hashCode +
+      worldName.hashCode;
 
   factory ProductPurchaseContext.fromJson(Map<String, dynamic> json) =>
       _$ProductPurchaseContextFromJson(json);

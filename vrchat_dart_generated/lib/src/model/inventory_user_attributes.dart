@@ -17,6 +17,10 @@ part 'inventory_user_attributes.g.dart';
 class InventoryUserAttributes {
   /// Returns a new [InventoryUserAttributes] instance.
   InventoryUserAttributes({
+    this.companionOffset,
+
+    this.primary,
+
     this.primaryColor,
 
     this.secondaryColor,
@@ -24,12 +28,22 @@ class InventoryUserAttributes {
     this.trailColor,
   });
 
+  @JsonKey(name: r'companionOffset', required: false, includeIfNull: false)
+  final String? companionOffset;
+
+  /// Six hexadecimal digits after a `#`.
+  @JsonKey(name: r'primary', required: false, includeIfNull: false)
+  final String? primary;
+
+  /// Six hexadecimal digits after a `#`.
   @JsonKey(name: r'primaryColor', required: false, includeIfNull: false)
   final String? primaryColor;
 
+  /// Six hexadecimal digits after a `#`.
   @JsonKey(name: r'secondaryColor', required: false, includeIfNull: false)
   final String? secondaryColor;
 
+  /// Six hexadecimal digits after a `#`.
   @JsonKey(name: r'trailColor', required: false, includeIfNull: false)
   final String? trailColor;
 
@@ -37,13 +51,19 @@ class InventoryUserAttributes {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is InventoryUserAttributes &&
+          other.companionOffset == companionOffset &&
+          other.primary == primary &&
           other.primaryColor == primaryColor &&
           other.secondaryColor == secondaryColor &&
           other.trailColor == trailColor;
 
   @override
   int get hashCode =>
-      primaryColor.hashCode + secondaryColor.hashCode + trailColor.hashCode;
+      companionOffset.hashCode +
+      primary.hashCode +
+      primaryColor.hashCode +
+      secondaryColor.hashCode +
+      trailColor.hashCode;
 
   factory InventoryUserAttributes.fromJson(Map<String, dynamic> json) =>
       _$InventoryUserAttributesFromJson(json);

@@ -164,7 +164,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getJams**
-> List<Jam> getJams(type)
+> List<Jam> getJams(type, states)
 
 Show jams list
 
@@ -180,9 +180,10 @@ import 'package:vrchat_dart_generated/api.dart';
 
 final api = VrchatDartGenerated().getJamsApi();
 final String type = avatar; // String | Only show jams of this type (`avatar` or `world`).
+final List<JamState> states = ; // List<JamState> | Only show jams in one of these states.
 
 try {
-    final response = api.getJams(type);
+    final response = api.getJams(type, states);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling JamsApi->getJams: $e\n');
@@ -194,6 +195,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **type** | **String**| Only show jams of this type (`avatar` or `world`). | [optional] 
+ **states** | [**List&lt;JamState&gt;**](JamState.md)| Only show jams in one of these states. | [optional] 
 
 ### Return type
 

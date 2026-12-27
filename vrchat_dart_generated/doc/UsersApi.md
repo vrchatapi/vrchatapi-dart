@@ -1496,7 +1496,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **searchUsers**
-> List<LimitedUserSearch> searchUsers(search, developerType, sort, customFields, n, offset, isInternalVariant)
+> List<LimitedUserSearch> searchUsers(search, developerType, sort, customFields, fuzzy, n, offset, isInternalVariant)
 
 Search All Users
 
@@ -1515,12 +1515,13 @@ final String search = search_example; // String | Searches by `displayName`. Wil
 final String developerType = developerType_example; // String | Active user by developer type, none for normal users and internal for moderators
 final UserSearchSort sort = ; // UserSearchSort | The order to return users in.
 final String customFields = customFields_example; // String | A comma-separated list of field names.
+final bool fuzzy = true; // bool | 
 final int n = 56; // int | The number of objects to return.
 final int offset = 56; // int | A zero-based offset from the default object sorting from where search results start.
 final bool isInternalVariant = false; // bool | Not quite sure what this actually does (exists on the website but doesn't seem to be used)
 
 try {
-    final response = api.searchUsers(search, developerType, sort, customFields, n, offset, isInternalVariant);
+    final response = api.searchUsers(search, developerType, sort, customFields, fuzzy, n, offset, isInternalVariant);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling UsersApi->searchUsers: $e\n');
@@ -1535,6 +1536,7 @@ Name | Type | Description  | Notes
  **developerType** | **String**| Active user by developer type, none for normal users and internal for moderators | [optional] 
  **sort** | [**UserSearchSort**](.md)| The order to return users in. | [optional] 
  **customFields** | **String**| A comma-separated list of field names. | [optional] 
+ **fuzzy** | **bool**|  | [optional] 
  **n** | **int**| The number of objects to return. | [optional] [default to 60]
  **offset** | **int**| A zero-based offset from the default object sorting from where search results start. | [optional] 
  **isInternalVariant** | **bool**| Not quite sure what this actually does (exists on the website but doesn't seem to be used) | [optional] 

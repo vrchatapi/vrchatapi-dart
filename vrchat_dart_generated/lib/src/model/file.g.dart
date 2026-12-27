@@ -51,6 +51,7 @@ File _$FileFromJson(Map<String, dynamic> json) =>
           (v) => v as String?,
         ),
         name: $checkedConvert('name', (v) => v as String),
+        order: $checkedConvert('order', (v) => (v as num?)?.toInt()),
         ownerId: $checkedConvert('ownerId', (v) => v as String),
         tags: $checkedConvert(
           'tags',
@@ -77,6 +78,7 @@ Map<String, dynamic> _$FileToJson(File instance) => <String, dynamic>{
   'mimeType': _$MIMETypeEnumMap[instance.mimeType]!,
   'modifiedThumbnailFileName': ?instance.modifiedThumbnailFileName,
   'name': instance.name,
+  'order': ?instance.order,
   'ownerId': instance.ownerId,
   'tags': instance.tags,
   'versions': instance.versions.map((e) => e.toJson()).toList(),

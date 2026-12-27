@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:vrchat_dart_generated/src/model/image_mask.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_asset.dart';
 
 import 'package:json_annotation/json_annotation.dart';
@@ -80,7 +81,7 @@ class InventoryMetadata {
   final List<String>? inventoryItemsToInstantiate;
 
   @JsonKey(name: r'maskTag', required: false, includeIfNull: false)
-  final String? maskTag;
+  final ImageMask? maskTag;
 
   @JsonKey(name: r'propId', required: false, includeIfNull: false)
   final String? propId;

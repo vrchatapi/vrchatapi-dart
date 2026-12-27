@@ -11,6 +11,7 @@ import 'package:dio/dio.dart';
 
 import 'package:vrchat_dart_generated/src/model/create_jam_submission_request.dart';
 import 'package:vrchat_dart_generated/src/model/jam.dart';
+import 'package:vrchat_dart_generated/src/model/jam_state.dart';
 import 'package:vrchat_dart_generated/src/model/jam_submission.dart';
 import 'package:vrchat_dart_generated/src/model/success.dart';
 
@@ -296,6 +297,7 @@ class JamsApi {
   ///
   /// Parameters:
   /// * [type] - Only show jams of this type (`avatar` or `world`).
+  /// * [states] - Only show jams in one of these states.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -307,6 +309,7 @@ class JamsApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<List<Jam>>> getJams({
     String? type,
+    List<JamState>? states,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -332,7 +335,10 @@ class JamsApi {
       validateStatus: validateStatus,
     );
 
-    final _queryParameters = <String, dynamic>{if (type != null) r'type': type};
+    final _queryParameters = <String, dynamic>{
+      if (type != null) r'type': type,
+      if (states != null) r'states': states,
+    };
 
     final _response = await _dio.request<Object>(
       _path,
