@@ -11,14 +11,18 @@ part of 'websocket_message_unknown.dart';
 WebsocketMessageUnknown _$WebsocketMessageUnknownFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('WebsocketMessageUnknown', json, ($checkedConvert) {
-  $checkKeys(json, requiredKeys: const ['type']);
   final val = WebsocketMessageUnknown(
     content: $checkedConvert('content', (v) => v),
-    type: $checkedConvert('type', (v) => v as String),
+    err: $checkedConvert('err', (v) => v as String?),
+    type: $checkedConvert('type', (v) => v as String?),
   );
   return val;
 });
 
 Map<String, dynamic> _$WebsocketMessageUnknownToJson(
   WebsocketMessageUnknown instance,
-) => <String, dynamic>{'content': ?instance.content, 'type': instance.type};
+) => <String, dynamic>{
+  'content': ?instance.content,
+  'err': ?instance.err,
+  'type': ?instance.type,
+};

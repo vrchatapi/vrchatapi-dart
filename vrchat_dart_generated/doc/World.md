@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **heat** | **int** |  | [default to 0]
 **id** | **String** | WorldID be \"offline\" on User profiles if you are not friends with that user. | 
 **imageUrl** | **String** |  | 
+**instanceNames** | **Map&lt;String, String&gt;** | The display name of each instance, keyed by instance ID. | [optional] 
 **instances** | [**List&lt;List&lt;Object&gt;&gt;**](List.md) | Will always be an empty list when unauthenticated. | [optional] 
 **isHypeTrainEligible** | **bool** |  | [optional] 
 **labsPublicationDate** | **String** |  | 
@@ -30,6 +31,7 @@ Name | Type | Description | Notes
 **namespace** | **String** |  | [optional] 
 **occupants** | **int** | Will always be `0` when unauthenticated. | [optional] [default to 0]
 **organization** | **String** |  | [default to 'vrchat']
+**pendingUpload** | **bool** |  | [optional] 
 **popularity** | **int** |  | [default to 0]
 **previewYoutubeId** | **String** |  | [optional] 
 **privateOccupants** | **int** | Will always be `0` when unauthenticated. | [optional] [default to 0]

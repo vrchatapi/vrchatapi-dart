@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:vrchat_dart_generated/src/model/jam_state_change_dates.dart';
+import 'package:vrchat_dart_generated/src/model/jam_state.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -58,9 +59,8 @@ class Jam {
   @JsonKey(name: r'moreInfo', required: true, includeIfNull: false)
   final String moreInfo;
 
-  /// One of: - submissions_open - closed
   @JsonKey(name: r'state', required: true, includeIfNull: false)
-  final String state;
+  final JamState state;
 
   @JsonKey(name: r'stateChangeDates', required: true, includeIfNull: false)
   final JamStateChangeDates stateChangeDates;

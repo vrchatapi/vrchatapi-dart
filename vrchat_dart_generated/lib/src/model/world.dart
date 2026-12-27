@@ -49,6 +49,8 @@ class World {
 
     required this.imageUrl,
 
+    this.instanceNames,
+
     this.instances,
 
     this.isHypeTrainEligible,
@@ -64,6 +66,8 @@ class World {
     this.occupants = 0,
 
     this.organization = 'vrchat',
+
+    this.pendingUpload,
 
     this.popularity = 0,
 
@@ -157,6 +161,10 @@ class World {
   @JsonKey(name: r'imageUrl', required: true, includeIfNull: false)
   final String imageUrl;
 
+  /// The display name of each instance, keyed by instance ID.
+  @JsonKey(name: r'instanceNames', required: false, includeIfNull: false)
+  final Map<String, String>? instanceNames;
+
   /// Will always be an empty list when unauthenticated.
   @JsonKey(name: r'instances', required: false, includeIfNull: false)
   final List<List<Object>>? instances;
@@ -183,6 +191,9 @@ class World {
 
   @JsonKey(name: r'organization', required: true, includeIfNull: false)
   final String organization;
+
+  @JsonKey(name: r'pendingUpload', required: false, includeIfNull: false)
+  final bool? pendingUpload;
 
   // minimum: 0
   @JsonKey(name: r'popularity', required: true, includeIfNull: false)
@@ -264,6 +275,7 @@ class World {
           other.heat == heat &&
           other.id == id &&
           other.imageUrl == imageUrl &&
+          other.instanceNames == instanceNames &&
           other.instances == instances &&
           other.isHypeTrainEligible == isHypeTrainEligible &&
           other.labsPublicationDate == labsPublicationDate &&
@@ -272,6 +284,7 @@ class World {
           other.namespace == namespace &&
           other.occupants == occupants &&
           other.organization == organization &&
+          other.pendingUpload == pendingUpload &&
           other.popularity == popularity &&
           other.previewYoutubeId == previewYoutubeId &&
           other.privateOccupants == privateOccupants &&
@@ -307,6 +320,7 @@ class World {
       heat.hashCode +
       id.hashCode +
       imageUrl.hashCode +
+      instanceNames.hashCode +
       instances.hashCode +
       isHypeTrainEligible.hashCode +
       labsPublicationDate.hashCode +
@@ -315,6 +329,7 @@ class World {
       namespace.hashCode +
       occupants.hashCode +
       organization.hashCode +
+      pendingUpload.hashCode +
       popularity.hashCode +
       (previewYoutubeId == null ? 0 : previewYoutubeId.hashCode) +
       privateOccupants.hashCode +

@@ -38,12 +38,15 @@ Map<String, dynamic> _$LicenseToJson(License instance) => <String, dynamic>{
 
 const _$LicenseActionEnumMap = {
   LicenseAction.have: 'have',
+  LicenseAction.interest: 'interest',
   LicenseAction.wear: 'wear',
 };
 
 const _$LicenseTypeEnumMap = {
   LicenseType.avatar: 'avatar',
+  LicenseType.item: 'item',
   LicenseType.licenseGroup: 'licenseGroup',
   LicenseType.permission: 'permission',
   LicenseType.product: 'product',
+  LicenseType.role: 'role',
 };

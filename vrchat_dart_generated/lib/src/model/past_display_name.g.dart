@@ -12,10 +12,16 @@ PastDisplayName _$PastDisplayNameFromJson(Map<String, dynamic> json) =>
     $checkedCreate('PastDisplayName', json, ($checkedConvert) {
       $checkKeys(
         json,
-        requiredKeys: const ['displayName', 'reverted', 'updated_at'],
+        requiredKeys: const [
+          'displayName',
+          'overrideCooldown',
+          'reverted',
+          'updated_at',
+        ],
       );
       final val = PastDisplayName(
         displayName: $checkedConvert('displayName', (v) => v as String),
+        overrideCooldown: $checkedConvert('overrideCooldown', (v) => v as bool),
         reverted: $checkedConvert('reverted', (v) => v as bool),
         updatedAt: $checkedConvert(
           'updated_at',
@@ -28,6 +34,7 @@ PastDisplayName _$PastDisplayNameFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$PastDisplayNameToJson(PastDisplayName instance) =>
     <String, dynamic>{
       'displayName': instance.displayName,
+      'overrideCooldown': instance.overrideCooldown,
       'reverted': instance.reverted,
       'updated_at': instance.updatedAt.toIso8601String(),
     };

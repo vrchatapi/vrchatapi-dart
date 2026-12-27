@@ -9,6 +9,7 @@ import 'package:vrchat_dart_generated/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **hasNext** | **bool** | Whether there are more results after this page. | [optional] 
+**nextCursor** | **String** | The cursor for the next page. | [optional] 
 **results** | [**List&lt;CalendarEvent&gt;**](CalendarEvent.md) |  | [optional] 
 **totalCount** | **int** | The total number of results that the query would return if there were no pagination. | [optional] 
 

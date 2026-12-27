@@ -23,9 +23,10 @@ class MiscellaneousApi {
   const MiscellaneousApi(this._dio);
 
   /// Get Assigned Permissions
-  /// Returns a list of all permissions currently granted by the user. Permissions are assigned e.g. by subscribing to VRC+.
+  /// Returns the permissions granted to the current user.
   ///
   /// Parameters:
+  /// * [condensed] - Return an object keyed by permission name instead of a list.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -33,9 +34,10 @@ class MiscellaneousApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [List<Permission>] as data
+  /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<List<Permission>>> getAssignedPermissions({
+  Future<Response<Object>> getAssignedPermissions({
+    bool? condensed,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -61,25 +63,26 @@ class MiscellaneousApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (condensed != null) r'condensed': condensed,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
     );
 
-    List<Permission>? _responseData;
+    Object? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<Permission>, Permission>(
-              rawData,
-              'List<Permission>',
-              growable: true,
-            );
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -90,7 +93,7 @@ class MiscellaneousApi {
       );
     }
 
-    return Response<List<Permission>>(
+    return Response<Object>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

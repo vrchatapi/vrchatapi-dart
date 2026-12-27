@@ -9,6 +9,7 @@ import 'package:vrchat_dart_generated/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **displayName** | **String** |  | 
+**overrideCooldown** | **bool** |  | 
 **reverted** | **bool** |  | 
 **updatedAt** | [**DateTime**](DateTime.md) |  | 
 

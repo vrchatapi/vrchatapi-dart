@@ -16,23 +16,28 @@ part 'websocket_message.g.dart';
 )
 class WebsocketMessage {
   /// Returns a new [WebsocketMessage] instance.
-  WebsocketMessage({required this.type, this.content});
+  WebsocketMessage({this.type, this.content, this.err});
 
-  @JsonKey(name: r'type', required: true, includeIfNull: false)
-  final String type;
+  @JsonKey(name: r'type', required: false, includeIfNull: false)
+  final String? type;
 
   @JsonKey(name: r'content', required: false, includeIfNull: false)
   final Object? content;
+
+  @JsonKey(name: r'err', required: false, includeIfNull: false)
+  final String? err;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is WebsocketMessage &&
           other.type == type &&
-          other.content == content;
+          other.content == content &&
+          other.err == err;
 
   @override
-  int get hashCode => type.hashCode + (content == null ? 0 : content.hashCode);
+  int get hashCode =>
+      type.hashCode + (content == null ? 0 : content.hashCode) + err.hashCode;
 
   factory WebsocketMessage.fromJson(Map<String, dynamic> json) =>
       _$WebsocketMessageFromJson(json);

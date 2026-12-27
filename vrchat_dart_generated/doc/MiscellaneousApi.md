@@ -25,11 +25,11 @@ Method | HTTP request | Description
 
 
 # **getAssignedPermissions**
-> List<Permission> getAssignedPermissions()
+> Object getAssignedPermissions(condensed)
 
 Get Assigned Permissions
 
-Returns a list of all permissions currently granted by the user. Permissions are assigned e.g. by subscribing to VRC+.
+Returns the permissions granted to the current user.
 
 ### Example
 ```dart
@@ -40,9 +40,10 @@ import 'package:vrchat_dart_generated/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
 
 final api = VrchatDartGenerated().getMiscellaneousApi();
+final bool condensed = true; // bool | Return an object keyed by permission name instead of a list.
 
 try {
-    final response = api.getAssignedPermissions();
+    final response = api.getAssignedPermissions(condensed);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling MiscellaneousApi->getAssignedPermissions: $e\n');
@@ -50,11 +51,14 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **condensed** | **bool**| Return an object keyed by permission name instead of a list. | [optional] 
 
 ### Return type
 
-[**List&lt;Permission&gt;**](Permission.md)
+**Object**
 
 ### Authorization
 

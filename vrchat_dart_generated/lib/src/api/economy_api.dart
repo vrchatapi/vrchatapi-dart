@@ -18,8 +18,12 @@ import 'package:vrchat_dart_generated/src/model/economy_balances.dart';
 import 'package:vrchat_dart_generated/src/model/economy_payout_list.dart';
 import 'package:vrchat_dart_generated/src/model/economy_payout_status.dart';
 import 'package:vrchat_dart_generated/src/model/economy_status.dart';
+import 'package:vrchat_dart_generated/src/model/economy_subscription.dart';
+import 'package:vrchat_dart_generated/src/model/held_license.dart';
 import 'package:vrchat_dart_generated/src/model/license.dart';
+import 'package:vrchat_dart_generated/src/model/license_action.dart';
 import 'package:vrchat_dart_generated/src/model/license_group.dart';
+import 'package:vrchat_dart_generated/src/model/license_type.dart';
 import 'package:vrchat_dart_generated/src/model/order_option_short.dart';
 import 'package:vrchat_dart_generated/src/model/product.dart';
 import 'package:vrchat_dart_generated/src/model/product_listing.dart';
@@ -1374,9 +1378,9 @@ class EconomyApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [List<Object>] as data
+  /// Returns a [Future] containing a [Response] with a [List<EconomySubscription>] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<List<Object>>> getEconomySubscriptions({
+  Future<Response<List<EconomySubscription>>> getEconomySubscriptions({
     required String subscriberId,
     int? n = 60,
     int? offset,
@@ -1420,15 +1424,15 @@ class EconomyApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    List<Object>? _responseData;
+    List<EconomySubscription>? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<Object>, Object>(
+          : deserialize<List<EconomySubscription>, EconomySubscription>(
               rawData,
-              'List<Object>',
+              'List<EconomySubscription>',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -1441,7 +1445,7 @@ class EconomyApi {
       );
     }
 
-    return Response<List<Object>>(
+    return Response<List<EconomySubscription>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1540,12 +1544,125 @@ class EconomyApi {
     );
   }
 
+  /// Get Licenses
+  /// Returns licenses by owner, holder, or what they are for.
+  ///
+  /// Parameters:
+  /// * [forAction]
+  /// * [forId] - The ID of what the license is for, of the type given by `forType`.
+  /// * [forType]
+  /// * [isActive]
+  /// * [licenseHolder] - Set to `me` to list the current user's licenses.
+  /// * [licenseHolderId]
+  /// * [ownerId]
+  /// * [n] - The number of objects to return.
+  /// * [offset] - A zero-based offset from the default object sorting from where search results start.
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [List<HeldLicense>] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<List<HeldLicense>>> getLicenses({
+    LicenseAction? forAction,
+    String? forId,
+    LicenseType? forType,
+    bool? isActive,
+    String? licenseHolder,
+    String? licenseHolderId,
+    String? ownerId,
+    int? n = 60,
+    int? offset,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/licenses';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'authCookie',
+            'keyName': 'auth',
+            'where': '',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (forAction != null) r'forAction': forAction,
+      if (forId != null) r'forId': forId,
+      if (forType != null) r'forType': forType,
+      if (isActive != null) r'isActive': isActive,
+      if (licenseHolder != null) r'licenseHolder': licenseHolder,
+      if (licenseHolderId != null) r'licenseHolderId': licenseHolderId,
+      if (ownerId != null) r'ownerId': ownerId,
+      if (n != null) r'n': n,
+      if (offset != null) r'offset': offset,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    List<HeldLicense>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<HeldLicense>, HeldLicense>(
+              rawData,
+              'List<HeldLicense>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<HeldLicense>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Get Product Listing
   /// Gets a product listing
   ///
   /// Parameters:
   /// * [productId] - Must be a valid product ID.
   /// * [hydrate] - Populates some fields and changes types of others for certain objects.
+  /// * [hydrateProducts] - Include each listing's products in its `hydratedProducts`.
+  /// * [hydrateStores]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -1558,6 +1675,8 @@ class EconomyApi {
   Future<Response<ProductListing>> getProductListing({
     required String productId,
     bool? hydrate,
+    bool? hydrateProducts,
+    bool? hydrateStores,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1590,6 +1709,8 @@ class EconomyApi {
 
     final _queryParameters = <String, dynamic>{
       if (hydrate != null) r'hydrate': hydrate,
+      if (hydrateProducts != null) r'hydrateProducts': hydrateProducts,
+      if (hydrateStores != null) r'hydrateStores': hydrateStores,
     };
 
     final _response = await _dio.request<Object>(
@@ -2576,7 +2697,7 @@ class EconomyApi {
   /// * [storeId]
   /// * [hydrateContext]
   /// * [hydrateListings] - Listings fields will be populated.
-  /// * [hydrateProducts] - Products fields will be populated.
+  /// * [hydrateProducts] - Include each listing's products in its `hydratedProducts`.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request

@@ -148,7 +148,7 @@ final int minimumInterestCount = 5; // int | Filter for calendar event discovery
 final int minimumRemainingMinutes = 10; // int | Filter for calendar event discovery.
 final int upcomingOffsetMinutes = 10080; // int | Filter for calendar event discovery.
 final int n = 56; // int | The number of objects to return.
-final String nextCursor = nextCursor_example; // String | Cursor returned from previous calendar discovery queries (see nextCursor property of the schema CalendarEventDiscovery).
+final String nextCursor = nextCursor_example; // String | The `nextCursor` from the previous page.
 final bool requireLinkedInstance = true; // bool | 
 final CalendarEventDiscoverySort upcomingSort = ; // CalendarEventDiscoverySort | 
 
@@ -174,7 +174,7 @@ Name | Type | Description  | Notes
  **minimumRemainingMinutes** | **int**| Filter for calendar event discovery. | [optional] 
  **upcomingOffsetMinutes** | **int**| Filter for calendar event discovery. | [optional] 
  **n** | **int**| The number of objects to return. | [optional] [default to 60]
- **nextCursor** | **String**| Cursor returned from previous calendar discovery queries (see nextCursor property of the schema CalendarEventDiscovery). | [optional] 
+ **nextCursor** | **String**| The `nextCursor` from the previous page. | [optional] 
  **requireLinkedInstance** | **bool**|  | [optional] 
  **upcomingSort** | [**CalendarEventDiscoverySort**](.md)|  | [optional] 
 
@@ -496,7 +496,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getGroupCalendarEvents**
-> PaginatedCalendarEventList getGroupCalendarEvents(groupId, date, n, offset, limit, after, sort)
+> PaginatedCalendarEventList getGroupCalendarEvents(groupId, date, n, offset, limit, after, nextCursor, sort)
 
 List a group's calendar events
 
@@ -517,10 +517,11 @@ final int n = 56; // int | The number of objects to return.
 final int offset = 56; // int | A zero-based offset from the default object sorting from where search results start.
 final int limit = 100; // int | The maximum number of entries to get.
 final DateTime after = 2013-10-20T19:20:30+01:00; // DateTime | Only return events starting after this date.
+final String nextCursor = nextCursor_example; // String | The `nextCursor` from the previous page.
 final String sort = startTime_ascending; // String | 
 
 try {
-    final response = api.getGroupCalendarEvents(groupId, date, n, offset, limit, after, sort);
+    final response = api.getGroupCalendarEvents(groupId, date, n, offset, limit, after, nextCursor, sort);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling CalendarApi->getGroupCalendarEvents: $e\n');
@@ -537,6 +538,7 @@ Name | Type | Description  | Notes
  **offset** | **int**| A zero-based offset from the default object sorting from where search results start. | [optional] 
  **limit** | **int**| The maximum number of entries to get. | [optional] 
  **after** | **DateTime**| Only return events starting after this date. | [optional] 
+ **nextCursor** | **String**| The `nextCursor` from the previous page. | [optional] 
  **sort** | **String**|  | [optional] 
 
 ### Return type

@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **gradientStart** | **String** | Six hexadecimal digits, without a leading `#`. | [optional] 
 **imageUrl** | **String** |  | [optional] 
 **inventoryItemsToInstantiate** | **List&lt;String&gt;** | Only in bundles | [optional] 
-**maskTag** | **String** |  | [optional] 
+**maskTag** | [**ImageMask**](ImageMask.md) |  | [optional] 
 **propId** | **String** |  | [optional] 
 **propKind** | **int** |  | [optional] 
 **viewfinderBundleId** | **String** |  | [optional] 

@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **id** | **String** |  | 
 **isVisible** | **bool** |  | 
 **moreInfo** | **String** |  | 
-**state** | **String** | One of: - submissions_open - closed | 
+**state** | [**JamState**](JamState.md) |  | 
 **stateChangeDates** | [**JamStateChangeDates**](JamStateChangeDates.md) |  | 
 **submissionContentGateDate** | [**DateTime**](DateTime.md) |  | 
 **submissionContentGated** | **bool** |  | 

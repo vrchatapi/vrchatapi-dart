@@ -135,10 +135,12 @@ doc/EconomyPayoutEligibility.md
 doc/EconomyPayoutList.md
 doc/EconomyPayoutStatus.md
 doc/EconomyStatus.md
+doc/EconomySubscription.md
 doc/EquipInventoryItemRequest.md
 doc/Error.md
 doc/Favorite.md
 doc/FavoriteGroup.md
+doc/FavoriteGroupAvatar.md
 doc/FavoriteGroupContents.md
 doc/FavoriteGroupContentsItem.md
 doc/FavoriteGroupContentsItemAvatar.md
@@ -280,6 +282,7 @@ doc/GroupTransferable.md
 doc/GroupTransferableRequirements.md
 doc/GroupUserVisibility.md
 doc/GroupsApi.md
+doc/HeldLicense.md
 doc/HypeTrain.md
 doc/HypeTrainLevel.md
 doc/ImageAnimationStyle.md
@@ -352,6 +355,7 @@ doc/InstanceDiscoveryCapacityLimit.md
 doc/InstanceDiscoveryMode.md
 doc/InstanceDiscoveryPlatform.md
 doc/InstanceDiscoveryWorldPool.md
+doc/InstanceFriendOccupant.md
 doc/InstanceHypeTrain.md
 doc/InstanceOptions.md
 doc/InstancePlatforms.md
@@ -382,6 +386,7 @@ doc/InviteMessageType.md
 doc/InviteRequest.md
 doc/InviteResponse.md
 doc/Jam.md
+doc/JamState.md
 doc/JamStateChangeDates.md
 doc/JamSubmission.md
 doc/JamsApi.md
@@ -555,6 +560,7 @@ doc/TwoFactorAuthType.md
 doc/TwoFactorEmailCode.md
 doc/TwoFactorRecoveryCode.md
 doc/TwoFactorRecoveryCodes.md
+doc/UnavailableAvatar.md
 doc/UnavailableWorld.md
 doc/UnityPackage.md
 doc/UpdateAssetReviewNotesRequest.md
@@ -635,9 +641,7 @@ doc/WebsocketInstanceQueueJoinedEncoded.md
 doc/WebsocketInstanceQueueReady.md
 doc/WebsocketInstanceQueueReadyEncoded.md
 doc/WebsocketMessage.md
-doc/WebsocketMessageError.md
 doc/WebsocketMessageUnknown.md
-doc/WebsocketMessageUntyped.md
 doc/WebsocketModifiedImageUpdate.md
 doc/WebsocketModifiedImageUpdateEncoded.md
 doc/WebsocketNotification.md
@@ -668,6 +672,7 @@ doc/WebsocketUserUpdateEncoded.md
 doc/WebsocketUserUpdateUser.md
 doc/World.md
 doc/WorldFavoriteList.md
+doc/WorldFeedback.md
 doc/WorldMetadata.md
 doc/WorldPublishStatus.md
 doc/WorldRating.md
@@ -831,10 +836,12 @@ lib/src/model/economy_payout_eligibility.dart
 lib/src/model/economy_payout_list.dart
 lib/src/model/economy_payout_status.dart
 lib/src/model/economy_status.dart
+lib/src/model/economy_subscription.dart
 lib/src/model/equip_inventory_item_request.dart
 lib/src/model/error.dart
 lib/src/model/favorite.dart
 lib/src/model/favorite_group.dart
+lib/src/model/favorite_group_avatar.dart
 lib/src/model/favorite_group_contents.dart
 lib/src/model/favorite_group_contents_item.dart
 lib/src/model/favorite_group_contents_item_avatar.dart
@@ -972,6 +979,7 @@ lib/src/model/group_search_sort.dart
 lib/src/model/group_transferable.dart
 lib/src/model/group_transferable_requirements.dart
 lib/src/model/group_user_visibility.dart
+lib/src/model/held_license.dart
 lib/src/model/hype_train.dart
 lib/src/model/hype_train_level.dart
 lib/src/model/image_animation_style.dart
@@ -1044,6 +1052,7 @@ lib/src/model/instance_discovery_capacity_limit.dart
 lib/src/model/instance_discovery_mode.dart
 lib/src/model/instance_discovery_platform.dart
 lib/src/model/instance_discovery_world_pool.dart
+lib/src/model/instance_friend_occupant.dart
 lib/src/model/instance_hype_train.dart
 lib/src/model/instance_options.dart
 lib/src/model/instance_platforms.dart
@@ -1071,6 +1080,7 @@ lib/src/model/invite_message_type.dart
 lib/src/model/invite_request.dart
 lib/src/model/invite_response.dart
 lib/src/model/jam.dart
+lib/src/model/jam_state.dart
 lib/src/model/jam_state_change_dates.dart
 lib/src/model/jam_submission.dart
 lib/src/model/join_group_request.dart
@@ -1238,6 +1248,7 @@ lib/src/model/two_factor_auth_type.dart
 lib/src/model/two_factor_email_code.dart
 lib/src/model/two_factor_recovery_code.dart
 lib/src/model/two_factor_recovery_codes.dart
+lib/src/model/unavailable_avatar.dart
 lib/src/model/unavailable_world.dart
 lib/src/model/unity_package.dart
 lib/src/model/update_asset_review_notes_request.dart
@@ -1317,9 +1328,7 @@ lib/src/model/websocket_instance_queue_joined_encoded.dart
 lib/src/model/websocket_instance_queue_ready.dart
 lib/src/model/websocket_instance_queue_ready_encoded.dart
 lib/src/model/websocket_message.dart
-lib/src/model/websocket_message_error.dart
 lib/src/model/websocket_message_unknown.dart
-lib/src/model/websocket_message_untyped.dart
 lib/src/model/websocket_modified_image_update.dart
 lib/src/model/websocket_modified_image_update_encoded.dart
 lib/src/model/websocket_notification.dart
@@ -1350,6 +1359,7 @@ lib/src/model/websocket_user_update_encoded.dart
 lib/src/model/websocket_user_update_user.dart
 lib/src/model/world.dart
 lib/src/model/world_favorite_list.dart
+lib/src/model/world_feedback.dart
 lib/src/model/world_metadata.dart
 lib/src/model/world_publish_status.dart
 lib/src/model/world_rating.dart
@@ -1491,8 +1501,10 @@ test/economy_payout_list_test.dart
 test/economy_payout_status_test.dart
 test/economy_payout_test.dart
 test/economy_status_test.dart
+test/economy_subscription_test.dart
 test/equip_inventory_item_request_test.dart
 test/error_test.dart
+test/favorite_group_avatar_test.dart
 test/favorite_group_contents_item_avatar_test.dart
 test/favorite_group_contents_item_base_test.dart
 test/favorite_group_contents_item_friend_test.dart
@@ -1636,6 +1648,7 @@ test/group_transferable_requirements_test.dart
 test/group_transferable_test.dart
 test/group_user_visibility_test.dart
 test/groups_api_test.dart
+test/held_license_test.dart
 test/hype_train_level_test.dart
 test/hype_train_test.dart
 test/image_animation_style_test.dart
@@ -1707,6 +1720,7 @@ test/instance_discovery_mode_test.dart
 test/instance_discovery_platform_test.dart
 test/instance_discovery_test.dart
 test/instance_discovery_world_pool_test.dart
+test/instance_friend_occupant_test.dart
 test/instance_hype_train_test.dart
 test/instance_options_test.dart
 test/instance_platforms_test.dart
@@ -1738,6 +1752,7 @@ test/invite_message_type_test.dart
 test/invite_request_test.dart
 test/invite_response_test.dart
 test/jam_state_change_dates_test.dart
+test/jam_state_test.dart
 test/jam_submission_test.dart
 test/jam_test.dart
 test/jams_api_test.dart
@@ -1911,6 +1926,7 @@ test/two_factor_auth_type_test.dart
 test/two_factor_email_code_test.dart
 test/two_factor_recovery_code_test.dart
 test/two_factor_recovery_codes_test.dart
+test/unavailable_avatar_test.dart
 test/unavailable_world_test.dart
 test/unity_package_test.dart
 test/update_asset_review_notes_request_test.dart
@@ -1990,10 +2006,8 @@ test/websocket_instance_queue_joined_encoded_test.dart
 test/websocket_instance_queue_joined_test.dart
 test/websocket_instance_queue_ready_encoded_test.dart
 test/websocket_instance_queue_ready_test.dart
-test/websocket_message_error_test.dart
 test/websocket_message_test.dart
 test/websocket_message_unknown_test.dart
-test/websocket_message_untyped_test.dart
 test/websocket_modified_image_update_encoded_test.dart
 test/websocket_modified_image_update_test.dart
 test/websocket_notification_detail_boop_test.dart
@@ -2023,6 +2037,7 @@ test/websocket_user_update_encoded_test.dart
 test/websocket_user_update_test.dart
 test/websocket_user_update_user_test.dart
 test/world_favorite_list_test.dart
+test/world_feedback_test.dart
 test/world_metadata_test.dart
 test/world_publish_status_test.dart
 test/world_rating_test.dart

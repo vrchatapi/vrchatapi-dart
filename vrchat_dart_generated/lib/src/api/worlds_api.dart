@@ -21,6 +21,7 @@ import 'package:vrchat_dart_generated/src/model/set_world_rating_request.dart';
 import 'package:vrchat_dart_generated/src/model/sort_option.dart';
 import 'package:vrchat_dart_generated/src/model/update_world_request.dart';
 import 'package:vrchat_dart_generated/src/model/world.dart';
+import 'package:vrchat_dart_generated/src/model/world_feedback.dart';
 import 'package:vrchat_dart_generated/src/model/world_metadata.dart';
 import 'package:vrchat_dart_generated/src/model/world_publish_status.dart';
 import 'package:vrchat_dart_generated/src/model/world_rating.dart';
@@ -918,9 +919,9 @@ class WorldsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [List<LimitedWorld>] as data
+  /// Returns a [Future] containing a [Response] with a [List<World>] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<List<LimitedWorld>>> getRecentWorlds({
+  Future<Response<List<World>>> getRecentWorlds({
     bool? featured,
     SortOption? sort,
     int? n = 60,
@@ -984,15 +985,15 @@ class WorldsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    List<LimitedWorld>? _responseData;
+    List<World>? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<List<LimitedWorld>, LimitedWorld>(
+          : deserialize<List<World>, World>(
               rawData,
-              'List<LimitedWorld>',
+              'List<World>',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -1005,7 +1006,7 @@ class WorldsApi {
       );
     }
 
-    return Response<List<LimitedWorld>>(
+    return Response<List<World>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1079,6 +1080,102 @@ class WorldsApi {
     }
 
     return Response<World>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Get World Feedback
+  /// Returns the report totals for a version of a world the caller owns.
+  ///
+  /// Parameters:
+  /// * [worldId] - Must be a valid world ID.
+  /// * [versionId] - Version ID of the asset.
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [WorldFeedback] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<WorldFeedback>> getWorldFeedback({
+    required String worldId,
+    required int versionId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/worlds/{worldId}/{versionId}/feedback'
+        .replaceAll(
+          '{'
+          r'worldId'
+          '}',
+          worldId.toString(),
+        )
+        .replaceAll(
+          '{'
+          r'versionId'
+          '}',
+          versionId.toString(),
+        );
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'authCookie',
+            'keyName': 'auth',
+            'where': '',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    WorldFeedback? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<WorldFeedback, WorldFeedback>(
+              rawData,
+              'WorldFeedback',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<WorldFeedback>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

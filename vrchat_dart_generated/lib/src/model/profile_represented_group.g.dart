@@ -20,7 +20,7 @@ ProfileRepresentedGroup _$ProfileRepresentedGroupFromJson(
       'nameplateAnchor',
       (v) => $enumDecodeNullable(_$GroupNameplateAnchorEnumMap, v),
     ),
-    nameplateUrl: $checkedConvert('nameplateUrl', (v) => v),
+    nameplateUrl: $checkedConvert('nameplateUrl', (v) => v as String?),
   );
   return val;
 });

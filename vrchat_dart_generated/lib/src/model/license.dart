@@ -31,7 +31,7 @@ class License {
   @JsonKey(name: r'forAction', required: true, includeIfNull: false)
   final LicenseAction forAction;
 
-  /// Either a AvatarID, LicenseGroupID, PermissionID or ProductID. This depends on the `forType` field.
+  /// The ID of what the license is for, of the type given by `forType`.
   @JsonKey(name: r'forId', required: true, includeIfNull: false)
   final String forId;
 

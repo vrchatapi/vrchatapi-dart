@@ -670,7 +670,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getFiles**
-> List<File> getFiles(tag, userId, n, offset)
+> List<File> getFiles(galleryId, tag, userId, n, offset)
 
 List Files
 
@@ -685,13 +685,14 @@ import 'package:vrchat_dart_generated/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('authCookie').apiKeyPrefix = 'Bearer';
 
 final api = VrchatDartGenerated().getFilesApi();
+final String galleryId = galleryId_example; // String | The avatar whose gallery to list. Required when `tag` is `avatargallery`.
 final String tag = tag_example; // String | Tag, for example \"icon\" or \"gallery\", not included by default.
 final String userId = userId_example; // String | UserID, will always generate a 500 permission error.
 final int n = 56; // int | The number of objects to return.
 final int offset = 56; // int | A zero-based offset from the default object sorting from where search results start.
 
 try {
-    final response = api.getFiles(tag, userId, n, offset);
+    final response = api.getFiles(galleryId, tag, userId, n, offset);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling FilesApi->getFiles: $e\n');
@@ -702,6 +703,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **galleryId** | **String**| The avatar whose gallery to list. Required when `tag` is `avatargallery`. | [optional] 
  **tag** | **String**| Tag, for example \"icon\" or \"gallery\", not included by default. | [optional] 
  **userId** | **String**| UserID, will always generate a 500 permission error. | [optional] 
  **n** | **int**| The number of objects to return. | [optional] [default to 60]

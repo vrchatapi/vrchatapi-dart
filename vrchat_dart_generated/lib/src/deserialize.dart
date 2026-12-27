@@ -105,10 +105,12 @@ import 'package:vrchat_dart_generated/src/model/economy_payout_eligibility.dart'
 import 'package:vrchat_dart_generated/src/model/economy_payout_list.dart';
 import 'package:vrchat_dart_generated/src/model/economy_payout_status.dart';
 import 'package:vrchat_dart_generated/src/model/economy_status.dart';
+import 'package:vrchat_dart_generated/src/model/economy_subscription.dart';
 import 'package:vrchat_dart_generated/src/model/equip_inventory_item_request.dart';
 import 'package:vrchat_dart_generated/src/model/error.dart';
 import 'package:vrchat_dart_generated/src/model/favorite.dart';
 import 'package:vrchat_dart_generated/src/model/favorite_group.dart';
+import 'package:vrchat_dart_generated/src/model/favorite_group_avatar.dart';
 import 'package:vrchat_dart_generated/src/model/favorite_group_contents.dart';
 import 'package:vrchat_dart_generated/src/model/favorite_group_contents_item.dart';
 import 'package:vrchat_dart_generated/src/model/favorite_group_contents_item_avatar.dart';
@@ -229,6 +231,7 @@ import 'package:vrchat_dart_generated/src/model/group_role_template_role.dart';
 import 'package:vrchat_dart_generated/src/model/group_role_template_values.dart';
 import 'package:vrchat_dart_generated/src/model/group_transferable.dart';
 import 'package:vrchat_dart_generated/src/model/group_transferable_requirements.dart';
+import 'package:vrchat_dart_generated/src/model/held_license.dart';
 import 'package:vrchat_dart_generated/src/model/hype_train.dart';
 import 'package:vrchat_dart_generated/src/model/hype_train_level.dart';
 import 'package:vrchat_dart_generated/src/model/info_push.dart';
@@ -291,6 +294,7 @@ import 'package:vrchat_dart_generated/src/model/instance_category.dart';
 import 'package:vrchat_dart_generated/src/model/instance_content_settings.dart';
 import 'package:vrchat_dart_generated/src/model/instance_count.dart';
 import 'package:vrchat_dart_generated/src/model/instance_discovery.dart';
+import 'package:vrchat_dart_generated/src/model/instance_friend_occupant.dart';
 import 'package:vrchat_dart_generated/src/model/instance_hype_train.dart';
 import 'package:vrchat_dart_generated/src/model/instance_options.dart';
 import 'package:vrchat_dart_generated/src/model/instance_platforms.dart';
@@ -456,6 +460,7 @@ import 'package:vrchat_dart_generated/src/model/two_factor_auth_code.dart';
 import 'package:vrchat_dart_generated/src/model/two_factor_email_code.dart';
 import 'package:vrchat_dart_generated/src/model/two_factor_recovery_code.dart';
 import 'package:vrchat_dart_generated/src/model/two_factor_recovery_codes.dart';
+import 'package:vrchat_dart_generated/src/model/unavailable_avatar.dart';
 import 'package:vrchat_dart_generated/src/model/unavailable_world.dart';
 import 'package:vrchat_dart_generated/src/model/unity_package.dart';
 import 'package:vrchat_dart_generated/src/model/update_asset_review_notes_request.dart';
@@ -530,9 +535,7 @@ import 'package:vrchat_dart_generated/src/model/websocket_instance_queue_joined_
 import 'package:vrchat_dart_generated/src/model/websocket_instance_queue_ready.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_instance_queue_ready_encoded.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_message.dart';
-import 'package:vrchat_dart_generated/src/model/websocket_message_error.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_message_unknown.dart';
-import 'package:vrchat_dart_generated/src/model/websocket_message_untyped.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_modified_image_update.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_modified_image_update_encoded.dart';
 import 'package:vrchat_dart_generated/src/model/websocket_notification.dart';
@@ -563,6 +566,7 @@ import 'package:vrchat_dart_generated/src/model/websocket_user_update_encoded.da
 import 'package:vrchat_dart_generated/src/model/websocket_user_update_user.dart';
 import 'package:vrchat_dart_generated/src/model/world.dart';
 import 'package:vrchat_dart_generated/src/model/world_favorite_list.dart';
+import 'package:vrchat_dart_generated/src/model/world_feedback.dart';
 import 'package:vrchat_dart_generated/src/model/world_metadata.dart';
 import 'package:vrchat_dart_generated/src/model/world_publish_status.dart';
 import 'package:vrchat_dart_generated/src/model/world_rating.dart';
@@ -941,6 +945,9 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'EconomyStatus':
       return EconomyStatus.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'EconomySubscription':
+      return EconomySubscription.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'EquipInventoryItemRequest':
       return EquipInventoryItemRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -950,6 +957,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return Favorite.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'FavoriteGroup':
       return FavoriteGroup.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'FavoriteGroupAvatar':
+      return FavoriteGroupAvatar.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'FavoriteGroupContents':
       return FavoriteGroupContents.fromJson(value as Map<String, dynamic>)
@@ -1449,6 +1459,8 @@ ReturnType deserialize<ReturnType, BaseType>(
           )
           as ReturnType;
     case 'GroupUserVisibility':
+    case 'HeldLicense':
+      return HeldLicense.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'HypeTrain':
       return HypeTrain.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'HypeTrainLevel':
@@ -1674,6 +1686,9 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'InstanceDiscoveryMode':
     case 'InstanceDiscoveryPlatform':
     case 'InstanceDiscoveryWorldPool':
+    case 'InstanceFriendOccupant':
+      return InstanceFriendOccupant.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'InstanceHypeTrain':
       return InstanceHypeTrain.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -1748,6 +1763,7 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'Jam':
       return Jam.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'JamState':
     case 'JamStateChangeDates':
       return JamStateChangeDates.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -2216,6 +2232,9 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'TwoFactorRecoveryCodes':
       return TwoFactorRecoveryCodes.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'UnavailableAvatar':
+      return UnavailableAvatar.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'UnavailableWorld':
       return UnavailableWorld.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -2473,14 +2492,8 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'WebsocketMessage':
       return WebsocketMessage.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'WebsocketMessageError':
-      return WebsocketMessageError.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
     case 'WebsocketMessageUnknown':
       return WebsocketMessageUnknown.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'WebsocketMessageUntyped':
-      return WebsocketMessageUntyped.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'WebsocketModifiedImageUpdate':
       return WebsocketModifiedImageUpdate.fromJson(
@@ -2612,6 +2625,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return World.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'WorldFavoriteList':
       return WorldFavoriteList.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WorldFeedback':
+      return WorldFeedback.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'WorldMetadata':
       return WorldMetadata.fromJson(value as Map<String, dynamic>)

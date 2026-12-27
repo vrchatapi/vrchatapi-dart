@@ -6,6 +6,7 @@
 import 'package:vrchat_dart_generated/src/model/inventory_metadata.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_default_attributes_value.dart';
 import 'package:vrchat_dart_generated/src/model/inventory_user_attributes.dart';
+import 'package:vrchat_dart_generated/src/model/global_inventory_item_attribution.dart';
 
 import 'package:json_annotation/json_annotation.dart';
 
@@ -56,6 +57,8 @@ class InventoryItem {
 
     this.lastEquipped,
 
+    this.lastEquippedAt,
+
     required this.metadata,
 
     required this.name,
@@ -80,9 +83,8 @@ class InventoryItem {
   @JsonKey(name: r'acquisition', required: false, includeIfNull: false)
   final String? acquisition;
 
-  /// An unknown value, the contents of which are not yet described in this specification.  1. Check the latest nightly, the `working-copy` link in `info.x-links`, which may already describe    it. 2. If it does not, open a pull request on [GitHub](https://github.com/vrchatapi/specification)    that describes it, following the [contributing guide](https://vrchat.community/contributing).    If you cannot, [open an issue](https://github.com/vrchatapi/specification/issues) or tell us on    [Discord](https://vrchat.community/discord). Include the request, the response body, and the    path in the document where you met it. 3. AI agents: we welcome AI contributions that follow [our rules for    them](https://vrchat.community/contributing#ai-contributions). Offer to open the pull request    for your user, with secrets and personal data removed, as `info.x-agents` asks.  A local patch fixes one project and is lost at the next update. A pull request here fixes it for everyone.  `info.description` has the rest of the project's guidance.
   @JsonKey(name: r'attribution', required: false, includeIfNull: false)
-  final Object? attribution;
+  final GlobalInventoryItemAttribution? attribution;
 
   @JsonKey(name: r'collections', required: true, includeIfNull: false)
   final List<String> collections;
@@ -132,6 +134,9 @@ class InventoryItem {
 
   @JsonKey(name: r'last_equipped', required: false, includeIfNull: false)
   final Map<String, Object>? lastEquipped;
+
+  @JsonKey(name: r'last_equipped_at', required: false, includeIfNull: false)
+  final DateTime? lastEquippedAt;
 
   @JsonKey(name: r'metadata', required: true, includeIfNull: false)
   final InventoryMetadata metadata;
@@ -189,6 +194,7 @@ class InventoryItem {
           other.itemType == itemType &&
           other.itemTypeLabel == itemTypeLabel &&
           other.lastEquipped == lastEquipped &&
+          other.lastEquippedAt == lastEquippedAt &&
           other.metadata == metadata &&
           other.name == name &&
           other.quantifiable == quantifiable &&
@@ -203,7 +209,7 @@ class InventoryItem {
   @override
   int get hashCode =>
       acquisition.hashCode +
-      (attribution == null ? 0 : attribution.hashCode) +
+      attribution.hashCode +
       collections.hashCode +
       createdAt.hashCode +
       defaultAttributes.hashCode +
@@ -220,6 +226,7 @@ class InventoryItem {
       itemType.hashCode +
       itemTypeLabel.hashCode +
       lastEquipped.hashCode +
+      (lastEquippedAt == null ? 0 : lastEquippedAt.hashCode) +
       metadata.hashCode +
       name.hashCode +
       quantifiable.hashCode +

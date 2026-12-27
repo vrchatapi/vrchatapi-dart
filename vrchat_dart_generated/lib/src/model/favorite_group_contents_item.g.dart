@@ -21,7 +21,9 @@ FavoriteGroupContentsItem _$FavoriteGroupContentsItemFromJson(
     ),
     avatar: $checkedConvert(
       'avatar',
-      (v) => v == null ? null : Avatar.fromJson(v as Map<String, dynamic>),
+      (v) => v == null
+          ? null
+          : FavoriteGroupAvatar.fromJson(v as Map<String, dynamic>),
     ),
     type: $checkedConvert('type', (v) => v as String),
     world: $checkedConvert(

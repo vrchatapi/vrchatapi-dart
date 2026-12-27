@@ -213,7 +213,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAvatar**
-> Avatar getAvatar(avatarId)
+> Avatar getAvatar(avatarId, getListingData)
 
 Get Avatar
 
@@ -229,9 +229,10 @@ import 'package:vrchat_dart_generated/api.dart';
 
 final api = VrchatDartGenerated().getAvatarsApi();
 final String avatarId = avatarId_example; // String | Must be a valid avatar ID.
+final bool getListingData = true; // bool | 
 
 try {
-    final response = api.getAvatar(avatarId);
+    final response = api.getAvatar(avatarId, getListingData);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling AvatarsApi->getAvatar: $e\n');
@@ -243,6 +244,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **avatarId** | **String**| Must be a valid avatar ID. | 
+ **getListingData** | **bool**|  | [optional] 
 
 ### Return type
 
